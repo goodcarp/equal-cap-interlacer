@@ -4,11 +4,11 @@ Alexander Carpenter, 29 December 2026. Version 1.1, 31 December 2026. [doi:10.52
 
 ![Seven zeros sliding between six fixed walls as the slice changes](docs/zeros.svg)
 
-Each frame is a different slice of an 8-dimensional cube. A polynomial counts its lattice points, and the dots are the zeros of that polynomial. The zeros move. The walls stay where they are, and there is always exactly one zero in each gap.
+Each frame is a different slice of an 8-dimensional cube. Counting the lattice points in all its multiples gives one polynomial, the numerator $H_{r,k}$ below, and the dots are its zeros. The zeros move. The walls stay where they are, and there is always exactly one zero in each gap.
 
 The theorem says that this never fails: in every dimension $n\ge3$, one set of walls works for every cube size and every level at which the slice has a lattice point inside. [Move the slice yourself](https://goodcarp.github.io/equal-cap-interlacer/#try).
 
-[**Paper** (25 pages)](one-interlacer.pdf) · [Second proof for $n\ge101$ (27 pages)](second-proof.pdf) · [Lean](lean/README.md) · [Project page](https://goodcarp.github.io/equal-cap-interlacer/)
+[**Paper** (25 pages)](one-interlacer.pdf) · [Second proof for large n (27 pages)](second-proof.pdf) · [Lean](lean/README.md) · [Project page](https://goodcarp.github.io/equal-cap-interlacer/)
 
 > **Status.** Unrefereed and computer-assisted. Lean checks the case $n=3$ and, for every $n$, the step from the signs to the zeros. It does not check the signs for $n\ge4$.
 
