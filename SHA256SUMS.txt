@@ -1,9 +1,9 @@
 8fb4efcb4bf18ad3c45ac5c84c3dd8c01a0b2c04f462973acd7b3e77ae290e9f  ./.gitignore
-58a2827cd6179aa75e444dbac5a766e7642c9734bd4339536d41fcd1c2baf309  ./CHANGELOG.md
-323511868fd40e29e3eda873097c3a987311f174a85cf31c848498fe8d3c5d71  ./CITATION.cff
+86b89e75c6be617643e6ca754a4045f75c67325103f3f955d9dc2cdf4c5970c8  ./CHANGELOG.md
+eac1f68c6cd903bcb9df830f37c1164eb9407fca23bffa3da9a69aa6d6fa1d96  ./CITATION.cff
 5c9b60a01e72760eef69eccc04d8da3e310af8cc8fc71f041926f083bc033fa6  ./LICENSE
 b14b755dbc71a3c92f1161162c249f47f7f73d39024e77aacecc51d57655f6e7  ./LICENSE-CC-BY-4.0.md
-a81d56799042cd0b25289cd924fd202a5eecb7d85831793036335914685ed909  ./README.md
+afc04692a799e256b4b43ebb548d9a120bc8a54abb695d33414560d6ffcf1938  ./README.md
 15c59d079166adc781f17a1f2070e251cdb8d00dbeb83c69526c155e2543c7ce  ./certificate/certificate.py
 0d496058f6b8bdde976b47569843cdb5fd40c7dc6dbd349050c989fb31a4b4a1  ./certificate/run-certificate-n3-100.txt
 82a0acd9d7eecb68481d5bd0698bfa77ab38db3fe345af524f2eb73ab76b7d8a  ./certificate/run-second-certificate-n3-100.txt
@@ -43,7 +43,7 @@ f59822f242c486ac3af3944706a1a4b978c5923bd52dddbe58fad3cbcfd9b0e5  ./lean/README.
 0daa691ae7d1b95b6efda959f22ba4de1662429aa43790013647dba29fdc2ccc  ./lean/lake-manifest.json
 eab141997bb84b65300ad4ba5f272579efe35ed4406aa95e302e400b958ff2ce  ./lean/lakefile.toml
 3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  ./lean/lean-toolchain
-7968e16de09b85937503de315c3f6abb7db406d0c9c469016eb17fe91dc1154d  ./one-interlacer.pdf
+f5f2f29e74a925a0df1bcd389a7ef05a40b241cccecd77d6f1d3b57442a10109  ./one-interlacer.pdf
 5dba7248a3468300988fcdbd538d38b83ef6bcc89540dc6032026a5d51b828ae  ./second-proof/program_I.py
 e7e7cbf5029e0aac7689814ea4dfc519e1fc985d5ac10cffb418ecbd7b2d4754  ./second-proof/program_II.py
 ff492277de5f8a8f9651de0d2a4e18e217fcff6ac1fbee3c431fecfe3d8cf7c5  ./second-proof/program_III.py
@@ -60,5 +60,5 @@ ea06965d488adff89a83e1d5e786a765cb465e43cbf93e81cb5a60c5fb752d30  ./second-proof
 3a83038280dcc440c01f9def5917e412daae10498d461026182089d821dade46  ./second-proof.pdf
 8ab9a8c435f2ae42285b6e409a1fac729380c42393654c5b7888a54972c5d249  ./source/figure.py
 a9fb556e499744b542c39e1f319711d846ae4d7e144e022b6148c812db16b6dc  ./source/figure.tex
-2c4b311c8b6dc773bc1c592c314006d0ede9535318aeba992210745b39dde086  ./source/one-interlacer.tex
+b1a019ffe69e3cafd0edbf5e11885495fc039e6b642b947a2681e01a3ad1ec9c  ./source/one-interlacer.tex
 1297163032a3c5ca69fdb2e6e983ff5ad6da7802cd4b6288c3f27e694cd1ff93  ./source/second-proof.tex

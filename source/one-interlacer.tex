@@ -44,7 +44,8 @@
 {\large Alexander Carpenter}\\[4pt]
 \frontnote{\textsc{2020 Mathematics Subject Classification.}\enspace Primary 52B20; Secondary 26C10, 05A15, 65G30.\\
 \textsc{Key words.}\enspace Ehrhart series, $h^*$-polynomial, slices of prisms, interlacing, real-rooted polynomials, interval arithmetic.}%
-29 December 2026
+29 December 2026\\[2pt]
+{\small Version 1.1, revised 31 December 2026}
 \end{center}
 \begin{abstract}
 \noindent Cut the cube $[0,r]^n$ by the hyperplane $\sum x_i=k$, and let $H_{r,k}(t)$ be the numerator of the Ehrhart series of the slice. We give $n-2$ explicit points on the negative axis, depending on $n$ alone, that separate the zeros of all these polynomials at once: for every integer cap $r$ and every integer $k$ with $n\le k\le rn-n$, the polynomial $H_{r,k}$ has exactly one zero in each of the $n-1$ gaps. So one polynomial interlaces the whole two-parameter family, every $H_{r,k}$ in it has only real, simple zeros, and so does every nonzero combination with nonnegative coefficients. We prove this for every $n\ge3$. For $n\ge101$ the proof is on paper, except for $3967$ numerical checks that a program certifies in interval arithmetic. For each $n\le100$ the statement about infinitely many slices is reduced to finitely many inequalities, $980{,}920{,}465$ in all. Two programs certify every one of them in interval arithmetic.
@@ -72,7 +73,7 @@ Let $n\ge3$. For every integer $r\ge1$ and every integer $k$ with $n\le k\le rn-
 \]
 \end{thm}
 
-For $3\le n\le100$ the proof is in Sections~\ref{reduction} and~\ref{comp}, and for $n\ge101$ in Sections~\ref{s:intro} to~\ref{s:prog}. A second proof for $n\ge101$, with the same outline and other estimates, is in the separate text \texttt{second-proof.pdf}.
+For $3\le n\le100$ the proof is in Sections~\ref{reduction} and~\ref{comp}, and for $n\ge101$ in Sections~\ref{s:intro} to~\ref{s:prog}. A second proof for $n\ge101$, with the same outline and other estimates, is in the separate text \texttt{second-proof.pdf}. Theorem~\ref{main} for $n=3$, and the step from the signs in Theorem~\ref{main} to the zeros for every $n$, are also checked in Lean; the signs for $n\ge4$ are not.
 
 \begin{cor}\label{cor}
 Let $n$, $r$ and $k$ be as in the theorem.\\
@@ -90,7 +91,7 @@ We have $H_{r,k}(0)=1$, and the coefficient of $t^{n-1}$ in $H_{r,k}$ is the num
 \input{figure}
 {\small\noindent\textbf{Figure 1.} The case $n=8$. Each row shows the zeros $-x$ of $H_{r,k}$ for one $k$ and all caps $r\ge k/4$ together, at the horizontal position $\Phi(x)$ defined in Section~\ref{why}. The vertical lines are the points of \eqref{grid}.\par}
 
-\paragraph{What was known.} Ferroni and McGinnis \cite{FM} studied the slices of $\prod[0,c_i]$, conjectured that their $h^*$-polynomials are real-rooted, and conjectured an interlacing property when one cap $c_i$ is split in two. The interlacing conjecture fails in general: W.~Jiang \cite{Jiang} proved it up to level five and gave a counterexample at level six, and a second construction is in \cite{PC}. Real-rootedness is open in general. For hypersimplices, the case $r=1$, it is proved in every dimension in \cite{C1}; for all equal caps in at most $18$ coordinates there is a proof checked in Lean \cite{Kter}; and \cite{Alex} reports a proof for all caps in ranks $3$ to $6$. If $r\ge k$ the cap has no effect, $P_{r,k}$ is a dilated standard simplex, and real-rootedness is a theorem of Jochemko \cite{Jo}; P.~B.~Zhang \cite{PZ} and Athanasiadis and Wagner \cite{AW} show that the interlacing of a sequence, or a matrix, of such sections is preserved.
+\paragraph{What was known.} Ferroni and McGinnis \cite{FM} studied the slices of $\prod[0,c_i]$, conjectured that their $h^*$-polynomials are real-rooted, and conjectured an interlacing property when one cap $c_i$ is split in two. The interlacing conjecture fails in general: W.~Jiang \cite{Jiang} proved it up to level five and gave a counterexample at level six, and a second construction is in \cite{PC}. Real-rootedness is open in general. For hypersimplices, the case $r=1$, it is proved in every dimension in \cite{C1}; for all equal caps in at most $18$ coordinates there is a proof checked in Lean \cite{Kter}; \cite{Alex} reports a proof for all caps in ranks $3$ to $6$, and \cite{Inf} gives one, which we have not checked, for all caps at levels $7$ to $13$. If $r\ge k$ the cap has no effect, $P_{r,k}$ is a dilated standard simplex, and real-rootedness is a theorem of Jochemko \cite{Jo}; P.~B.~Zhang \cite{PZ} and Athanasiadis and Wagner \cite{AW} show that the interlacing of a sequence, or a matrix, of such sections is preserved.
 
 Several results on real-rootedness are recent. At the middle level $k=rn/2$ with $r\ge2$ it follows from Ohsugi and Tsuchiya \cite[Thm.~6.1]{OT} together with Konoike \cite[Thm.~1.4]{Kon}. The first prove magic positivity, which implies real-rootedness, for the polytope $\{y\in[-1,1]^{n-1}:|\sum y_i|\le1\}$. This is $P_{2,n}$, translated and with one coordinate dropped. The second shows that magic positivity survives dilation by every real factor at least $1$, and $P_{r,rn/2}$ is the dilate of $P_{2,n}$ by $r/2$. Zuo and Luo \cite{ZL} prove real-rootedness, with the interlacing under a unit split, for all caps when $n\ge Ck$ with an explicit constant~$C$. For hypersimplices, Adiprasito and Zhang \cite{AZ} prove it in rank three and in every fixed rank for large $n$, and prove that the coefficients are unimodal. For levels within two of either end there is a draft in \cite{Fer}.
 
@@ -1165,6 +1166,7 @@ In the coordinate $\Phi$ the distance from the points to the nearest zeros lies 
 \bibitem{C1} A. Carpenter, \emph{The zeros of hypersimplex $h^*$-polynomials}, 2026, \doi{10.5281/zenodo.25316815}.
 \bibitem{Fer} ChatGPT and Luis Ferroni, \emph{Interlacing under coordinate splitting for prism slices at height two}, My Slop, 2026, Manuscript~M32, \href{https://github.com/ferroniluis/my-slop/tree/main/papers/08-lattice-points-in-slices-of-prisms}{github.com/ferroniluis/my-slop}.
 \bibitem{FM} L. Ferroni and D. McGinnis, \emph{Lattice points in slices of prisms}, Canad. J. Math. \textbf{77} (2025), 1013--1040, \arxiv{2202.11808}.
+\bibitem{Inf} InfinitySpeed, \emph{Real-rooted Ehrhart numerators of arbitrary prism slices in ranks 7--13}, 30 December 2026, \href{https://github.com/InfinitySpeed/mathematical-results/tree/main/combinatorics/algebraic-combinatorics/prism-slice-ehrhart-roots}{github.com/InfinitySpeed/mathematical-results}.
 \bibitem{Jiang} W. Jiang, \emph{Prism-slice $h^*$-polynomials: interlacing through reduced level five and a level-six counterexample}, version 18, 2026, \doi{10.5281/zenodo.22035472}.
 \bibitem{Jo} K. Jochemko, \emph{On the real-rootedness of the Veronese construction for rational formal power series}, Int. Math. Res. Not. IMRN (2018), 4780--4798, \arxiv{1602.09139}.
 \bibitem{Kat} M. Katzman, \emph{The Hilbert series of algebras of the Veronese type}, Comm. Algebra \textbf{33} (2005), 1141--1146, \arxiv{math/0408038}.

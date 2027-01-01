@@ -1,6 +1,6 @@
 # One interlacer for every equal-cap slice
 
-Alexander Carpenter, 29 December 2026
+Alexander Carpenter, 29 December 2026. Version 1.1, 31 December 2026. [doi:10.5281/zenodo.25858301](https://doi.org/10.5281/zenodo.25858301)
 
 ![Seven zeros sliding between six fixed walls as the slice changes](docs/zeros.svg)
 
@@ -52,7 +52,7 @@ The theorem does not cover unequal caps, nor the levels $k<n$ and $k>rn-n$, wher
 
 Ferroni and McGinnis conjectured that slices of boxes have real-rooted $h^\ast$-polynomials, and an interlacing property when one cap is split. W. Jiang proved the second up to level five and found that it fails at level six; a second construction is due to ProgramComputer. If $r\ge k$ the slice is a dilated simplex and real-rootedness is a theorem of Jochemko. At the middle level it follows from work of Ohsugi, Tsuchiya and Konoike. For $r=1$ see [doi:10.5281/zenodo.25316815](https://doi.org/10.5281/zenodo.25316815). For equal caps in at most 18 coordinates there is a proof by kter1, checked in Lean. Zuo and Luo treat all caps when $n$ is large compared with $k$.
 
-Added 31 December 2026: on 30 December, after the paper was finished, [InfinitySpeed](https://github.com/InfinitySpeed/mathematical-results/tree/main/combinatorics/algebraic-combinatorics/prism-slice-ehrhart-roots) posted a computer-assisted proof of real-rootedness for all caps, equal or not, at levels 7 to 13 and their reflections. We have not checked it. The paper does not cite it yet.
+On 30 December, after version 1.0 was finished, [InfinitySpeed](https://github.com/InfinitySpeed/mathematical-results/tree/main/combinatorics/algebraic-combinatorics/prism-slice-ehrhart-roots) posted a computer-assisted proof of real-rootedness for all caps, equal or not, at levels 7 to 13 and their reflections. We have not checked it. Version 1.1 of the paper cites it.
 
 A common interlacer for all slices that are wide enough can be read off from a paper of Nill, and one for all caps at fixed small $k$ and large $n$ from a report of Alexandersson. Neither states it; the inference is ours. New here are an explicit polynomial and a range with no condition on the width. We did not find the theorem stated elsewhere. The paper gives each source.
 
@@ -119,7 +119,8 @@ AI USE: The authors disclose extensive use of unreleased agentic software, TORME
   author = {Alexander Carpenter},
   title  = {One Interlacer for Every Equal-Cap Slice},
   year   = {2026},
-  note   = {Preprint, 29 December 2026},
+  note   = {Preprint, version 1.1, 31 December 2026},
+  doi    = {10.5281/zenodo.25858301},
 }
 ```
 
