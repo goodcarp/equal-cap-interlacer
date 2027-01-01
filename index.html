@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Interlacer for Every Equal-Cap Slice | Alexander Carpenter</title>
+<meta name="description" content="One explicit polynomial, depending on n alone, interlaces the Ehrhart h*-polynomial of every equal-cap slice of the n-cube that has an interior lattice point.">
+<link rel="canonical" href="https://goodcarp.github.io/equal-cap-interlacer/">
+<meta name="citation_title" content="One Interlacer for Every Equal-Cap Slice">
+<meta name="citation_author" content="Carpenter, Alexander">
+<meta name="citation_publication_date" content="2026/12/29">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://goodcarp.github.io/equal-cap-interlacer/">
+<meta name="citation_pdf_url" content="https://goodcarp.github.io/equal-cap-interlacer/one-interlacer.pdf">
+<meta name="citation_keywords" content="Ehrhart theory">
+<meta name="citation_keywords" content="h*-polynomial">
+<meta name="citation_keywords" content="slices of prisms">
+<meta name="citation_keywords" content="interlacing">
+<meta name="citation_keywords" content="real-rooted polynomials">
+<meta name="citation_keywords" content="interval arithmetic">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One Interlacer for Every Equal-Cap Slice">
+<meta property="og:url" content="https://goodcarp.github.io/equal-cap-interlacer/">
+<style>
+:root{color-scheme:light dark;--ink:#142f43;--text:#22313d;--soft:#4b6272;--sea:#067769;--line:#d5dde2;--page:#fff;--box:#f5f8f9}
+@media(prefers-color-scheme:dark){:root{--ink:#eaf1f5;--text:#d3dde4;--soft:#a9bac5;--sea:#5fd3c1;--line:#33444f;--page:#10191f;--box:#17232b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--text);font:1.09rem/1.6 "Latin Modern Roman","CMU Serif","STIX Two Text","Iowan Old Style",Palatino,"Palatino Linotype",Georgia,serif;-webkit-text-size-adjust:100%}
+main{max-width:44rem;margin:0 auto;padding:3.6rem 1.4rem 3rem}
+header{text-align:center}
+.kind{margin:0 0 .55rem;font-variant:small-caps;letter-spacing:.05em;color:var(--soft)}
+h1{margin:0;text-wrap:balance;font-size:clamp(1.65rem,5.2vw,2.25rem);font-weight:400;line-height:1.22;color:var(--ink)}
+.by{margin:.75rem 0 0;font-size:1.2rem;color:var(--ink)}
+.when{margin:.15rem 0 0;color:var(--soft)}
+.when a{white-space:nowrap}
+a{color:var(--sea);text-decoration-thickness:.06em;text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--sea);outline-offset:3px;border-radius:2px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.2rem,1fr));gap:.6rem;margin:1.7rem 0 0}
+nav a{display:block;padding:.6rem .8rem;border:1px solid var(--line);border-radius:.45rem;background:var(--box);text-align:center;text-decoration:none;line-height:1.35}
+nav a:hover{border-color:var(--sea)}
+nav small{display:block;color:var(--soft);font-size:.83rem}
+h2{margin:2rem 0 .45rem;font-size:1.05rem;font-weight:600;color:var(--ink)}
+p{margin:0 0 .8rem}
+sup{font-size:.8em;line-height:0}
+.nb{white-space:nowrap}
+figure{margin:1.9rem 0 0}
+figure img{display:block;width:100%;height:auto}
+figcaption{margin-bottom:.2rem;text-align:center;color:var(--soft);font-size:.93rem}
+pre{margin:0;padding:.85rem 1rem;overflow-x:auto;border:1px solid var(--line);border-radius:.45rem;background:var(--box);font:.83rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(max-width:30rem){main{padding-top:2.4rem}.kind{font-size:.98rem;letter-spacing:.02em}.when .sep{display:none}.when a{display:block}}
+footer{margin-top:2.4rem;padding-top:.9rem;border-top:1px solid var(--line);color:var(--soft);font-size:.93rem;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kind">Preprint</p>
+<h1 class="citation_title">One Interlacer for Every Equal-Cap Slice</h1>
+<p class="by">Alexander Carpenter</p>
+<p class="when">29 December 2026</p>
+</header>
+<nav aria-label="Papers and code">
+<a href="one-interlacer.pdf">Read the PDF<small>25 pages</small></a>
+<a href="second-proof.html">Second proof<small>27 pages</small></a>
+<a href="https://github.com/goodcarp/equal-cap-interlacer">Code and data<small>GitHub</small></a>
+</nav>
+<h2>Abstract</h2>
+<p>Cut the cube [0,&nbsp;<i>r</i>]<sup><i>n</i></sup> by the hyperplane ∑<i>x<sub>i</sub></i>&nbsp;=&nbsp;<i>k</i>, and let <i>H<sub>r,k</sub></i>(<i>t</i>) be the numerator of the Ehrhart series of the slice. We give <i>n</i>&nbsp;−&nbsp;2 explicit points on the negative axis, depending on <i>n</i> alone, that separate the zeros of all these polynomials at once: for every integer cap <i>r</i> and every integer <i>k</i> with <span class="nb"><i>n</i> ≤ <i>k</i> ≤ <i>rn</i> − <i>n</i></span>, the polynomial <i>H<sub>r,k</sub></i> has exactly one zero in each of the <i>n</i>&nbsp;−&nbsp;1 gaps. So one polynomial interlaces the whole two-parameter family, every <i>H<sub>r,k</sub></i> in it has only real, simple zeros, and so does every nonzero combination with nonnegative coefficients. We prove this for every <i>n</i>&nbsp;≥&nbsp;3. For <i>n</i>&nbsp;≥&nbsp;101 the proof is on paper, except for 3967 numerical checks that a program certifies in interval arithmetic. For each <i>n</i>&nbsp;≤&nbsp;100 the statement about infinitely many slices is reduced to finitely many inequalities, 980,920,465 in all. Two programs certify every one of them in interval arithmetic.</p>
+<p>AI was used extensively in this work. No specialist has refereed it, and it is not formalized.</p>
+<h2>How to cite</h2>
+<pre>@misc{carpenter2026interlacer,
+  author = {Carpenter, Alexander},
+  title  = {One Interlacer for Every Equal-Cap Slice},
+  year   = {2026},
+  note   = {Preprint, 29 December 2026},
+  url    = {https://goodcarp.github.io/equal-cap-interlacer/}
+}</pre>
+<footer>Papers <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code MIT</footer>
+</main>
+</body>
+</html>
