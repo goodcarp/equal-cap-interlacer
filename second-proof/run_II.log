@@ -1,0 +1,4 @@
+least S 0.18972; largest upper sums for (19) 0.34640 and 1.09346
+largest left sides of (26): 0.04135 and 0.72850
+Program II: 35300 comparisons proved
+exit 0; under -O: exit 0, same output

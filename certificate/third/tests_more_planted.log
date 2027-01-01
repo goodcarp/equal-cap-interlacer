@@ -1,0 +1,9 @@
+no fault                                   certificate3.py, n=5..12: accepts all; tests_more.py: passes
+radius of P_p(T_j) set to 0                certificate3.py, n=5..12: accepts all; tests_more.py: noticed by radii, slices
+k0 = n+1 in place of n in both routes      certificate3.py, n=5..12: accepts all; tests_more.py: noticed by integers, slices
+kernel: threshold 0                        certificate3.py, n=5..12: accepts all; tests_more.py: noticed by threshold
+kernel: q = n-1 counted but not judged     certificate3.py, n=5..12: accepts all; tests_more.py: noticed by threshold
+kernel: wrong carry in the right shift     certificate3.py, n=5..12: accepts all; tests_more.py: noticed by threshold, integers, slices
+exponent 2n-1 in place of 2n in x_{n,j}    certificate3.py, n=5..12: accepts all; tests_more.py: noticed by points, radii, integers, slices
+Python route: value > 0 is enough          certificate3.py, n=5..12: accepts all; tests_more.py: noticed by judge
+planted faults: all as expected

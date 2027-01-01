@@ -1,0 +1,41 @@
+right statement (must have 0 failures)                         accepted for every n
+    3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0
+1/4 in place of 1/2: failing inequalities                      refused for n>=4, accepted for n=3
+    3:0 4:5 5:44 6:117 7:415 8:724 9:1621 10:2440 11:4209 12:5445 13:8164 14:9242 15:11906 16:12659
+    false slices: n=3 none found; n=4 none found; n=5 r=2,k=5,j=3; n=6 r=2,k=6,j=4; n=7 r=2,k=7,j=4; n=8 r=2,k=8,j=5
+3/4 in place of 1/2: failing inequalities                      refused for n>=4, accepted for n=3
+    3:0 4:5 5:25 6:55 7:177 8:333 9:859 10:1404 11:2772 12:4035 13:6832 14:9427 15:14426 16:18187
+    false slices: n=3 none found; n=4 none found; n=5 r=2,k=5,j=1; n=6 r=2,k=6,j=1; n=7 r=2,k=7,j=1; n=8 r=2,k=8,j=1
+k from n-1: failing inequalities                               refused for n=3,4,5; ACCEPTED for n>=6
+    3:2 4:1 5:1 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0
+    false slices: n=3 none found; n=4 none found; n=5 none found; n=6 none found; n=7 none found; n=8 none found
+k from ceil(n/2): failing inequalities                         refused for every n
+    3:2 4:8 5:20 6:73 7:117 8:285 9:379 10:774 11:944 12:1692 13:1995 14:3256 15:3721 16:5756
+    false slices: n=3 none found; n=4 r=1,k=2,j=1; n=5 r=2,k=3,j=1; n=6 r=1,k=3,j=1; n=7 r=2,k=4,j=1; n=8 r=1,k=4,j=1
+largest lower bound k0 < n for k that is refused (n:k0)        exists for every n
+    3:2 4:3 5:4 6:4 7:5 8:6 9:7 10:7 11:8 12:9 13:9 14:10 15:11 16:11
+term i=0 left out: failing inequalities (checks off)           refused for every n
+    3:9 4:28 5:138 6:260 7:681 8:1053 9:2119 10:2979 11:5134 12:6779 13:10593 14:13393 15:19560 16:23952
+term i=0 left out: identity check of the program               refused for every n
+    3:caught(ArithmeticError) 4:caught(ArithmeticError) 5:caught(ArithmeticError) 6:caught(ArithmeticError) 7:caught(ArithmeticError) 8:caught(ArithmeticError) 9:caught(ArithmeticError) 10:caught(ArithmeticError) 11:caught(ArithmeticError) 12:caught(ArithmeticError) 13:caught(ArithmeticError) 14:caught(ArithmeticError) 15:caught(ArithmeticError) 16:caught(ArithmeticError)
+term i=1 left out: failing inequalities (checks off)           no sign lost: the terms with odd i only help
+    3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0
+term i=1 left out: identity check of the program               refused for every n
+    3:caught(ArithmeticError) 4:caught(ArithmeticError) 5:caught(ArithmeticError) 6:caught(ArithmeticError) 7:caught(ArithmeticError) 8:caught(ArithmeticError) 9:caught(ArithmeticError) 10:caught(ArithmeticError) 11:caught(ArithmeticError) 12:caught(ArithmeticError) 13:caught(ArithmeticError) 14:caught(ArithmeticError) 15:caught(ArithmeticError) 16:caught(ArithmeticError)
+term i=2 left out: failing inequalities (checks off)           refused for n>=7, no sign lost for n=5,6
+    5:0 6:0 7:1 8:47 9:357 10:400 11:1381 12:1515 13:3258 14:3547 15:6693 16:7427
+term i=2 left out: identity check of the program               refused for every n
+    5:caught(ArithmeticError) 6:caught(ArithmeticError) 7:caught(ArithmeticError) 8:caught(ArithmeticError) 9:caught(ArithmeticError) 10:caught(ArithmeticError) 11:caught(ArithmeticError) 12:caught(ArithmeticError) 13:caught(ArithmeticError) 14:caught(ArithmeticError) 15:caught(ArithmeticError) 16:caught(ArithmeticError)
+term i=3 left out: failing inequalities (checks off)           no sign lost: the terms with odd i only help
+    7:0 8:0 9:0 10:0 11:0 12:0 13:0 14:0 15:0 16:0
+term i=3 left out: identity check of the program               refused for every n
+    7:caught(ArithmeticError) 8:caught(ArithmeticError) 9:caught(ArithmeticError) 10:caught(ArithmeticError) 11:caught(ArithmeticError) 12:caught(ArithmeticError) 13:caught(ArithmeticError) 14:caught(ArithmeticError) 15:caught(ArithmeticError) 16:caught(ArithmeticError)
+each term i>=1 left out, against a direct count                refused for every n
+    4/1:caught 5/1:caught 5/2:caught 6/1:caught 6/2:caught 7/1:caught 7/2:caught 7/3:caught 8/1:caught 8/2:caught 8/3:caught 9/1:caught 9/2:caught 9/3:caught 9/4:caught
+one random entry of the matrix +1: check, kernel route         refused for every n
+    3:caught(ArithmeticError) 4:caught(ArithmeticError) 5:caught(ArithmeticError) 6:caught(ArithmeticError) 7:caught(ArithmeticError) 8:caught(ArithmeticError) 9:caught(ArithmeticError) 10:caught(ArithmeticError) 11:caught(ArithmeticError) 12:caught(ArithmeticError) 13:caught(ArithmeticError) 14:caught(ArithmeticError) 15:caught(ArithmeticError) 16:caught(ArithmeticError)
+one random entry of the matrix +1: check, Python route         refused for every n
+    3:caught(ArithmeticError) 4:caught(ArithmeticError) 5:caught(ArithmeticError) 6:caught(ArithmeticError) 7:caught(ArithmeticError) 8:caught(ArithmeticError) 9:caught(ArithmeticError) 10:caught(ArithmeticError) 11:caught(ArithmeticError) 12:caught(ArithmeticError) 13:caught(ArithmeticError) 14:caught(ArithmeticError) 15:caught(ArithmeticError) 16:caught(ArithmeticError)
+sign of one entry changed: failing inequalities (checks off)   refused for every n
+    3:2 4:4 5:6 6:9 7:10 8:15 9:22 10:22 11:28 12:37 13:44 14:51 15:53 16:64
+ALL CONTROLS AS EXPECTED

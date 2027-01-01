@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "One Interlacer for Every Equal-Cap Slice"
+type: software
+authors:
+  - family-names: Carpenter
+    given-names: Alexander
+version: 1.0.0
+date-released: 2026-12-31
+repository-code: "https://github.com/goodcarp/equal-cap-interlacer"
+license: MIT
+preferred-citation:
+  type: generic
+  title: "One Interlacer for Every Equal-Cap Slice"
+  authors:
+    - family-names: Carpenter
+      given-names: Alexander
+  year: 2026
+  url: "https://goodcarp.github.io/equal-cap-interlacer/"
+  license: CC-BY-4.0
+  notes: Preprint

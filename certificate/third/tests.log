@@ -1,0 +1,7 @@
+count: 3774 slices (every k from 1 to rn-1; n<=8, r<=24,20,16,13,11,10), 4104 with cells, all equal
+random: 300 slices with 9<=n<=14, r<=50, 353 with cells, all equal
+numbers: count formula (n-2)(n+floor((n-1)/2)n^2) holds for n=3..20; series of P_p checked for p<12
+statement: 8847 signs (-1)^j H(-x_{n,j}) > 0 seen directly at both ends of the enclosure
+sines: 5728 enclosures (n=3..100) confirmed by sign changes of Chebyshev polynomials
+routes: n=3..32, 3158697 inequalities, both routes without failure, same least relative margin
+tests passed: count random numbers statement sines routes

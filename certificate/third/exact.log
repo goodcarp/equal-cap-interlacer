@@ -1,0 +1,2 @@
+exact route n=50 count=2882400 expected=2882400 failures=0 value/radius=1.44e24 bits=164 cpu=28
+exact route n=100 count=48029800 expected=48029800 failures=0 value/radius=1.75e29 bits=264 cpu=1479

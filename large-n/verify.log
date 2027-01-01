@@ -1,0 +1,134 @@
+command: python3 verify.py     (29 December 2026)
+python 3.9.6  python-flint 0.6.0
+sha256 of verify.py: bd36d5855aedd8d5f9cff0d9c944d0722ea390bce56a813c2abf8a047327217a
+
+PART 1. Constants
+  ok  [local] lower constant: .2418 < (2 pi e)^(-1/2) (1+1/(12 n s^2))^(-1/2)   [0.24180000 vs 0.24182113]
+  ok  [local] (1-v)^(-1/2) <= 1+.6189 v on [0,1/4]: the chord at v = 1/4   [1.1547005 vs 1.1547250]
+  ok  [local] upper constant < .405   [0.40390614 vs 0.40500000]
+  ok  [local] K = sqrt(3)*.405/.2418 < 2.902   [2.9010777 vs 2.9020000]
+  ok  [grid] A^2/n, h = 4, n <= 143   [10.199122 vs 10.200000]
+  ok  [grid] A^2/n, h >= 5   [9.9907544 vs 10.200000]
+  ok  [D], [phase] R_1 < R_3 < .34   [0.33120646 vs 0.34000000]
+  ok  [D] (D^(x)-x^2/24)/x^4 at .34   [0.00034786073 vs 0.00034800000]
+  ok  [D] (D^'(x)-x/12)/x^3 at .34   [0.0013927227 vs 0.0013930000]
+  ok  [D] c0: 10.2/24 + remainder < .426   [0.42536538 vs 0.42600000]
+  ok  [phase] pi/4 + pi/168 + pi lam1/12 + remainder < .8877   [0.88766056 vs 0.88770000]
+  ok  [phase] psibar < pi/2   [0.88770000 vs 1.5707963]
+  ok  [phase] coefficient l_pi: pi lam1/6 + remainder < .168   [0.16785669 vs 0.16800000]
+  ok  [phase] |Theta_3pi| < .0257   [0.025686355 vs 0.025700000]
+  ok  [wave 3] (|z|/|z_3pi|)^n e^c0 < .04   [0.038038493 vs 0.040000000]
+  ok  [phase] coefficient l_3pi: g1 + g2^2/(2 g1) < .506   [0.50553240 vs 0.50600000]
+  ok  [wave 5] 1 + D^'(2) + D^'(R_1) < 1.21   [1.2056080 vs 1.2100000]
+  ok  [central] .7601 < sqrt(pi/(2e))   [0.76010000 vs 0.76017345]
+  ok  [waves] 17 R_3^2 < 4, so |x| <= 4 gives |w| <= 2   [1.8648612 vs 4.0000000]
+  ok  [wave 5] 1/4 + lam1^2 < 2/5, so Y_w >= 3 for w <= n/2   [0.35099010 vs 0.40000000]
+  ok  [saddle] |mu| <= .17 n   [0.16816495 vs 0.17000000]
+  ok  [saddle] tau >= 1/2: 4/n + 2.17^2 < 9   [4.7485040 vs 9.0000000]
+  ok  [saddle] tau < 1/2: (2n+4)/n^2 + (1.17+2/n)^2 < 9   [1.4358229 vs 9.0000000]
+  ok  [truncation] base < .74   [0.73666283 vs 0.74000000]
+  ok  [truncation] total truncation error at n = 101   [2.7444889e-8 vs 1.0000000e-6]
+  ok  [truncation] 3 e^(1/(2n)) < 3.02   [3.0148883 vs 3.0200000]
+  ok  [truncation] log(2n+3)/log(2n+1) at n = 101   [1.0018452 vs 1.0100000]
+  ok  [truncation] ratio of consecutive n: (102/101)^3*.74*1.01   [0.76982053 vs 1.0000000]
+  ok  [constant] base > 1.96   [1.9600000 vs 1.9657061]
+  ok  [constant] the lower bound for Q at n = 101 is above 10^6   [1000000.0 vs 1.1166039e+24]
+  ok  [constant] ratio of consecutive n: (102/101)^3/1.96   [0.52550920 vs 1.0000000]
+  ok  [wave 5] e^c0 * sum of e^(-c1 w)   [0.00027983585 vs 0.00030000000]
+  ok  [wave 5] 1.21 e^c0 * sum of e^(-c1 w) sqrt(1030.2+w^2)   [0.012259509 vs 0.012300000]
+  ok  [wave 5] e^c0 * sum over w >= 17 pi of 6 w e^(-c1 w)   [8.9009819e-11 vs 1.0000000e-9]
+  ok  [wave 5] the first odd multiple of pi above 101/2 is at least 17 pi   [47.123890 vs 50.500000]
+  ok  [final] 1 + e^c0 + .0257 + .04 < 2.6   [2.5968208 vs 2.6000000]
+  (constants: 0.0 s of processor time)
+
+PART 2. Endpoint region: h <= sqrt(n)/3, that is n >= N(h) = max(101, 9 h^2)
+  ok  [ratios] eps=+1 h=1 n=101: brackets < 1
+  ok  [ratios] eps=+1 h=1: t_{m+1}/t_m for m >= h+1   [4.9563836e-18 vs 1.0000000]
+  ok  [ratios] eps=+1 h=1: (t_{h+1}+t_{h-1})/t_h   [1.1896445e-5 vs 0.85000000]
+  ok  [ratios] eps=+1 h=2 n=101: brackets < 1
+  ok  [ratios] eps=+1 h=2: t_{m+1}/t_m for m >= h+1   [3.4476786e-7 vs 1.0000000]
+  ok  [ratios] eps=+1 h=2: (t_{h+1}+t_{h-1})/t_h   [0.044328519 vs 0.85000000]
+  ok  [ratios] eps=+1 h=3 n=101: brackets < 1
+  ok  [ratios] eps=+1 h=3: t_{m+1}/t_m for m >= h+1   [0.00059342260 vs 1.0000000]
+  ok  [ratios] eps=+1 h=3: (t_{h+1}+t_{h-1})/t_h   [0.56440894 vs 0.85000000]
+  ok  [ratios] eps=+1 h=4 n=144: brackets < 1
+  ok  [ratios] eps=+1 h=4: t_{m+1}/t_m for m >= h+1   [0.0014964536 vs 1.0000000]
+  ok  [ratios] eps=+1 h=4: (t_{h+1}+t_{h-1})/t_h   [0.83712004 vs 0.85000000]
+  ok  [ratios] eps=+1 h=5 n=225: brackets < 1
+  ok  [ratios] eps=+1 h=5: t_{m+1}/t_m for m >= h+1   [0.00085578907 vs 1.0000000]
+  ok  [ratios] eps=+1 h=5: (t_{h+1}+t_{h-1})/t_h   [0.78734283 vs 0.85000000]
+  ok  [ratios] eps=+1 h=6 n=324: brackets < 1
+  ok  [ratios] eps=+1 h=6: t_{m+1}/t_m for m >= h+1   [0.00056729808 vs 1.0000000]
+  ok  [ratios] eps=+1 h=6: (t_{h+1}+t_{h-1})/t_h   [0.75565392 vs 0.85000000]
+  ok  [ratios] eps=+1 h=7 n=441: brackets < 1
+  ok  [ratios] eps=+1 h=7: t_{m+1}/t_m for m >= h+1   [0.00041389468 vs 1.0000000]
+  ok  [ratios] eps=+1 h=7: (t_{h+1}+t_{h-1})/t_h   [0.73367920 vs 0.85000000]
+  ok  [ratios] eps=+1 h=8 n=576: brackets < 1
+  ok  [ratios] eps=+1 h=8: t_{m+1}/t_m for m >= h+1   [0.00032250875 vs 1.0000000]
+  ok  [ratios] eps=+1 h=8: (t_{h+1}+t_{h-1})/t_h   [0.71753613 vs 0.85000000]
+  ok  [ratios] eps=+1 h=9 n=729: brackets < 1
+  ok  [ratios] eps=+1 h=9: t_{m+1}/t_m for m >= h+1   [0.00026342573 vs 1.0000000]
+  ok  [ratios] eps=+1 h=9: (t_{h+1}+t_{h-1})/t_h   [0.70517183 vs 0.85000000]
+  ok  [ratios] eps=-1 h=2 n=101: brackets < 1
+  ok  [ratios] eps=-1 h=2: t_{m+1}/t_m for m >= h+1   [2.8304033e-10 vs 1.0000000]
+  ok  [ratios] eps=-1 h=2: (t_{h+1}+t_{h-1})/t_h   [0.011631383 vs 0.85000000]
+  ok  [ratios] eps=-1 h=3 n=101: brackets < 1
+  ok  [ratios] eps=-1 h=3: t_{m+1}/t_m for m >= h+1   [5.1329721e-5 vs 1.0000000]
+  ok  [ratios] eps=-1 h=3: (t_{h+1}+t_{h-1})/t_h   [0.27499557 vs 0.85000000]
+  ok  [ratios] eps=-1 h=4 n=144: brackets < 1
+  ok  [ratios] eps=-1 h=4: t_{m+1}/t_m for m >= h+1   [0.00029978618 vs 1.0000000]
+  ok  [ratios] eps=-1 h=4: (t_{h+1}+t_{h-1})/t_h   [0.52914874 vs 0.85000000]
+  ok  [ratios] eps=-1 h=5 n=225: brackets < 1
+  ok  [ratios] eps=-1 h=5: t_{m+1}/t_m for m >= h+1   [0.00021948381 vs 1.0000000]
+  ok  [ratios] eps=-1 h=5: (t_{h+1}+t_{h-1})/t_h   [0.54407796 vs 0.85000000]
+  ok  [ratios] eps=-1 h=6 n=324: brackets < 1
+  ok  [ratios] eps=-1 h=6: t_{m+1}/t_m for m >= h+1   [0.00017423959 vs 1.0000000]
+  ok  [ratios] eps=-1 h=6: (t_{h+1}+t_{h-1})/t_h   [0.55475219 vs 0.85000000]
+  ok  [ratios] eps=-1 h=7 n=441: brackets < 1
+  ok  [ratios] eps=-1 h=7: t_{m+1}/t_m for m >= h+1   [0.00014589302 vs 1.0000000]
+  ok  [ratios] eps=-1 h=7: (t_{h+1}+t_{h-1})/t_h   [0.56261867 vs 0.85000000]
+  ok  [ratios] eps=-1 h=8 n=576: brackets < 1
+  ok  [ratios] eps=-1 h=8: t_{m+1}/t_m for m >= h+1   [0.00012674119 vs 1.0000000]
+  ok  [ratios] eps=-1 h=8: (t_{h+1}+t_{h-1})/t_h   [0.56861796 vs 0.85000000]
+  ok  [ratios] eps=-1 h=9 n=729: brackets < 1
+  ok  [ratios] eps=-1 h=9: t_{m+1}/t_m for m >= h+1   [0.00011305823 vs 1.0000000]
+  ok  [ratios] eps=-1 h=9: (t_{h+1}+t_{h-1})/t_h   [0.57333071 vs 0.85000000]
+  ok  [ratios] sine correction for h >= 10   [0.037471299 vs 0.037500000]
+  ok  [ratios] eps=+1, all h >= 10   [0.73129663 vs 0.85000000]
+  ok  [ratios] eps=-1, all h >= 10   [0.68446795 vs 0.85000000]
+  ok  [ratios] eps=+1, h >= 10, m >= h+1   [0.00023426293 vs 1.0000000]
+  ok  [ratios] eps=-1, h >= 10, m >= h+1   [0.00012071238 vs 1.0000000]
+  ok  [ratios] m <= h-1, m >= 2 or 3   [7.5494356e-5 vs 1.0000000]
+  ok  [ratios] eps=+1, m = 1: t_0/t_1   [1.4315130e-27 vs 1.0000000]
+  ok  [ratios] eps=-1, m = 2: t_1/t_2, b >= 2   [2.7692054e-14 vs 1.0000000]
+  ok  [ratios] eps=-1, m = 2: t_1/t_2, b < 2   [5.6088930e-13 vs 1.0000000]
+  (endpoint: 0.0 s of processor time)
+
+PART 3. Lemma "exponent": the inequalities (12.1), (12.2), (12.3)
+  ok  (12.1) .1555 < t_5 and 12.9 > sqrt(4/.1555^2-1)
+  ok  (12.1) 3683 boxes certified, 902 boxes outside y^2 <= 4/t^2-1
+  ok  (12.2) alpha t_5 y + D^(min(2,t_5+lam_1 y)) <= .6 Lambda for 1 <= y <= 12.9: 41 boxes
+  ok  (12.3) 2 alpha + D^(2) <= .6 Lambda(12.89): 64 cells
+  ok  [exponent] .55 t_5 <= Omega(t_5)   [0.085538414 vs 0.10258952]
+  (exponent: 0.9 s of processor time)
+
+PART 4. Integrals over cells of rho, 40 cells, 1600 steps on [0,4]
+  cell of rho            I_s     I_c     I_q     I_3     J       U_3     U        right side of (14.1)
+  [0.0000,0.0125]  0.32465 0.03016 0.00901 1.05876 0.39818 0.00000 0.00000  0.14806
+  [0.0500,0.0625]  0.33876 0.03281 0.01191 1.11624 0.45197 0.00000 0.00000  0.13040
+  [0.1000,0.1125]  0.33962 0.03297 0.01480 1.12428 0.50376 0.00000 0.00000  0.12589
+  [0.1500,0.1625]  0.33188 0.03150 0.01787 1.10006 0.55467 0.00000 0.00000  0.12975
+  [0.2000,0.2125]  0.31656 0.02868 0.02118 1.04815 0.60570 0.00000 0.00000  0.14080
+  [0.2500,0.2625]  0.29399 0.02477 0.02477 0.97105 0.65729 0.00000 0.00000  0.15854
+  [0.3000,0.3125]  0.26424 0.02004 0.02864 0.87075 0.70962 0.00000 0.00000  0.18267
+  [0.3500,0.3625]  0.22727 0.01485 0.03282 0.74909 0.76278 0.00000 0.00000  0.21291
+  [0.4000,0.4125]  0.18299 0.00964 0.03734 0.60774 0.81679 0.00000 0.00000  0.24898
+  [0.4500,0.4625]  0.13130 0.00497 0.04226 0.44794 0.87165 0.00000 0.00000  0.29054
+  [0.4875,0.5000]  0.08756 0.00221 0.04626 0.31631 0.91333 0.00000 0.00000  0.32508
+  largest upper bounds   0.34039 0.03312 0.04626 1.12557 0.91333 0.00000 0.00000
+  ok  [final] I_c < .7601 in every cell, and the coefficient of l is positive
+  ok  [final] right side of (14.1) > .12 in every cell; least certified value 0.12589 in [0.1000,0.1125]
+  (integrals: 5.1 s of processor time)
+
+ALL CHECKS PASSED: 3967 certified inequalities in the parts: constants, endpoint, exponent, integrals
+exit code 0

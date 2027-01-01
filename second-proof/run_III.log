@@ -1,0 +1,3 @@
+largest left sides of (28): -0.41449, -0.31925, 0.39684
+Program III: 31600 comparisons proved
+exit 0; under -O: exit 0, same output

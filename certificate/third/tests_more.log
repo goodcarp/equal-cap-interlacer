@@ -1,0 +1,7 @@
+ok points: 6027 enclosures of T_j, n=3..100, hold the value from the definition; x_{3,1}=27/64, x_{6,1}=1/64, x_{4,1}=68-48 sqrt 2 exactly
+ok radii: 368627 values P_p(T_j), n=3..100, inside their radius, at most 0.50 of it used; every entry of the kernel's table within 2 units
+ok threshold: 336 columns at the threshold, n in [3, 4, 5, 12, 41, 100], every q: 2 binom(n,q+1) is refused, one unit more is accepted; 1360 columns with random shifts, right to the unit
+ok judge: 110884 comparisons of certify(), n=3..10, with radii put close to the values: 8110 times value = radius, refused; one unit less, accepted; every failure at its place
+ok integers: 271609 integers of the kernel, n in [3, 4, 5, 8, 12, 25, 40, 71, 100], all q from 0 to n-1, within 2 binom(n,q+1) of the exact value, at most 0.50 of it
+ok slices: 8486 values of slices, n=3..9, both routes: the judged numbers give (-1)^j N! H(-x)/(1+x)^n with y = k/n - 1
+tests_more: all passed

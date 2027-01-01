@@ -1,0 +1,1400 @@
+% Compile with Tectonic (two passes).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{microtype,booktabs,graphicx}
+\newsavebox{\vb}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\Re}{\operatorname{Re}}\renewcommand{\Im}{\operatorname{Im}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 1pt}\setlength{\emergencystretch}{2.5em}
+\hypersetup{pdftitle={A Second Proof for n >= 101}}
+\begin{document}
+\begin{center}
+{\LARGE A Second Proof for $n\ge101$}\\[7pt]
+{\large Supplement to ``One Interlacer for Every Equal-Cap Slice''}\\[7pt]
+{\large Alexander Carpenter}\\[4pt]
+29 December 2026
+\end{center}
+
+This text proves the case $n\ge101$ of Theorem 1 of the paper \emph{One Interlacer for Every Equal-Cap Slice} a second time. The outline is the one of Sections 5 to 15 of the paper. The split into two ranges, the estimates, the constants and the programs are different, and nothing is taken over from there. For $3\le n\le100$ the paper has a computed certificate, which is not used here.
+
+The proof is on paper except for explicit numerical comparisons. Programs I to IV make them in ball arithmetic (Section 10), and they are part of the proof.
+
+\textbf{Objects.} Let $n\ge3$, $r\ge1$ and $n\le k\le rn-n$ be integers, and put $d=n-1$. For an integer $m\ge0$ let $E(m)$ be the number of integer points $x$ with $0\le x_i\le rm$ for $1\le i\le n$ and $x_1+\cdots+x_n=km$. These are the integer points of the $m$-th dilate of the slice $\{x\in[0,r]^n:\sum x_i=k\}$. At a vertex of the slice at least $n-1$ coordinates are $0$ or $r$, so all coordinates are integers. Hence, by Ehrhart's theorem, $E$ is a polynomial in $m$ of degree $d$, and
+\[
+\sum_{m\ge0}E(m)t^m=\frac{H(t)}{(1-t)^n}
+\]
+with a polynomial $H=H_{r,k}$ of degree at most $d$.
+
+\textbf{Letters.} In Sections 1 to 9 each letter in the first column has only the meaning in the second.
+
+\begin{center}\small\begin{tabular}{ll}\toprule
+letter & meaning\\\midrule
+$T$ & $T(v)$, Lemma 6\\
+$V$ & leading coefficient of $P$, Lemma 6\\
+$D$ & $D(m)$, Lemma 2\\
+$R_0$ & $\lvert A+i\pi\rvert$, Lemma 7\\
+$c$ & the constant of Lemma 11\\
+$p$ & $p_s$, the masses in Lemma 3\\
+$M$ & $M_\omega$, (14)\\
+$H$ & the polynomial above\\
+$L$ & $L_m=rm+\varepsilon$, Section 2\\
+$q$ & number of violations, (9) and Lemma 6\\
+$a$ & the exponent of Section 2\\
+$x$ & the grid point; $x_i$ are coordinates\\
+$m$ & the dilate, Section 2\\\bottomrule\end{tabular}\end{center}
+
+The letters $i,l,s,t,u,v,w,y,z$ are used locally, and each lemma says what they mean. The letter $i$ is an index where a sum, a product, a range such as $0\le i\le n$ or a coefficient $[w^i]$ binds it, and it is the imaginary unit elsewhere. Subscripts and arguments keep three pairs apart: $P_m$ is a probability (Section 2) and $P(u)$ a polynomial (Lemma 6), $C_\pm(m)$ is a count (Section 2) and $C(z)$ a polynomial (Lemma 6), and $Y$ is a random variable in Lemma 3 and the normalized value from Section 5 on.
+
+\textbf{Numbers.} Equation, lemma and theorem numbers are those of this text. The equations start at (9).
+
+\section*{0\quad Reductions and lattice points}
+
+The reflection at dilation $m$ is $x_i\mapsto rm-x_i$. It preserves lattice counts and replaces $k$ by $rn-k$, which remains at least $n$. For $r>k$, nonnegativity and the sum already imply $x_i\le km$, so replacing $r$ by $k$ preserves every count.
+
+For a specified set of $q$ violations, subtract $rm+1$ from each offending coordinate. The remaining sum is $N=(k-rq)m-q$. For $q<k/r$, negative $N$ satisfies $-d\le-q\le N\le-1$, so $\prod_{i=1}^d(N+i)=0$. Otherwise stars and bars gives precisely this product divided by $d!$. At integral $q=k/r$, $N=-q$ and the product vanishes identically. This includes $m=0$.
+
+For $q>k/r$ the remaining sum is negative and nothing is counted. The bound $q\le d$ used above holds because $q\le k/r<n$. So inclusion--exclusion gives, for every integer $m\ge0$ (see Theorem 2.1 of M. Katzman, \emph{The Hilbert series of algebras of the Veronese type}, Comm. Algebra 33 (2005), 1141--1146),
+\[
+d!\,E(m)=\sum_{0\le q<k/r}(-1)^q\binom nq\prod_{i=1}^d\bigl((k-rq)m+i-q\bigr).
+\tag{9}
+\]
+Both sides are polynomials in $m$, so (9) holds for every real $m$. Lemma 6 uses it in this form.
+
+All decimal constants appearing in inequalities are exact terminating decimals. Logs are natural. Programs I to IV are part of the proof.
+
+\section*{1\quad Statement and setup}
+
+\textbf{Lemma 1.} It suffices to consider integers
+\[
+n\ge101,\qquad n\le k\le rn/2,\qquad r\le k.
+\]
+Write
+\[
+d=n-1,\quad b=k/n,\quad \rho=k/(rn),\quad
+\alpha=\tfrac12-\rho,\quad h=\min(j,n-j).
+\]
+Then $b\ge1$ and $1/n\le\rho\le1/2$.
+
+The reductions are those of Section 0, in this order. If $k>rn/2$, reflect. The new $k$ is below $rn/2$ and still at least $n$. Then, if $r>k$, replace $r$ by $k$. Now $r\le k$, and $k\le rn/2$ still holds because $k\le kn/2$. Neither step changes $E$, so neither changes $H$.
+
+Put
+\[
+x=\left(\frac{\sin(j\pi/n)}{\sin((j+1/2)\pi/n)}\right)^{2n}.
+\]
+
+We divide into two ranges:
+\[
+h\le .42\sqrt n,\qquad h>.42\sqrt n.
+\]
+
+The proof will give strict positivity of $(-1)^jH(-x)$ throughout both.
+
+\section*{2\quad Endpoint range}
+
+Use $\varepsilon=1$ on the left and $\varepsilon=-1$ on the right. Define
+\[
+\beta_m=bm-\frac{1-\varepsilon}{2},\quad
+L_m=rm+\varepsilon,\quad
+C_\varepsilon(m)=[z^{n\beta_m}](1+\cdots+z^{L_m-1})^n.
+\]
+The ranges of $m$ begin at 0 and 1, respectively. In the interior case $\beta_1=b-1\ge0$. This is the first use of the lower bound on $k$.
+
+On the left $h=j\ge1$. On the right $h=n-j\ge2$, because $j\le n-2$. This is the only place where the range of $j$ enters.
+
+On the left $C_+(m)=E(m)$. On the right $C_-(m)$ counts the integer points with $1\le x_i\le rm-1$ and sum $km$, so Ehrhart reciprocity gives
+\[
+\sum_{m\ge1}C_-(m)t^m=\frac{t^nH(1/t)}{(1-t)^n}.
+\]
+Consequently, with
+\[
+a=2\varepsilon n\log
+\frac{\sin(\pi(h+\varepsilon/2)/n)}{\sin(\pi h/n)},
+\]
+the required assertion follows in both cases from dominance of the $m=h$ term of
+\[
+\sum_m(-1)^m C_\varepsilon(m)e^{-am}.
+\]
+Here $a>0$, and $e^{-a}$ is $x$ on the left and $1/x$ on the right, so the series converges. On the right the signs agree because $n+h\equiv j\pmod2$.
+
+\subsection*{2.1\quad Derivative and concavity estimates}
+
+\textbf{Lemma 2.} For real $m\ge1$, define
+\[
+D(m)=\inf_{\theta\ge0}
+ e^{\beta_m\theta}\frac{1-e^{-L_m\theta}}{1-e^{-\theta}}.
+\]
+Then
+\[
+\frac1{m+1/2}\le(\log D_+)'(m)\le\frac1m,
+\qquad
+\frac1m\le(\log D_-)'(m)\le\log\frac m{m-1}.
+\]
+The estimates are interpreted by limits at endpoints. Both functions $D$ are concave.
+
+\textbf{Proof.} Write $L=L_m,\ \beta=\beta_m$ and
+\[
+\nu(t)=\frac1{e^t-1},\qquad \psi(t)=\frac1{4\sinh^2(t/2)}.
+\]
+Since $r\ge2b$, we have $L\ge2\beta+1$. For positive $\beta$, the minimizing tilt satisfies
+\[
+\beta=\nu(\theta)-L\nu(L\theta).
+\]
+Indeed, the right side decreases from $(L-1)/2$ to zero, by
+\[
+\psi(\theta)-L^2\psi(L\theta)>0
+\]
+when $L>1$ and $\theta>0$. This follows from increase of $\sinh u/u$. The equality case in the mean constraint gives $\theta=0$.
+
+Differentiating the optimized expression yields
+\[
+m(\log D)'=\theta\nu(\theta)
++\frac{1-\varepsilon}{2}\theta-\varepsilon\theta\nu(L\theta).
+\]
+
+Set $u=\theta/2,\ \mu_1=u\coth u,\ \mu_2=u\coth(Lu)$. Then the last display is $\mu_1-\varepsilon\mu_2$, and the tilt equation is
+\[
+(2\beta+1)u=\mu_1-Lu(\coth(Lu)-1).
+\]
+
+Now
+\[
+\begin{aligned}
+&(\mu_1-Lu(\coth(Lu)-1))\coth(Lu)-\mu_1\\
+&\hspace{10mm}=(\coth(Lu)-1)(\mu_1-Lu\coth(Lu))\le0,
+\end{aligned}
+\]
+because $s\coth s$ increases in $s>0$. Thus
+\[
+\mu_2\le\frac{\mu_1}{2\beta+1}.
+\]
+
+For the plus sign,
+\[
+\mu_1-\mu_2\ge\mu_1\frac{2\beta}{2\beta+1}
+\ge\frac{m}{m+1/2},
+\]
+using $\mu_1\ge1$ and $\beta=bm\ge m$. Also
+\[
+\mu_1-\mu_2=\theta(\nu(\theta)-\nu(L\theta))\le1.
+\]
+
+For the minus sign $\mu_1+\mu_2\ge1$. Since $\nu(\theta)\ge\beta$,
+\[
+u\le\tfrac12\log(1+1/\beta).
+\]
+Monotonicity of $s\coth s$ gives
+\[
+\mu_1+\mu_2\le\mu_1\frac{2\beta+2}{2\beta+1}
+\le(\beta+1)\log(1+1/\beta).
+\]
+The last function decreases in $\beta>0$, and $\beta=bm-1\ge m-1$. This proves the claimed chains.
+
+For concavity, write $Q=b+r\nu(L\theta)$. Implicit differentiation of the tilt equation gives
+\[
+\frac{D''}{D}
+=\theta^2Q^2-r^2\theta^2 \psi(L\theta)
+-\frac{(Q-r\theta L \psi(L\theta))^2}
+{\psi(\theta)-L^2\psi(L\theta)}.
+\]
+The two subtracted terms sum to at least $Q^2/\psi(\theta)$, by weighted Cauchy--Schwarz. This is at least $\theta^2Q^2$.
+
+Two boundary cases remain.
+
+Zero tilt occurs exactly when $L=2\beta+1$, that is $r=2b$, and then for every $m$. In this case $D(m)=L_m=rm+\varepsilon$. This is linear in $m$, hence concave, and $(\log D)'(m)=1/(m+\varepsilon/r)$ with $r=2b\ge2$. For $\varepsilon=1$ the derivative lies between $1/(m+1/2)$ and $1/m$. For $\varepsilon=-1$ it is at least $1/m$ and at most $1/(m-1/2)$. The last number is at most $\log\frac m{m-1}$, because $\log\frac{1+s}{1-s}\ge2s$ for $0<s<1$; take $s=1/(2m-1)$.
+
+Zero mean, $\beta_m=0$, occurs only for $\varepsilon=-1,\ b=1,\ m=1$. There $D(1)=1$, the limit of the infimand as $\theta\to\infty$. In general the infimand is at least $1$, because $L\ge1$, and for $\beta>0$ the choice $e^{-\theta}=\beta/(1+\beta)$ gives an upper bound:
+\[
+1\le D\le\left(1+\frac1\beta\right)^{\beta}(1+\beta).
+\]
+The right side tends to $1$ as $\beta\to0$. So $D_-$ is continuous at $m=1$, and concavity and the integrated derivative bounds hold on all of $[1,\infty)$. \hfill$\square$
+
+\subsection*{2.2\quad Local probabilities}
+
+\textbf{Lemma 3} (with the numerical integration in Lemma 4)\textbf{.} For integer $m$ with $\beta_m\ge1$, let $Y$ have weights proportional to $e^{-\theta s}$ on $0\le s<L_m$, at the optimizing tilt. Write $\sigma^2=\operatorname{Var}(Y)$. Then
+\[
+C_\varepsilon(m)=D(m)^nP_m,
+\qquad P_m=\Pr(Y_1+\cdots+Y_n=n\beta_m),
+\]
+and
+\[
+\frac{\beta_m(\beta_m+1)}3\le\sigma^2\le\beta_m(\beta_m+1),
+\qquad
+\frac{.35}{\sigma\sqrt n}<P_m<\frac{.423}{\sigma\sqrt n}.
+\]
+
+\textbf{Proof.} The coefficient identity follows by exponential tilting.
+
+For the variance lower bound, every decreasing probability mass function is a mixture of discrete uniforms on $\{0,\ldots,s\}$. The mixture weights are $(s+1)(p_s-p_{s+1})$. The conditional mean is $s/2$, and the conditional variance is $\frac13\cdot\frac s2\left(\frac s2+1\right)$. Jensen and total variance give the lower bound.
+
+For the upper bound use $\sigma^2=\psi(\theta)-L^2\psi(L\theta)$. Substituting the tilt equation gives exactly
+\[
+\sigma^2-\beta(\beta+1)=L\nu(L\theta)(2\beta+1-L)\le0.
+\]
+For $\theta=0$ the law is uniform on $L=2\beta+1$ points, and $\sigma^2=(L^2-1)/12=\beta(\beta+1)/3$.
+
+We will also need
+\[
+\sigma^2\le(L^2-1)/12.
+\]
+To see this, put $u=\theta/2$. The function
+\[
+g(u)=\frac1{u^2}-\frac1{\sinh^2u}
+\]
+decreases on $u>0$, with $g(0)=1/3$. Its derivative has the required sign because
+$\sinh^3u\ge u^3\cosh u$. For the latter inequality, the derivative of
+$3\log(\sinh u/u)-\log\cosh u$ is nonnegative precisely when
+\[
+u(3+2\sinh^2u)-3\sinh u\cosh u\ge0.
+\]
+The derivative of this last expression is $4\sinh u(u\cosh u-\sinh u)\ge0$.
+
+It follows that
+\[
+4\sigma^2=L^2g(Lu)-g(u)\le(L^2-1)/3.
+\]
+
+Let $\varphi$ be the centered characteristic function. The geometric series gives
+\[
+|\varphi(t)|^2=
+\frac{1+4\psi(L\theta)\sin^2(Lt/2)}
+{1+4\psi(\theta)\sin^2(t/2)}.
+\]
+We claim that
+\[
+|\varphi(t)|^2\le(1+4\sigma^2\sin^2(t/2))^{-1}.
+\]
+Upon cross multiplication it suffices to prove
+\[
+\sin^2(Lu)\left(1+\frac{L^2-1}{3}\sin^2u\right)
+\le L^2\sin^2u,\qquad 0\le u\le\pi/2.
+\]
+First let $\pi/L\le u\le\pi/2$. Because $\sin^2(Lu)\le1$, it is enough that
+\[
+1+\frac{L^2-1}3\sin^2u\le L^2\sin^2u,\qquad\text{that is}\qquad(2L^2+1)\sin^2u\ge3.
+\]
+Since $\sin u\ge2u/\pi\ge2/L$, the left side of the last inequality is at least $(2L^2+1)\cdot4/L^2=8+4/L^2$.
+
+Before the first zero, for $0<u<\pi/L$, use
+\[
+\left(\frac{\sin Lu}{L\sin u}\right)^2
+=\prod_{s=1}^{L-1}
+\left(1-\frac{\sin^2u}{\sin^2(\pi s/L)}\right).
+\]
+The sum of the reciprocal squared sines is $(L^2-1)/3$, by comparing the quadratic terms at zero. The product is bounded by the exponential of the negative sum of its deficits, hence by the reciprocal of one plus that sum. This proves the claim, including the uniform limit.
+
+For the lower estimate, differentiation of the logarithmic moment generating function gives the fourth cumulant
+\[
+\kappa_4=\psi(\theta)+6\psi(\theta)^2
+-L^4(\psi(L\theta)+6\psi(L\theta)^2).
+\]
+Consequently
+\[
+\kappa_4-\sigma^2-6\sigma^4
+=L^2\psi(L\theta)(1-L^2+12\sigma^2)\le0.
+\]
+Since $\sigma^2\ge2/3$, the fourth centered moment is at most $10.5\sigma^4$. Cauchy--Schwarz bounds the third absolute centered moment by $\sqrt{10.5}\sigma^3$.
+
+Set $y=\sigma\sqrt n\,t$. For $0\le y\le2.5$, the sine and cosine Taylor inequalities imply
+\[
+\Re\varphi(t)\ge1-\frac{y^2}{2n},
+\quad
+|\Im\varphi(t)|\le\frac{\sqrt{10.5}\,y^3}{6n^{3/2}}.
+\]
+Putting $u=y^2/(2n)\le6.25/202$, use
+$\log(1-u)\ge-u-u^2/(2(1-u))$. It follows that
+\[
+|\varphi(t)|^n\ge e^{-.511y^2},
+\qquad
+n|\arg\varphi(t)|\le
+\frac{\sqrt{10.5}\,y^3}{6\sqrt n(1-u)}.
+\]
+The resulting cosine bound gives
+\[
+\Re\varphi(t)^n\ge e^{-.511y^2}(1-.0021y^6),
+\]
+whose right side is positive on this interval. The two constants are needed at $y=2.5$ and $n=101$, where $u$ and $1/(n(1-u)^2)$ are largest. Program IV checks them there, and it checks the positivity.
+
+For $t\le1$, use $2\sin(t/2)\ge23t/24$. On $1\le t\le\pi$ use $2\sin(t/2)\ge2t/\pi$. The second range starts at $y=\sigma\sqrt n\ge\sqrt{202/3}>8$. For $\chi>0$,
+\[
+(1+\chi y^2/n)^{-n/2}\le(1+\chi y^2/101)^{-101/2},
+\]
+by monotonicity in $n$. A convenient tail majorant is
+\[
+\int_{y_0}^\infty(1+\chi y^2/101)^{-101/2}\,dy
+\le\frac{101}{99\chi y_0}(1+\chi y_0^2/101)^{-99/2}.
+\]
+This follows by inserting $y/y_0$ in the integrand and integrating explicitly.
+
+Fourier inversion now reduces the probability estimates to Lemma 4. \hfill$\square$
+
+\textbf{Lemma 4} (Program I)\textbf{.} Put $\chi_1=(23/24)^2$, $\chi_2=4/\pi^2$ and
+\[
+\operatorname{tail}(\chi,y_0)=\frac{101}{99\chi y_0}(1+\chi y_0^2/101)^{-99/2},
+\quad \operatorname{tail}_*=\operatorname{tail}(\chi_1,2.5)+\operatorname{tail}(\chi_2,8).
+\]
+Then
+\[
+\begin{aligned}
+\pi^{-1}\left(\int_0^{2.5}e^{-.511y^2}(1-.0021y^6)\,dy-\operatorname{tail}_*\right)&>.35,\\
+\pi^{-1}\left(\int_0^{2.5}(1+\chi_1y^2/101)^{-101/2}\,dy+\operatorname{tail}_*\right)&<.423.
+\end{aligned}
+\]
+Both integrands decrease. The right and left Riemann sums on a mesh of width $1/1000$ give respectively a lower bound exceeding .37488 and an upper bound below .42076. Program I verifies the stated inequalities.
+
+\subsection*{2.3\quad The central term}
+
+\textbf{Lemma 5} (with scalar comparisons in Program IV)\textbf{.} For $h\le.42\sqrt n$, the central term strictly dominates the sum of the absolute values of all the others.
+
+\textbf{Proof.} Define
+\[
+a_0=2\varepsilon n\log(1+\varepsilon/(2h)),
+\qquad
+\lambda_\ell=\left(\frac{D(h+\ell)}{D(h)}\right)^ne^{-a\ell}
+\]
+where $h+\ell\ge1$, the domain of Lemma 2. On the left $\lambda_{-1}$ therefore exists only for $h\ge2$. For $h=1$ the only earlier term on the left is $m=0$, which is one of the two exceptional counts below. On the right $h\ge2$, so $\lambda_{-1}$ exists.
+
+First,
+\[
+0\le a_0-a\le.16.
+\]
+Indeed, the derivative of $-\log(\sin u/u)$ is $1/u-\cot u$. By the partial fraction expansion of cotangent,
+\[
+0\le1/u-\cot u
+=2u\sum_{s\ge1}\frac1{\pi^2s^2-u^2}
+\le\frac{u}{3(1-u^2/\pi^2)}\le.34u
+\]
+for $0\le u\le\pi(.42/\sqrt{101}+.5/101)$. The mean value theorem bounds the correction by
+\[
+.34\pi^2(h+.5)/n\le.16.
+\]
+Here $(h+.5)/n\le.42/\sqrt n+.5/n$, which is largest at $n=101$. Program IV checks .34 and .16.
+
+The backward neighbor, when it exists, satisfies
+\[
+\lambda_{-1}\le e^{-n/(4h^2)}\le.243.
+\]
+For the plus sign, integrate the lower derivative bound to obtain the base $1-1/(4h^2)$ before raising to $n$. For the minus sign the base is
+\[
+\frac{1-1/h}{(1-1/(2h))^2}
+=1-\frac1{(2h-1)^2}.
+\]
+
+For the forward neighbor,
+\[
+\lambda_1\le\exp\left(.16-\frac{n}{4(h+.5)^2}\right)\le.39.
+\]
+For the plus sign, integration gives the base
+\[
+\frac{1+1/h}{(1+1/(2h))^2}=1-\frac1{(2h+1)^2}.
+\]
+For the minus sign $h\ge2$, because $j\le n-2$. (At $h=1$, $b=1$ and $r=k$ the bound for $\lambda_1$ is false.) With $t=1/h\le1/2$, the logarithm of the base is
+\[
+(h+1)\log(1+t)+(h-1)\log(1-t)+2\log(1-t/2).
+\]
+Its power series is bounded above by
+\[
+-\frac{t^2}4+t^3\left(\frac1{6(1-t^2)}-\frac1{12}\right)
+\le-\frac{t^2}4+\frac5{36}t^3
+\le-\frac{t^2}{4(1+t/2)^2}.
+\]
+For the last inequality use
+\[
+\frac{1-(1+t/2)^{-2}}{4t}
+=\frac{1+t/4}{4(1+t/2)^2}\ge .18.
+\]
+This expression decreases in $t$ and equals .18 at $t=1/2$, and $5/36<.18$.
+
+Let $m-1\ge1$, so that $m-1,m,m+1$ all lie in the domain of Lemma 2. Then concavity gives $D(m\pm1)\le D(m)\pm D'(m)$, and with the lower derivative bound
+\[
+\frac{D(m-1)D(m+1)}{D(m)^2}
+\le1-\left(\frac{D'(m)}{D(m)}\right)^2
+\le e^{-1/(m+.5)^2}.
+\]
+At $m=h\ge2$ this gives $\lambda_{-1}\lambda_1\le e^{-n/(h+.5)^2}\le.012$. At $m=h+1$ it bounds $\lambda_2/\lambda_1$, and at $m=h-1$, if $h\ge3$, it bounds $\lambda_{-2}/\lambda_{-1}$. Log-concavity of $D$ then bounds all later ratios, and the result is
+\[
+\lambda_\ell\le .39^\ell .05^{\ell-1},\qquad
+\lambda_{-\ell}\le .243^\ell .0035^{\ell-1}\qquad(\ell\ge2).
+\]
+Here the first ratio improvement uses $e^{-n/(h+1.5)^2}<.05$, and the second uses $e^{-n/(h-.5)^2}\le e^{-n/h^2}<.0035$.
+
+For completeness, all these scalar comparisons reduce to $h=1,2,3,4,5$, using
+\[
+n\ge\max(101,h^2/.42^2).
+\]
+The maximum is $101$ for $h\le4$ and $h^2/.42^2$ for $h\ge5$.
+For $h\ge5$, each expression $n/(h+s)^2$ with a fixed $s\ge0$, at the stated lower bound for $n$, is nondecreasing in $h$. Program IV checks the five values with outward rounding.
+
+Apply Lemma 3 to the ordinary terms, meaning those with $\beta_m\ge1$. The center itself is ordinary: $\beta_h=bh\ge1$ on the left, and $\beta_h=bh-1\ge1$ on the right because $h\ge2$. The probability ratio is at most
+\[
+\frac{.423\sqrt3}{.35}
+\sqrt{\frac{\beta_h(\beta_h+1)}{\beta_m(\beta_m+1)}}
+<2.1\sqrt{\frac{\beta_h(\beta_h+1)}{\beta_m(\beta_m+1)}}.
+\]
+For $m\ge h$ this is at most $2.1$. For $m<h$ the ratio under the root is
+\[
+\frac hm\cdot\frac{bh+1}{bm+1}\le\left(\frac hm\right)^2\ \text{ on the left},\qquad
+\frac hm\cdot\frac{bh-1}{bm-1}\ \text{ on the right}.
+\]
+The fraction $\frac{bh-1}{bm-1}$ decreases in $b$, since the numerator of its derivative is $m-h<0$. An ordinary term on the right has $bm\ge2$. Then $2h-m\le2h\le bhm$, and this rearranges to $\frac{bh-1}{bm-1}\le\frac{2h}m$.
+
+So for every ordinary $m=h-\ell$ the square root is at most $\sqrt2\,h/m\le\sqrt2(\ell+1)$. For $m=h-1,\ h\ge4$, it is at most $\sqrt2$. On the left $(h/(h-1))^2\le16/9$. On the right the largest value is at $b=1$, where the ratio is $\frac h{h-1}\cdot\frac{h-1}{h-2}=\frac h{h-2}\le2$.
+
+If $h\ge4$, the two ordinary neighbors together contribute at most
+\[
+2.1\max\left\{.39+\frac{\sqrt2\cdot.012}{.39},
+\sqrt2\cdot.243+\frac{.012}{.243}\right\}<.911.
+\]
+Indeed the bound $\lambda_1+\sqrt2\,\lambda_{-1}$ is to be maximized over $\lambda_1\le.39,\ \lambda_{-1}\le.243,\ \lambda_{-1}\lambda_1\le.012$. Since $.012<.39\cdot.243$, the maximum lies on the arc $\lambda_{-1}\lambda_1=.012$, and it lies at one of its two ends because $s+\mathrm{const}/s$ is convex in $s$. The same bound holds if there is only one ordinary neighbor.
+
+For $h\le3$ the simpler bounds $\lambda_1<.15$ and $\lambda_{-1}<.061$ hold. Let the backward neighbor $m=h-1$ be ordinary. The ratio under its square root is at most 6 in every case:
+
+\begin{itemize}
+\item[$\bullet$] on the left it is at most $(h/(h-1))^2\le4$;
+\item[$\bullet$] on the right with $h=3$ it decreases in $b$, so it is at most $3$, its value at $b=1$;
+\item[$\bullet$] on the right with $h=2$ the term $m=1$ is ordinary only for $b\ge2$, and the ratio is
+\[
+\frac{2(2b-1)}{b-1}=4+\frac2{b-1}\le6 .
+\]
+\end{itemize}
+
+The square root is therefore at most $\sqrt6$, and the two neighbors together contribute at most
+\[
+2.1(.15+\sqrt6\cdot.061)<.63<.911 .
+\]
+The value $6$ is attained, at $n=101,\ r=4,\ k=202,\ j=99$. (The general bound $\sqrt2\,h/m\le2\sqrt2$ would also do. It gives $2.1(.15+2\sqrt2\cdot.061)<.678$.)
+
+By the bound $\sqrt2(\ell+1)$ for the square roots and $\sum_{\ell\ge2}(\ell+1)v^{\ell-1}=v(3-2v)/(1-v)^2$, the combined ordinary tails contribute at most
+\[
+2.1\left(
+\frac{.39\,u}{1-u}
++\sqrt2\frac{.243\,v(3-2v)}{(1-v)^2}
+\right)<.019,
+\qquad u=.39\cdot.05,\quad v=.243\cdot.0035.
+\]
+
+Two exceptional counts remain.
+
+On the left, $C_+(0)=1$. At the center,
+\[
+D(h)\ge2h+1,\qquad D(h)\ge bh.
+\]
+For the first inequality restrict the optimizer's sum to $0,\ldots,2h$ and use arithmetic-geometric mean with $bh\ge h$. For the second restrict it to $0,\ldots,\lfloor bh\rfloor$, whose terms after multiplication by $e^{bh\theta}$ are at least one.
+
+The relative contribution of $m=0$ is $e^{ah}/(D(h)^nP_h)$. Let $\sigma_h^2$ be the variance of Lemma 3 at $m=h$. Then $1/P_h<\sigma_h\sqrt n/.35$, and
+\[
+\sigma_h\le\sqrt{bh(bh+1)}\le\sqrt2\,bh\le\sqrt2\,D(h),\qquad
+D(h)^{-(n-1)}\le(2h+1)(2h+1)^{-n}.
+\]
+From $a\le a_0$ we get $e^{ah}\le(1+1/(2h))^{2nh}$. With $\sqrt2\le2$ the relative contribution is at most
+\[
+\frac{2(2h+1)\sqrt n}{.35}
+\exp\left[-n\left(\log(2h+1)-2h\log(1+1/(2h))\right)\right].
+\]
+The parenthesized difference exceeds .28 at $h=1$. For $h\ge2$ it exceeds $\log5-1>.28$, because $2h\log(1+1/(2h))\le1$. The prefactor is at most $\left(4.8+\frac2{.35\sqrt n}\right)n<6n$, because $h\le.42\sqrt n$. The contribution is below $10^{-6}$.
+
+On the right, only $m=1,\ b<2$ can be exceptional. Every $\theta\ge0$ bounds the coefficient $C_-(1)$ from above, so $C_-(1)\le D(1)^n$, also when $\beta_1=0$. Integrating $(\log D_-)'\ge1/m$ gives $D(h)\ge h\,D(1)$. From $a\le a_0$ we get $e^{a(h-1)}\le(1-1/(2h))^{-2n(h-1)}$. Finally $1/P_h<\sigma_h\sqrt n/.35$ and $\sigma_h\le\sqrt{(bh-1)bh}<bh<2h$. Its relative contribution is at most
+\[
+\frac{2h\sqrt n}{.35}
+\exp\left[-n\left(\log h+2(h-1)\log(1-1/(2h))\right)\right].
+\]
+The expression in the inner parentheses exceeds $1/9$. At $h=2$ it is $\log(9/8)$, and at $h=3$ it is $\log3+4\log(5/6)$. For $h\ge4$ use $-\log(1-u)\le u/(1-u)$ with $u=1/(2h)$ and $2(h-1)/(2h-1)<1$ to bound it below by $\log4-1$.
+
+The prefactor is at most $2.4n<3n$, and $3ne^{-n/9}<.005$.
+
+All scalar comparisons of this proof are in Program IV, at $n=101$ and, for $h=5$, at $n=25/.42^2$. The two exponential bounds $6ne^{-.28n}$ and $3ne^{-n/9}$ decrease for $n\ge101$, because $1/n$ is below $.28$ and below $1/9$.
+
+Altogether the competitors contribute less than
+\[
+.911+.019+.005+.000001=.935001<1.
+\]
+This proves the endpoint assertion. \hfill$\square$
+
+\section*{3\quad Bulk identities and geometry}
+
+From now on $h>.42\sqrt n$, so $h\ge5$. Put
+\[
+a_*=n\rho=k/r,\qquad A=-\log x,\qquad z_\ell=A+(2\ell+1)i\pi.
+\]
+
+\textbf{Lemma 6.} Define the translated polynomial and its leading coefficient by
+\[
+P(u)=\frac1{d!}\sum_{q<a_*}(-1)^q\binom nq
+ \prod_{i=1}^d((k-rq)u+i-a_*),\qquad V=[u^d]P.
+\]
+Then $E(m)=P(m+1/r)$, and
+\[
+|P(0)|\le1,\qquad V\ge2^d/n.
+\]
+For
+\[
+C(z)=\sum_{s=1}^d\frac{s![u^s]P}{d!V}z^{d-s},
+\]
+let
+\[
+J(v)=\alpha v+\log\frac{v/2}{\sinh(v/2)},\qquad
+T(v)=\sum_{s=0}^{n-2}[w^s]e^{nJ(w)}v^s,
+\]
+\[
+K(t)=\prod_{i=0}^n(1+(i/a_*-1)t)^{-1}.
+\]
+For any $0\le\tau<1$,
+\[
+C(z)=
+\frac{\int_{\mathbb R}K(\tau+iy)T((\tau+iy)z/k)\,dy}
+{\int_{\mathbb R}K(\tau+iy)\,dy},
+\]
+and the denominator is positive. Moreover
+\[
+\frac{H(-e^{-A})}{(1+e^{-A})^n}
+=\frac{P(0)}{1+e^{-A}}
++d!V\sum_{\ell\in\mathbb Z}\frac{e^{z_\ell/r}C(z_\ell)}{z_\ell^n}.
+\tag{10}
+\]
+
+\textbf{Proof.} The translation follows from (9) with $(k-rq)/r=a_*-q$.
+
+If $a_*$ is integral then $P(0)=0$. Otherwise write $q_0=\lfloor a_*\rfloor$. The partial alternating binomial sum gives
+\[
+|P(0)|=\binom d{q_0}\prod_{i=1}^d\frac{|i-a_*|}{i}\le1,
+\]
+since the product of the first $q_0$ distances is at most $q_0!$, and that of the others at most $(d-q_0)!$.
+
+The normalized volume $V$ is obtained by eliminating the last coordinate, identifying the affine lattice with $\mathbb Z^d$. The slice contains the central section of the box of side two centered at $(b,\ldots,b)$, since $1\le b\le r-1$. The second inequality holds because $n\le k\le rn/2$ gives $r\ge2b\ge2$, and so $b\le r/2\le r-1$. In the first $d$ coordinates its volume is $2^d$ times the probability that a sum of $d$ independent uniforms on $[-1,1]$ belongs to $[-1,1]$. The density is symmetric and unimodal, by convolution. Cover its support by at most $n$ intervals of length two. The central interval has maximal mass, proving the volume bound.
+
+The coefficient identity needed below is
+\[
+[v^d]e^{Xv+nJ(v)}=\frac1{d!}\prod_{i=1}^d(X+i-a_*).
+\]
+Indeed, the residue substitution $w=e^v-1$ turns its left side into
+$[w^d](1+w)^{X+n-a_*-1}$.
+
+The poles of $K$ on the right of the integration line are $t_q=a_* /(a_*-q)$, with $q<a_*$. Their residues are
+\[
+-\frac{a_*}{n!}(-1)^q\binom nq(a_*-q)^d.
+\]
+Closing to the right gives the negative of their sum times $2\pi$ in the $dy$ integral. This is a positive multiple of $d!V$. The same calculation with $t^s$ multiplies the $q$-th summand by $t_q^s$. As $t_q/k=1/(k-rq)$, the coefficient identity proves the claimed formula for $C$. All contour closures are justified by decay of at least order two, even if one factor of $K$ is constant.
+
+For $A>0$, apply Poisson summation to the function $u^s e^{-(A+i\pi)u}\mathbf1_{u>0}$, shifted by $1/r$, for $s\ge1$. Its transform contributes $s!/z_\ell^{s+1}$, with the translation factor $e^{z_\ell/r}$. The shift $1/r$ is strictly between zero and one because $r\ge2$. The constant polynomial term gives a geometric series separately. This gives (10). All frequency series have locally uniform convergence away from their poles because $s\ge1$, so continuation gives (10) for real $A$ of either sign. \hfill$\square$
+
+\textbf{Lemma 7.} Put $R_0=|A+i\pi|$, $\phi=\arg(A+i\pi)$, and $U=.226$. Then
+\[
+R_0/n<U,\qquad R_0^2/n<6.5,\qquad
+|n\phi-(j+1/4)\pi|<.03.
+\]
+
+\textbf{Proof.} The real quantity $A/\pi$ is the average of $\cot u$ over the interval of center $u_0=(j+1/4)\pi/n$ and half-width $\delta=\pi/(4n)$.
+
+By $|\cot u|\le1/\operatorname{dist}(u,\pi\mathbb Z)$, its absolute average is at most the average of the reciprocal distance. The open interval never contains $\pi/2$. That would need $j<n/2<j+1/2$, that is $2j<n<2j+1$, which no integers satisfy. So the distance is linear on the interval, its reciprocal is convex, and the average is at most the mean of the two end values. The distances at the ends are $h\pi/n$ and $(h+1/2)\pi/n$ if $j<n/2$, and $h\pi/n$ and $(h-1/2)\pi/n$ if $j\ge n/2$. In both cases
+\[
+|A|/n\le\tfrac12(1/h+1/(h-.5))\le19/(18h).
+\]
+The last step uses $h/(h-.5)\le10/9$ for $h\ge5$. For the first assertion insert $h\ge5$, for the second $h>.42\sqrt n$:
+\[
+\frac{R_0}n\le\sqrt{\left(\frac{19}{90}\right)^2+\left(\frac\pi{101}\right)^2}<.2134<U,\qquad
+\frac{R_0^2}n\le\left(\frac{19}{18\cdot.42}\right)^2+\frac{\pi^2}{101}<6.5 .
+\]
+Program IV checks both.
+
+For the angle use
+\[
+|\cot'' u|\le2\csc^3 u.
+\]
+The average differs from $\cot u_0$ by at most $\delta^2/(3\sin_{\min}^3)$. The derivative of inverse cotangent on the resulting range has magnitude bounded by $\sin_{\max}^2$, where the extrema are taken over the interval. Concavity of sine and reflection about $\pi/2$ give
+\[
+\frac{\sin_{\max}}{\sin_{\min}}\le\frac h{h-.5},
+\qquad \sin_{\min}\ge2(h-.5)/n.
+\]
+Therefore
+\[
+|n\phi-nu_0|
+\le\frac{\pi^2}{96(h-.5)}
+\left(\frac h{h-.5}\right)^2<.03.
+\]
+The largest bound occurs at $h=5$. \hfill$\square$
+
+\section*{4\quad Centering and contour estimates}
+
+Write $J_0(v)=J(v)-\alpha v$.
+
+\textbf{Lemma 8.} For $|v|\le2.1$,
+\[
+|J_0(v)|\le.046|v|^2,\qquad |J_0''(v)|\le.12.
+\]
+On $|v|\le.5$, $|J_0''(v)|\le.086$ and $\Re J_0''(v)<0$. For $|v|=3$,
+\[
+\Re J(v)\le.43+3\alpha^2.
+\]
+
+\textbf{Proof.} The product for the hyperbolic sine gives
+\[
+J_0(v)=-\sum_{s\ge1}\log(1+v^2/(4\pi^2s^2)).
+\]
+Write $u=|v|^2/(4\pi^2)$. By the absolutely convergent series,
+\[
+|J_0(v)+v^2/24|\le\frac{|v|^4}{2880(1-u)},\qquad
+|J_0''(v)|\le\frac{1+u}{12(1-u)^2}.
+\]
+These follow from $\sum s^{-2}=\pi^2/6$ and $\sum s^{-4}=\pi^4/90$. Both majorants, the first after division by $|v|^2$, increase with $|v|$, so it is enough to evaluate them on the boundary circles. Program IV does this. Rounded up, the values are .0434 and .1175 at $|v|=2.1$, and .0850 for the second one at $|v|=.5$. This proves the first three bounds. For the real part of the second derivative, the nonconstant terms are bounded by the second majorant minus $1/12$. At $|v|=.5$ that is below .0017, so the leading term $-1/12$ dominates on the smaller disk.
+
+At radius three, putting $v=3e^{i\gamma}$ and $t=\cos\gamma$, the linear and quadratic real parts sum to
+\[
+3\alpha t+3/8-3t^2/4\le3/8+3\alpha^2.
+\]
+The remaining absolute series is at most $81/(2880(1-u))<.037$, and $3/8+.037=.412<.43$ (Program IV). \hfill$\square$
+
+\textbf{Lemma 9.} There exists $0\le\tau<1$ such that, with
+\[
+\xi_i=\frac{i/n-\rho}{\rho+(i/n-\rho)\tau},\quad
+s_1=\sum_{i=0}^n\xi_i,\qquad B=\sum_{i=0}^n\xi_i^2,
+\]
+one has
+\[
+s_1=(A/b)J'(A\tau/k).
+\tag{11}
+\]
+Define
+\[
+F(y)=e^{iys_1}\prod_{i=0}^n(1+iy\xi_i)^{-1},
+\]
+\[
+I=\frac{\sqrt B}{2}\int_{\mathbb R}F(y)\,dy,\qquad
+I_0=\frac{\sqrt B}{2}\int_{\mathbb R}e^{-iys_1}F(y)\,dy.
+\]
+Then
+\[
+I\ge\sqrt{\pi/(2e)}>.760,\quad I_0>0,\quad \sqrt B\le n^2.
+\]
+
+\textbf{Proof.} At $\tau=0$ the residual of (11) is
+\[
+(n+1)\alpha/\rho-A\alpha/b\ge0.
+\]
+It is nonnegative because $\alpha\ge0$, $(n+1)/\rho\ge2(n+1)$, and Lemma 7 with $h\ge5$ gives $A/b\le|A|\le19n/90$.
+
+As $\tau\uparrow1$, $\xi_0\to-\infty$ and the remaining terms have finite limits. Lemma 8 bounds the right side, so continuity gives a root.
+
+Let $\tau\le1/2$. Negative slopes have magnitude at most $1/(1-\tau)\le2$, and positive slopes are at most $(1-\rho)/\rho\le n-1$. Hence $B\le(n+1)n^2\le n^4$.
+
+Let $\tau>1/2$. Positive slopes are at most $1/\tau<2$, so their squares sum to at most $4(n+1)$. Lemma 8 gives $|J'(v)|\le.5+.086|v|$ for $|v|\le.5$, and here $|v|=|A|\tau/k<.226$. So by (11) the sum of the negative magnitudes is at most
+\[
+2(n+1)+.226n(.5+.086\cdot.226)<3n .
+\]
+The sum of their squares is at most the square of this sum. Hence $B\le4(n+1)+9n^2\le n^4$.
+
+In both cases $\sqrt B\le n^2$. The three comparisons with $n$ are in Program IV at $n=101$; after division by $n$, $n^4$ and $n^4$ their left sides decrease with $n$.
+
+The function $F$ is the characteristic function of the mean-zero sum $\sum_i \xi_i(1-X_i)$, where the $X_i$ are independent mean-one exponentials. Its variance is $B$. Its continuous density $f$ is log-concave, by the convolution theorem for log-concave densities. The summands of both signs ensure positive density at the mean. Jensen's inequality and the Gaussian maximum-entropy bound give
+\[
+\log f(0)\ge\int f\log f\ge-\tfrac12\log(2\pi eB).
+\]
+The latter inequality also follows immediately by nonnegativity of relative entropy against the centered Gaussian of variance $B$. Fourier inversion gives $I=\pi\sqrt B f(0)$, proving the bound.
+
+Finally $K(\tau+iy)=K(\tau)e^{-iys_1}F(y)$, with $K(\tau)>0$. Lemma 6 gives $I_0>0$. \hfill$\square$
+
+\subsection*{4.1\quad The first contour envelope}
+
+\textbf{Lemma 10.} Define
+\[
+f_\rho(u)=\max\left\{\frac{3u}{4},
+\frac{u}{\rho+\sqrt{\rho^2+u^2}}\right\}.
+\]
+For every $S$ satisfying
+\[
+1/n\le S\le\int_0^1 f_\rho(u)^2\,du-\frac1n,
+\]
+one has, for $y\ne0$,
+\[
+\sqrt B\,|F(y)|\le
+\sqrt{y^{-2}+nS}\,(1+y^2)^{-nS/2}.
+\tag{12}
+\]
+
+\textbf{Proof.} For $0\le z<1$, solve $|(u-\rho)/(\rho+(u-\rho)\tau)|\le z$. The unrestricted interval has endpoints
+\[
+\rho\frac{1-(1-\tau)z}{1+\tau z},
+\qquad
+\rho\frac{1+(1-\tau)z}{1-\tau z},
+\]
+and length $2\rho z/(1-\tau^2z^2)\le2\rho z/(1-z^2)$.
+
+Its clipped length is also at most $4z/3$. For $z\ge3/4$ this is automatic. When $\tau z\le1/2$ it follows from $2\rho\le1$. When $\tau z>1/2$, consider the clipped length as a function of $\rho$. It increases until the upper endpoint reaches one and decreases afterwards. Its maximum over unrestricted positive $\rho$ is consequently at most
+\[
+\frac{2z}{(1+\tau z)(1+(1-\tau)z)}
+\le\frac{2z}{1+z}\le4z/3.
+\]
+Now order the absolute slopes, $|\xi|_{(0)}\le|\xi|_{(1)}\le\cdots\le|\xi|_{(n)}$. We claim
+\[
+|\xi|_{(i)}\ge f_\rho(i/n)\qquad(0\le i\le n).
+\]
+Put $z=|\xi|_{(i)}$ and $u=i/n$. If $z\ge1$ there is nothing to prove, because $f_\rho<1$ on $[0,1]$. Let $z<1$. At least $i+1$ of the points $0,1/n,\ldots,1$ lie in the clipped interval that belongs to $z$. A closed interval of length $s$ contains at most $ns+1$ of them. So $i\le ns$, and
+\[
+u\le\min\left(\frac{2\rho z}{1-z^2},\ \frac{4z}3\right).
+\]
+The second bound says $z\ge3u/4$. The first says $uz^2+2\rho z-u\ge0$, which for $u>0$ means $z\ge\dfrac{-\rho+\sqrt{\rho^2+u^2}}u=\dfrac u{\rho+\sqrt{\rho^2+u^2}}$. Together they give $z\ge f_\rho(u)$.
+
+Remove a largest slope of magnitude $\xi_{\max}$, and denote the remaining magnitudes, in increasing order, by $v_i$, $0\le i<n$. Then
+\[
+\sqrt B\,|F(y)|
+\le\frac{\sqrt{y^{-2}+\sum v_i^2}}
+{\prod_i\sqrt{1+y^2v_i^2}}.
+\]
+The right side decreases in each $v_i^2$, since its logarithmic derivative is
+\[
+\tfrac12\left(\frac1{y^{-2}+\sum v_i^2}
+-\frac1{y^{-2}+v_i^2}\right)\le0.
+\]
+
+Replace each $v_i$ by $f_\rho(i/n)$, $0\le i<n$. These replacements are at most one. By concavity of $\log(1+y^2s)$ on $0\le s\le1$, its value is at least $s\log(1+y^2)$. The sum $Q$ of the replacement squares satisfies
+\[
+Q\ge n\int_0^1 f_\rho(u)^2\,du-1\ge nS.
+\]
+Finally
+\[
+\sqrt{y^{-2}+Q}(1+y^2)^{-Q/2}
+\]
+decreases in $Q\ge1$, because
+$\log(1+y^2)\ge y^2/(1+y^2)$. This proves (12). \hfill$\square$
+
+\subsection*{4.2\quad The second contour envelope}
+
+\textbf{Lemma 11.} Set
+\[
+c=\frac2e\rho^\rho(1-\rho)^{1-\rho},
+\qquad \Delta_y=\sqrt{1+c^2y^2}.
+\]
+Then
+\[
+\sqrt B\,|F(y)|\le
+4\min\left(\sqrt B,\frac{\sqrt{n+1}}{|y|}\right)\Delta_y^{-(n-1)}.
+\tag{13}
+\]
+In particular $I_0\le20n^2$.
+
+\textbf{Proof.} Choose a nearest integer $l$ to $a_*=n\rho$. Remove that grid point and the point with the largest absolute slope. These are two different points. The slope $\xi_i$ increases with $i$ and changes sign at $a_*$, so the largest absolute slope occurs at $i=0$ or $i=n$, and $1\le a_*\le n/2$ gives $1\le l<n$.
+
+The product of all distances $|i-a_*|$ except the nearest one is
+\[
+\Gamma(1+a_*)\Gamma(1+n-a_*)
+\frac{|\sin(\pi(a_*-l))|}{\pi|a_*-l|}.
+\]
+This follows from the gamma recurrence and reflection formula, with the continuous limit at integral $a_*$. The sine fraction is at least $2/\pi$. Stirling's lower bound $\Gamma(1+s)\ge\sqrt{2\pi s}(s/e)^s$ gives
+\[
+\prod_{i\ne l}|i/n-\rho|
+\ge4\sqrt{a_*(n-a_*)}(c/2)^n.
+\]
+Removing the second point cannot decrease this product, because its distance $|i/n-\rho|$ is at most one.
+
+The sum of the $n+1$ slope denominators is
+$(n+1)((1-\tau)\rho+\tau/2)\le(n+1)/2$. By arithmetic-geometric mean, the product of the $n-1$ remaining denominators is at most
+\[
+2^{1-n}\bigl(1+2/(n-1)\bigr)^{n-1}\le2^{1-n}e^2.
+\]
+Consequently the product of the $n-1$ remaining slope magnitudes is at least
+\[
+2e^{-2}\sqrt{a_*(n-a_*)}\,c^n\ge \tfrac14c^{n-1},
+\]
+using $a_*\ge1,\ a_*\le n/2,\ c\ge1/e,\ n\ge101$. Indeed $a_*(n-a_*)\ge n-1$, and $2e^{-2}\sqrt{n-1}\,e^{-1}>1/4$ (Program IV).
+
+Convexity of $s\mapsto\log(1+y^2e^{2s})$ implies
+\[
+\prod_{\rm remaining}\sqrt{1+y^2\xi_i^2}
+\ge\left(1+c^2y^2\,4^{-2/(n-1)}\right)^{(n-1)/2}
+\ge\tfrac14 \Delta_y^{n-1}.
+\]
+The largest slope supplies the further factor
+\[
+\frac{\sqrt B}{\sqrt{1+y^2\xi_{\max}^2}}
+\le\min(\sqrt B,\sqrt{n+1}/|y|).
+\]
+This proves (13).
+
+It also gives
+\[
+I_0\le4n^2\int_0^\infty(1+y^2/e^2)^{-50}dy
+\le4n^2\frac{\pi e}{2}<20n^2.
+\]
+Program IV checks $2\pi e<20$. \hfill$\square$
+
+\section*{5\quad Principal phase and normalization}
+
+\textbf{Lemma 12.} The signed principal phase is within
+\[
+\boxed{\pi/4+.092<.878}
+\]
+of zero modulo $2\pi$. In particular its cosine exceeds .638.
+
+\textbf{Proof.} Define, for the positive frequencies $\omega=\pi,3\pi,5\pi,\ldots$ of (10),
+\[
+z=A+i\omega,\quad R=|z|,\quad v=R/n,\quad
+W=(R_0/R)^n,
+\]
+and put
+\[
+G_\omega(y)=
+\exp\left(nJ((\tau+iy)z/k)-nJ(A\tau/k)-iys_1\right).
+\]
+The phase at $y=0$ for the principal wave, including $z^{-n}$, is
+\[
+\Theta=\frac{\pi}{r}+\frac{\pi\alpha\tau}{b}
+-n\phi+n\Im J_0((A+i\pi)\tau/k).
+\]
+Here $1/r=\rho/b$, because $\rho=k/(rn)$ and $b=k/n$. Hence
+\[
+0\le\frac1r+\frac{\alpha\tau}{b}
+=\frac{\rho+(1/2-\rho)\tau}{b}\le\frac12.
+\]
+The upper bound uses $b\ge1$.
+
+Because $J_0'(0)=0$, Lemma 8 bounds the remaining imaginary part by
+\[
+n|\Im J_0((A+i\pi)\tau/k)|
+\le\pi\cdot.086\,U<.062.
+\]
+Lemma 7 now yields
+\[
+|\Theta+j\pi|\le\pi/4+.03+.062.
+\]
+The principal modulus at the center is at least one, since on the vertical segment the second derivative of $\Re J_0$ with respect to imaginary displacement is $-\Re J_0''>0$, and its first derivative is initially zero.
+
+More generally for $v\le1/2$, writing $M_\omega=|G_\omega(0)|$, the same Taylor estimate gives
+\[
+M_\omega\le e^{.043\omega^2/n}.
+\tag{14}
+\]
+Program IV checks $\pi\cdot.086\,U<.062$, $\pi/4+.092<.878$ and $\cos(.878)>.638$. \hfill$\square$
+
+We now normalize (10) by the positive factor
+\[
+\mathcal N=\frac{I_0 R_0^n}{2d!V e^{A/r+nJ(A\tau/k)}}.
+\tag{15}
+\]
+Write
+\[
+Y=\mathcal N\,\frac{(-1)^jH(-e^{-A})}{(1+e^{-A})^n}.
+\]
+The conjugate frequency pair for $\omega>0$ contributes to $Y$ precisely the real part of
+\[
+(-1)^je^{i\omega/r-in\arg z}W\,
+\frac{\sqrt B}{2}\int_{\mathbb R} F(y)e^{-iys_1}
+e^{-nJ(A\tau/k)}T((\tau+iy)z/k)\,dy.
+\tag{16}
+\]
+This equality uses $I_0$ in (15). In particular there is no ratio $I/I_0$ in the error estimates.
+
+For $v\le1/2$ we replace the integrand on $|y|\le4$ by $F(y)G_\omega(y)$, with the truncation cost estimated later. Its constant approximation is $F(y)G_\omega(0)$, whose full integral is $IG_\omega(0)$ in the convention of (16).
+
+\section*{6\quad Leading local frequencies}
+
+\textbf{Lemma 13.} For $\omega=\pi,3\pi$ and $|y|\le4$, put $t=|y|\sqrt{n/101}$. The average over $y,-y$ of
+\[
+\left|\frac{G_\omega(y)}{G_\omega(0)}-1\right|
+\]
+is at most
+\[
+\sinh(p_\omega t)+\cosh(p_\omega t)(e^{.44t^2}-1),
+\qquad p_\omega=\omega(\alpha+.045).
+\tag{17}
+\]
+
+\textbf{Proof.} The complex logarithm of the ratio, with its explicit exponent as the branch, is a linear term $wy$ plus a remainder. Equation (11) gives
+\[
+w=\frac{i}{b}\left(zJ'(z\tau/k)-AJ'(A\tau/k)\right).
+\]
+On the segment from $A$ to $z$,
+\[
+|z|/n\le\sqrt{U^2+8\pi^2/101^2}<.243.
+\]
+The derivative of $\zeta J'(\zeta\tau/k)$ is bounded by
+$\alpha+2(.086)(.243)<\alpha+.045$. Thus $|w|\le p_\omega$. Since $n\ge101$ we have $t\ge|y|$, so $|wy|\le p_\omega t$ and $y^2\le t^2$.
+
+For the second derivative in $y$, all arguments of $J$ lie within radius $.243\sqrt{17}<2.1$. The quadratic remainder has magnitude at most
+\[
+.06(R^2/n)y^2
+\le.06(6.5+8\pi^2/101)y^2<.44t^2.
+\]
+For complex $u$,
+\[
+\frac{|e^u-1|+|e^{-u}-1|}{2}
+=2\cosh(\Re u/2)|\sinh(u/2)|
+\le\sinh|u|.
+\]
+Also $(|e^u|+|e^{-u}|)/2\le\cosh |u|$. Apply the triangle inequality to the linear exponential and then the quadratic remainder. This proves (17). \hfill$\square$
+
+\textbf{Lemma 14} (Program II)\textbf{.} For every $\rho\in[1/n,1/2]$, choose its interval
+$[i/100,(i+1)/100]$, $0\le i<50$, allowing either choice at shared endpoints. Set
+\[
+\rho_+=(i+1)/100,\quad \alpha_+=(50-i)/100,\quad
+S=\frac1{1000}\sum_{s=1}^{999}f_{\rho_+}(s/1000)^2-.01.
+\tag{18}
+\]
+Then $S>.18$ and (12) holds with this $S$.
+
+Writing $N=101S$ and $p_+=\omega(\alpha_++.045)$, the two local variation bounds before multiplication by $WM_\omega$ are
+\[
+\boxed{\mathcal E_\pi<.36,\qquad \mathcal E_{3\pi}<1.3.}
+\tag{19}
+\]
+Here $\mathcal E_\omega$ is the integral over $0\le y\le4$ of $\sqrt B\,|F(y)|$ times the average in Lemma 13. Since $|F(-y)|=|F(y)|$, replacing $G_\omega(y)$ by $G_\omega(0)$ on $|y|\le4$ in (16) costs at most $WM_\omega\mathcal E_\omega$.
+
+\textbf{Proof and mesh justification.} The function $f_\rho(u)$ increases in $u$ and decreases in $\rho$. Thus (18) is a lower sum for its squared integral, with .01 removed. This exceeds the required removal $1/n$.
+
+Changing variables to $t=|y|\sqrt{n/101}$ in (12) gives the upper density
+\[
+\sqrt{t^{-2}+N}
+\exp\left(-\frac{N t^2}{2}
+\frac{\log(1+\bar t^{\,2})}{\bar t^{\,2}}\right),\qquad \bar t=\min(t,4).
+\]
+Indeed $|y|\le\min(t,4)$, and $\log(1+u)/u$ decreases for $u>0$. Extend the resulting positive majorant to all $t\ge0$.
+
+For $0\le t\le4$, the product to integrate is
+\[
+\sqrt{1+Nt^2}(1+t^2)^{-N/2}
+\frac{\sinh(p_+t)+\cosh(p_+t)(e^{.44t^2}-1)}{t}.
+\tag{20}
+\]
+The first factor decreases because $N>1$. The second increases by its power series with nonnegative coefficients. On each interval of width $1/500$ use the left endpoint of the first factor and the right endpoint of the second.
+
+For $t\ge4$, put
+\[
+N'=N\log(17)/32-.44.
+\]
+Here $\bar t=4$ and $t^{-2}\le1$, so the upper density is at most $\sqrt{1+N}\,e^{-Nt^2\log(17)/32}$. The other factor satisfies
+\[
+\sinh(p_+t)+\cosh(p_+t)(e^{.44t^2}-1)=\cosh(p_+t)\,e^{.44t^2}-e^{-p_+t}\le e^{p_+t+.44t^2}.
+\]
+So the integrand is bounded by $\sqrt{1+N}\,e^{p_+t-N't^2}$. Its tangent exponential at four gives the tail upper bound
+\[
+\sqrt{1+N}\frac{e^{4p_+-16N'}}{8N'-p_+}.
+\tag{21}
+\]
+Program II checks $8N'>p_+$, the bounds $.18<S<1$, and the sums of (20) and (21). \hfill$\square$
+
+\textbf{Lemma 15} (with scalar comparisons in Program IV)\textbf{.} The two wave amplitudes satisfy
+\[
+W_\pi M_\pi<1.005,\qquad W_{3\pi}M_{3\pi}<.0035.
+\]
+Their combined local variation is below
+\[
+1.005(.36)+.0035(1.3).
+\]
+Their constant approximations, extended to the full contour, contribute at least $(.638-.0035)I$.
+
+\textbf{Proof.} For every frequency $R^2=R_0^2+\omega^2-\pi^2$, and $R_0^2<6.5n$ by Lemma 7. Hence
+\[
+W\le\left(1+\frac{\omega^2-\pi^2}{6.5n}\right)^{-n/2}.
+\tag{22}
+\]
+The negative logarithm of the right side is $\frac n2\log(1+s)$ with $s=(\omega^2-\pi^2)/(6.5n)$. Its derivative in $n$ is
+\[
+\tfrac12\left[\log(1+s)-\frac s{1+s}\right]\ge0,
+\]
+since the bracket vanishes at $s=0$ and has the derivative $s/(1+s)^2\ge0$. The exponent in (14) decreases with $n$. It suffices to compute at 101. Both leading frequencies satisfy $v<1/2$, by Lemma 7. Equations (14), (19), (22) and Lemma 12 give all assertions. \hfill$\square$
+
+\section*{7\quad All other local frequencies}
+
+\textbf{Lemma 16} (with scalar comparisons in Program IV)\textbf{.} In the range $v\le1/2,\ \omega\ge5\pi$,
+\[
+W\le
+\begin{cases}
+e^{-.94\omega}&\omega=5\pi,7\pi,\\
+e^{-1.28\omega}&\omega\ge9\pi.
+\end{cases}
+\tag{23}
+\]
+
+\textbf{Proof.} The right side of (22) decreases with $n$, by the derivative computed in the proof of Lemma 15. Since $R\ge\omega$, the condition $v=R/n\le1/2$ forces $n\ge2\omega$. So in (22) the worst permitted $n$ is $\max(101,2\omega)$. This is $101$ for $\omega\le15\pi$, because $30\pi<101$, and $2\omega$ for $\omega\ge17\pi$, because $34\pi>101$. Program IV evaluates the bounds at 101 for the odd multiples through $15\pi$. For $\omega\ge17\pi$ use $n=2\omega$. The negative logarithm divided by $\omega$ is then
+\[
+\log(1+(\omega-\pi^2/\omega)/13)>1.28,
+\]
+since this expression increases and the inequality already holds at $17\pi$. \hfill$\square$
+
+\textbf{Lemma 17} (with the scalar mesh in Program II)\textbf{.} The sum of the remaining local variation errors is below .015. The absolute weights of their constant approximations sum to less than $10^{-6}$, before multiplication by $I$.
+
+\textbf{Proof.} First consider $|y|\le.5$. The linear coefficient as in Lemma 13 is now bounded by
+$\omega(\alpha+.086)\le.586\omega$. The quadratic remainder is bounded by
+\[
+.06\frac{R^2}{n}y^2\le.06(.92)\omega y^2,
+\]
+since
+\[
+R^2/(n\omega)\le6.5/\omega+\omega/n\le.92.
+\]
+The arguments lie within the radius 2.1 of Lemma 8. Combining the linear and quadratic bounds gives
+\[
+|\log(G_\omega(y)/G_\omega(0))|\le.62\omega|y|.
+\]
+Using (14) and $\omega/n\le.5$ gives
+\[
+|G_\omega(y)-G_\omega(0)|
+\le .62\omega |y| e^{.34\omega}.
+\]
+For the integral with (12), observe that
+\[
+|y|\sqrt{y^{-2}+nS}(1+y^2)^{-nS/2}\le1,
+\]
+by Bernoulli's inequality and $nS\ge1$. Hence this piece costs at most
+\[
+.31\omega e^{.34\omega}
+\tag{24}
+\]
+before applying $W$.
+
+For $.5\le|y|\le4$ take the real part of the exponent $nJ((\tau+iy)z/k)-nJ(A\tau/k)-iys_1$. Its linear terms are
+\[
+\frac{n\alpha}k\,\Re\bigl[(\tau+iy)(A+i\omega)\bigr]-\frac{n\alpha A\tau}k=-\frac{\alpha\omega y}b .
+\]
+The terms with $A$ cancel here, before absolute values are taken, and $b\ge1$. By Lemma 8 the two terms with $J_0$ are at most $.046(1+y^2)R^2/n$ and $.046R_0^2/n\le.046\cdot6.5$, since the first argument has magnitude at most $\sqrt{17}/2<2.1$ and $k\ge n$. Together this gives
+\[
+|G_\omega(y)|\le
+\exp\bigg(\omega\left[
+\alpha|y|+.046\left(\gamma_2(1+y^2)+.42\right)
+\right]\bigg),
+\]
+where one can take the following parameters:
+\[
+\begin{array}{c|ccc}
+\omega&\gamma_1&\gamma_2&\gamma_3\\ \hline
+5\pi,7\pi&2&.65&.22\\
+\ge9\pi&1&.74&.86
+\end{array}
+\tag{25}
+\]
+Indeed $6.5/\omega\le.42$, and $R^2/(n\omega)\le6.5/\omega+\omega/n$ is at most .65 in the first group and .74 in the second group.
+
+The scalar inequalities used here are
+\[
+\alpha_+y+.046(\gamma_2(1+y^2)+.42)-\gamma_1S\log(1+y^2)<\gamma_3
+\quad(.5\le y\le4).
+\tag{26}
+\]
+Program II verifies (26) for the same 50 intervals (18). Divide the $y$ range into intervals of width .01, using the upper endpoint in the positive terms and the lower endpoint in the subtracted term.
+
+To retain control of the square-root factor in (12), set $N_0=\max(101,2\omega)$. For fixed $y\ge.5$,
+\[
+\sqrt{4+n}\,(1+y^2)^{-nS/2}
+\]
+decreases for $n\ge101$. The logarithmic derivative is bounded by
+\[
+\frac1{2(4+n)}-\frac{.18}{2}\log(1.25)<0
+\]
+(Program IV, at $n=101$).
+Thus we may decrease $n$ to $N_0$ in this factor. Since $N_0/2\ge\gamma_1\omega$ with (25), and $S<1$, equation (26) yields
+\[
+\sqrt B |F(y)G_\omega(y)|
+\le\sqrt{4+N_0}\,e^{\gamma_3\omega}.
+\]
+For the constant approximation the same upper bound follows from (14), since $.043\omega^2/n\le.0215\omega<\gamma_3\omega$.
+
+The total variation integral over this portion is therefore at most
+\[
+7\sqrt{4+N_0}\,e^{\gamma_3\omega}\le7\omega e^{\gamma_3\omega},
+\]
+where $4+N_0\le\omega^2$ for $\omega\ge5\pi$.
+
+Now combine this with (24) and (23). The exponents are $.34-.94=-.60$ and $.22-.94=-.72$ for $\omega=5\pi,7\pi$, and $.34-1.28=-.94$ and $.86-1.28=-.42$ for $\omega\ge9\pi$, and $.31+7<8$. The complete variation is at most
+\[
+8\sum_{\substack{j\ge5\\j\ {\rm odd}}}
+j\pi e^{-.60j\pi}
++8\sum_{\substack{j\ge9\\j\ {\rm odd}}}
+j\pi e^{-.42j\pi}<.015.
+\tag{27}
+\]
+The deliberate overlap is harmless. These geometric sums are evaluated in Program IV.
+
+For the constant terms, (14) and (23) give the upper bound (with $.94-.0215>.918$)
+\[
+\sum_{\substack{j\ge5\\j\ {\rm odd}}}e^{-.918j\pi}
+=\frac{e^{-.918\cdot5\pi}}{1-e^{-.918\cdot2\pi}}<10^{-6}.
+\]
+This proves both assertions. \hfill$\square$
+
+\section*{8\quad Truncations, exterior integrals and the constant polynomial term}
+
+\textbf{Lemma 18} (Program III)\textbf{.} With $U=.226$, set
+\[
+g(s,w)=\alpha(U+w)+.046(U^2+w^2)
+-\tfrac12\log(1+c^2(s^2-1)).
+\]
+Uniformly for the permitted $\rho$,
+\[
+\begin{aligned}
+\log(2U)+g(s,s/2)&<-.32&& (1\le s\le\sqrt{17}),\\
+g(w/U,w)&<-.29&& (U\sqrt{17}\le w\le2.1),\\
+\frac U{3c}e^{.43+3\alpha^2+\alpha U+.046U^2}&<.41.
+\end{aligned}
+\tag{28}
+\]
+
+\textbf{Proof and mesh justification.} Partition $[0,.5]$ into 100 equal intervals, use the left endpoint for the upper bound on $\alpha$, and the right endpoint for the lower bound on $c$. The latter is valid since $(\log c)'=\log(\rho/(1-\rho))\le0$.
+
+For the first inequality use $s$-intervals of width .01, covering $[1,4.13]$, and $\sqrt{17}<4.13$. The positive terms use the upper endpoint and the logarithm uses the lower endpoint.
+
+For the second inequality the function of $w$ is convex. Indeed, the second derivative of its negative logarithm term is nonnegative when $c^2(w/U)^2\ge1-c^2$, which holds since $w/U\ge\sqrt{17}$ and $c\ge1/e$. The other terms are convex. Thus testing the two endpoints suffices. The third inequality has no additional variable. Program III performs all three tests. \hfill$\square$
+
+\textbf{Lemma 19} (with final arithmetic in Program IV)\textbf{.} In (16), the sum of the local Taylor remainders, the exterior integrals, and the full contributions of $v>1/2$ has absolute value below .0001.
+
+\textbf{Proof.} The absolute coefficient series of $e^{nJ(w)}$, at argument magnitude $w\le2.1$, is bounded by
+\[
+\exp(n(\alpha w+.046w^2)).
+\tag{29}
+\]
+This follows by exponentiating the absolute coefficient majorant of the series in Lemma 8. Also, by Cauchy's inequality on radius three,
+\[
+|[w^i]e^{nJ(w)}|\le e^{n(.43+3\alpha^2)}3^{-i}.
+\tag{30}
+\]
+Write $s=\sqrt{1+y^2}$. The argument of $T$ has magnitude at most $vs$. All estimates below include the factor $e^{-nJ(A\tau/k)}$, which is bounded by
+\[
+e^{n(\alpha U+.046U^2)}.
+\]
+For concision put
+\[
+\eta=.43+3\alpha^2+\alpha U+.046U^2<1.30.
+\]
+
+For $v>1/2$, lower $v$ to $v_*=1/2$ in the absolute polynomial majorant and replace the weight by
+\[
+(R_0/(nv_*))^n(v_*/v)^2.
+\]
+This is valid term by term since $\deg T=n-2$. For $v\le1/2$ set $v_*=v$ and leave the weight unchanged.
+
+The sum of all resulting frequency multiplicities, counting a low frequency as one and a high one with weight $(v_*/v)^2$, is at most $n$. Indeed each is bounded by
+$\min(1,(n/(2\omega))^2)$. Summing this decreasing function on the odd positive grid gives at most
+\[
+1+\frac1{2\pi}\int_0^\infty\min(1,(n/(2u))^2)\,du
+=1+\frac n{2\pi}<n.
+\]
+
+We estimate each of four regions before applying that multiplicity bound. The symmetry convention $\sqrt B/2$ in (16) permits integration of the positive majorant over $y\ge0$.
+
+\textbf{(i) Low frequencies, $0\le y\le4$, Taylor remainder.}
+
+Here $w=v_*s\le\sqrt{17}/2<2.1$. The omitted tail from degree $n-1$ onwards is at most
+\[
+e^{n(.43+3\alpha^2)}\cdot4(w/3)^{n-1},
+\]
+by (30) and a geometric series, since $1/(1-\sqrt{17}/6)<4$.
+
+Write $u_0=R_0/n\le\min(U,v_*)$. Then
+\[
+(u_0/v_*)^n(w/3)^{n-1}
+\le(Us/3)^{n-1}.
+\]
+Use (13), $s/\Delta_y\le1/c$, and $\sqrt B\le n^2$. The integral is bounded by
+\[
+64 n^2 e^{\eta}
+\left(\frac U{3c}e^{\eta}\right)^{n-1}
+\le256n^2(.41)^{n-1}.
+\tag{31}
+\]
+Program IV checks $\eta<1.30$, $64e^{1.30}<256$ and the factor 4.
+
+\textbf{(ii) High frequencies, $0\le y\le4$.}
+
+Here the reduced frequency is $v_*=1/2$. Apply (29) and the first inequality of (28), together with (13). Since $\Delta_y\le\sqrt{1+16c^2}<5$ with $c\le2/e$, the contribution is at most
+\[
+80n^2 e^{-.32n}.
+\tag{32}
+\]
+
+\textbf{(iii) Exterior $y\ge4,\ w=v_*s\le2.1$.}
+
+The exponential majorant after extracting $\Delta_y^{-n}$ has logarithm divided by $n$ bounded by
+\[
+\log\min(1,Us/w)+g(s,w).
+\tag{33}
+\]
+For fixed $w$, as long as $s\le w/U$, the varying part of this expression is $\log(s/\Delta_y)$, an increasing function of $s$. Beyond that point the only varying part is $-\log \Delta_y$, which decreases.
+
+If $w\le U\sqrt{17}$, the maximum on our domain occurs at $s=\sqrt{17}$, and is greatest at $w=U\sqrt{17}$. Otherwise it occurs at $s=w/U$. The second bound of (28) therefore applies throughout.
+
+Use the second prefactor of (13), with $\Delta_y/y=\sqrt{y^{-2}+c^2}\le2$. Also $v_*\ge\pi/n$ and $y\le2.1/v_*\le2.1n/\pi<n$. The integral is at most
+\[
+8n\sqrt{n+1}\,e^{-.29n}.
+\tag{34}
+\]
+
+\textbf{(iv) Exterior $y\ge4,\ w=v_*s\ge2.1$.}
+
+By (30),
+\[
+|T|\le n e^{n(.43+3\alpha^2)}
+\max(1,w/3)^{n-2}
+\le n e^{n(.43+3\alpha^2)}(w/2.1)^{n-2}.
+\]
+Combining with the weight and (13), the resulting integrand is bounded by
+\[
+8n\sqrt{n+1}
+\left(\frac{U}{2.1c}e^{\eta}\right)^n(2.1/w)^2.
+\]
+The third inequality of (28) bounds the parenthesized base by $.41/.7$.
+Moreover
+\[
+\int_4^\infty (2.1/w)^2dy
+\le(2.1n/\pi)^2\int_4^\infty y^{-2}\,dy<n^2.
+\]
+The integral is therefore at most
+\[
+8n^3\sqrt{n+1}(.41/.7)^n.
+\tag{35}
+\]
+
+Multiply the sum of (31), (32), (34) and (35) by $n$. The logarithmic derivatives of the four products with respect to $n$ are at most
+\[
+\frac3n-.89,\qquad \frac3n-.32,\qquad \frac3n-.29,\qquad \frac5n-.53 .
+\]
+The exponential rate is at least .29 in each of them, and it is equal to .29 for (34). Since $5/n\le5/101<.29$, every product decreases for $n\ge101$. Program IV verifies that their sum at 101 is below .0001. This completes the bound. \hfill$\square$
+
+\textbf{Lemma 20} (with scalar comparisons in Program IV)\textbf{.} Extending the local constant approximations to the full contour costs less than $2\cdot10^{-9}$. The normalized $P(0)$ term costs less than $10^{-9}$.
+
+\textbf{Proof.} From (12) and $S>.18$,
+\[
+\int_4^\infty\sqrt B\,|F(y)|\,dy
+\le\sqrt{4+n}\int_4^\infty(1+y^2)^{-.09n}\,dy
+\le\frac{4\sqrt{4+n}\,17^{-.09n}}{.16n-1}.
+\]
+For the last estimate use
+\[
+\frac{d\log(1+y^2)}{d\log y}=\frac{2y^2}{1+y^2}\ge32/17
+\quad(y\ge4).
+\]
+The displayed bound is below $10^{-9}$ at 101. It decreases thereafter, because its logarithmic derivative is at most $\frac1{2(4+n)}-.09\log17<0$. The sum of the constant weights is at most $1.005+.0035+10^{-6}<2$, by Lemmas 15 and 17.
+
+For the term $P(0)$ use Lemmas 6 and 11 and the correct multiplier (15). We have
+\[
+-A/r-nJ(A\tau/k)
+\le n(.5U+.046U^2)<.116n.
+\]
+Here the linear part combines into
+$-A(\rho+\alpha\tau)/b$, whose absolute value is at most $|A|/2$. Thus
+\[
+\begin{aligned}
+\left|\mathcal N\frac{P(0)}{1+e^{-A}}\right|
+&\le\frac{20n^2 (Un)^n n e^{.116n}}
+ {2(n-1)!2^{n-1}}\\
+&\le20n^4\left(\frac{Ue^{1.116}}2\right)^n,
+\end{aligned}
+\]
+using $n!\ge(n/e)^n$. The last expression decreases for $n\ge101$, because $4/n<\log\bigl(2/(Ue^{1.116})\bigr)$, and it is below $10^{-9}$ at 101 (Program IV). \hfill$\square$
+
+\section*{9\quad Conclusion}
+
+\textbf{Theorem 21.} For every integer $n\ge101$, every integer $r\ge1$, every integer $n\le k\le rn-n$, and every $1\le j\le n-2$,
+\[
+\boxed{\displaystyle
+(-1)^j H_{r,k}\left(
+-\left(\frac{\sin(j\pi/n)}{\sin((j+1/2)\pi/n)}\right)^{2n}
+\right)>0.}
+\]
+
+\textbf{Proof.} The endpoint region is Lemma 5. In the bulk the signed normalized value satisfies
+\[
+\begin{aligned}
+Y&\ge(.638-.0035-.000001)I\\
+&\quad-1.005(.36)-.0035(1.3)-.015-.001\\
+&>(.638-.0035-.000001)(.760)\\
+&\quad-1.005(.36)-.0035(1.3)-.015-.001\\
+&=.09986924>.099.
+\end{aligned}
+\]
+The allowance .001 covers Lemmas 19 and 20 with room to spare. Every multiplier in (15) is positive. Hence the sign is the required one.
+
+Reflection restores the upper half of the levels. The cap replacement restores $r>k$. This finishes the proof for all $n>100$. \hfill$\square$
+
+Together with the certificate of the paper for $3\le n\le100$ this gives its Theorem 1 for every $n\ge3$.
+
+\section*{10\quad Programs and numerical evidence}
+
+Programs I to IV contain every numerical comparison that Sections 2 to 9 use. They were run with Python 3.9.6 and python-flint 0.6.0. The numerical proof programs use 90-bit Arb balls. Every comparison is strict and requires separation of the enclosing intervals. All meshes and their directions of rounding are justified in the corresponding lemmas.
+
+Each comparison is an explicit test that stops the program with an error message. None of them uses \texttt{assert}, which \texttt{python3 -O} skips.
+
+The programs are the files \texttt{program\_I.py} to \texttt{program\_V.py} in the folder \texttt{second-proof}, and \texttt{run\_all.sh} runs them and writes the logs \texttt{run\_I.log} to \texttt{run\_V.log}. A further file is a test and not part of the proof: \texttt{test\_planted.py} makes single comparisons false, among them each of the 151 in Program IV, and checks that the program stops.
+
+\subsection*{Program I --- Local probability integrals}
+
+The resulting bounds were
+\[
+[.37488732114980495384123\ \pm 5.45\,10^{-24}],
+\quad
+[.42075442948332048410344\ \pm 4.50\,10^{-24}].
+\]
+
+\subsection*{Program II --- Local variation and auxiliary frequency mesh}
+
+Result:
+
+\begin{lrbox}{\vb}\begin{minipage}{1.28\textwidth}
+\begin{verbatim}
+least S 0.18972; largest upper sums for (19) 0.34640 and 1.09346
+largest left sides of (26): 0.04135 and 0.72850
+Program II: 35300 comparisons proved
+\end{verbatim}
+\end{minipage}\end{lrbox}\scalebox{.78}{\usebox{\vb}}
+
+The caps are .18 for $S$, .36 and 1.3 for (19), and .22 and .86 for (26).
+
+\subsection*{Program III --- Exterior mesh}
+
+Result:
+
+\begin{lrbox}{\vb}\begin{minipage}{1.28\textwidth}
+\begin{verbatim}
+largest left sides of (28): -0.41449, -0.31925, 0.39684
+Program III: 31600 comparisons proved
+\end{verbatim}
+\end{minipage}\end{lrbox}\scalebox{.78}{\usebox{\vb}}
+
+The caps are $-.32$, $-.29$ and $.41$.
+
+\subsection*{Program IV --- All other scalar comparisons}
+
+Each line names the lemma, prints the value and the cap, and proves the strict inequality between them. The lines with \texttt{eq} are exact equalities of rational numbers. Where a comparison is needed for all $n\ge101$, the text of the lemma says why $n=101$ is the worst case.
+
+Result: \texttt{Program IV: 151 comparisons proved}. The log \texttt{run\_IV.log} shows every value beside its cap.
+
+\subsection*{Program V --- Controls outside the theorem}
+
+For $r=k$, $E(m)=\binom{km+n-1}{n-1}$. Part 1 forms the exact integer numerator before evaluating at the grid, and it stops if an evaluation interval contains zero. The values of $\log(D(3)/D(2))$ in part 2 and all of part 3 are floating point. Nothing in the proof depends on this program.
+
+Output:\par\nopagebreak
+\begin{lrbox}{\vb}\begin{minipage}{1.28\textwidth}
+\begin{verbatim}
+1. wrong signs among j = 1..99, for r = k
+k = 50: 98 wrong [2, 3, 4, 5] ... [96, 97, 98, 99]
+k = 75: 1 wrong [99] ... [99]
+k = 101: 0 wrong [] ... []
+2. right end, j = 99, so h = 2: the terms C_-(m)exp(-am) relative to m = 2
+r =  75, k =  75: m = 1: 0, m = 3: 3.635, m = 4: 1.55e-09
+r =   3, k =  75: m = 1: 0, m = 3: 2.13, m = 4: 6.8e-10
+r =   2, k =  75: m = 1: 0, m = 3: 0.2342, m = 4: 3.48e-11
+r = 101, k = 101: m = 1: 9.06e-35, m = 3: 0.003165, m = 4: 1.1e-13
+r =   2, k = 101: m = 1: 2.18e-22, m = 3: 0.0009024, m = 4: 2.24e-14
+   log D(3)/D(2) against 2 log(4/3) = 0.5754; for b >= 1 Lemma 2 gives at most log(27/16) = 0.5232
+   no cap: 0.5909 at b = 3/4; the two sides are equal at b = 0.7892
+   r = 3 : 0.5850 at b = 3/4; the two sides are equal at b = 0.7718
+   r = 2 : 0.5630 at b = 3/4; the two sides are equal at b = 0.7254
+3. bulk phase of Lemma 12, h > .42 sqrt(n), for r = k
+k =  50: 92 points, shift 0.9975 to 1.0017, phase 2.164 to 2.567, cosine -0.839 to -0.559
+k =  75: 92 points, shift 0.6656 to 0.6674, phase 1.230 to 1.395, cosine 0.175 to 0.334
+k = 101: 92 points, shift 0.4944 to 0.4954, phase 0.732 to 0.811, cosine 0.689 to 0.744
+\end{verbatim}
+\end{minipage}\end{lrbox}\scalebox{.78}{\usebox{\vb}}
+
+Both levels $k=50$ and $k=75$ violate $k\ge n$, and they fail for different reasons.
+
+\emph{Level $k=50$.} Here $b=.495$. The bound of Lemma 12 for the shift reads $(\rho+\alpha\tau)/b\le1/(2b)=1.01$ in place of $1/2$, and the computed shift is between .997 and 1.002 at all 92 bulk points. The phase is then near $-\pi/4+\pi=3\pi/4$, its cosine is negative, and all 92 bulk signs are wrong. The six other wrong signs are in the endpoint range.
+
+\emph{Level $k=75$.} The shift is near $2/3$, the cosine stays positive, and all bulk signs are right. The one wrong sign is at $j=99=n-2$, at the right end with $h=2$. The count $C_-(1)$ is zero there, because $k<n$, and it does no harm. The step that fails is the upper bound $(\log D_-)'(m)\le\log\frac m{m-1}$ of Lemma 2, whose proof needs $bm-1\ge m-1$, that is $b\ge1$. For $b\ge1$ it gives
+\[
+\log\frac{D(3)}{D(2)}\le\log\frac{27}{16}=.523<.575=2\log\frac43=\frac{a_0}n ,
+\]
+and this keeps the term $m=3$ below the center $m=2$. At $b=3/4$ without a cap the left side is .591, and at $n=101$, $r=k=75$ the term $m=3$ is 3.6 times the center. For large $n$ the term $m=3$ overtakes the center when $\log(D(3)/D(2))>2\log(4/3)$. In floating point this happens for $b$ below .789 without a cap, below .772 for $r=3$, and below .725 for $r=2$.
+
+
+
+\bigskip\noindent AI USE: The authors disclose extensive use of unreleased agentic software, TORMENT NEXUS (courtesy ``Hell Labs''), with special thanks to OpenAI, Anthropic, and DeepMind for the use of their latest public models in the production of this research.
+
+\end{document}

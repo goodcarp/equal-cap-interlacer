@@ -1,0 +1,19 @@
+1. wrong signs among j = 1..99, for r = k
+k = 50: 98 wrong [2, 3, 4, 5] ... [96, 97, 98, 99]
+k = 75: 1 wrong [99] ... [99]
+k = 101: 0 wrong [] ... []
+2. right end, j = 99, so h = 2: the terms C_-(m)exp(-am) relative to m = 2
+r =  75, k =  75: m = 1: 0, m = 3: 3.635, m = 4: 1.55e-09
+r =   3, k =  75: m = 1: 0, m = 3: 2.13, m = 4: 6.8e-10
+r =   2, k =  75: m = 1: 0, m = 3: 0.2342, m = 4: 3.48e-11
+r = 101, k = 101: m = 1: 9.06e-35, m = 3: 0.003165, m = 4: 1.1e-13
+r =   2, k = 101: m = 1: 2.18e-22, m = 3: 0.0009024, m = 4: 2.24e-14
+   log D(3)/D(2) against 2 log(4/3) = 0.5754; for b >= 1 Lemma 2 gives at most log(27/16) = 0.5232
+   no cap: 0.5909 at b = 3/4; the two sides are equal at b = 0.7892
+   r = 3 : 0.5850 at b = 3/4; the two sides are equal at b = 0.7718
+   r = 2 : 0.5630 at b = 3/4; the two sides are equal at b = 0.7254
+3. bulk phase of Lemma 12, h > .42 sqrt(n), for r = k
+k =  50: 92 points, shift 0.9975 to 1.0017, phase 2.164 to 2.567, cosine -0.839 to -0.559
+k =  75: 92 points, shift 0.6656 to 0.6674, phase 1.230 to 1.395, cosine 0.175 to 0.334
+k = 101: 92 points, shift 0.4944 to 0.4954, phase 0.732 to 0.811, cosine 0.689 to 0.744
+exit 0; under -O: exit 0, same output

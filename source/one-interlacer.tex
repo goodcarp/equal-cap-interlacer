@@ -1,0 +1,1180 @@
+% Compile with Tectonic (two passes). figure.tex is written by figure.py.
+% Sections 5 to 15: the case n >= 101.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{microtype,booktabs,xcolor,tikz}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\newcommand{\RR}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\al}{\alpha}
+\newcommand{\la}{\lambda}
+\newcommand{\La}{\Lambda}
+\newcommand{\om}{\omega}
+\newcommand{\De}{\Delta}
+\newcommand{\Dh}{\widehat D}
+\newcommand{\Nh}{\widehat N}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\Abs}[1]{\left\lvert#1\right\rvert}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\arsinh}{arcsinh}
+\DeclareMathOperator*{\Res}{Res}
+\newcommand{\cert}{\ensuremath{{}^{\dagger}}}
+\newcommand{\hl}[1]{\scalebox{1.3}{\normalsize$#1$}}
+\setlength{\parskip}{2pt}\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={One Interlacer for Every Equal-Cap Slice},pdfauthor={Alexander Carpenter}}
+\makeatletter
+\newcommand{\frontnote}[1]{\begingroup\def\@makefntext##1{\noindent##1}\gdef\@thefnmark{}\@footnotetext{#1}\endgroup}
+\makeatother
+\begin{document}
+\begin{center}
+{\small\scshape Preprint}\\[10pt]
+{\LARGE One Interlacer for Every Equal-Cap Slice}\\[9pt]
+{\large Alexander Carpenter}\\[4pt]
+\frontnote{\textsc{2020 Mathematics Subject Classification.}\enspace Primary 52B20; Secondary 26C10, 05A15, 65G30.\\
+\textsc{Key words.}\enspace Ehrhart series, $h^*$-polynomial, slices of prisms, interlacing, real-rooted polynomials, interval arithmetic.}%
+29 December 2026
+\end{center}
+\begin{abstract}
+\noindent Cut the cube $[0,r]^n$ by the hyperplane $\sum x_i=k$, and let $H_{r,k}(t)$ be the numerator of the Ehrhart series of the slice. We give $n-2$ explicit points on the negative axis, depending on $n$ alone, that separate the zeros of all these polynomials at once: for every integer cap $r$ and every integer $k$ with $n\le k\le rn-n$, the polynomial $H_{r,k}$ has exactly one zero in each of the $n-1$ gaps. So one polynomial interlaces the whole two-parameter family, every $H_{r,k}$ in it has only real, simple zeros, and so does every nonzero combination with nonnegative coefficients. We prove this for every $n\ge3$. For $n\ge101$ the proof is on paper, except for $3967$ numerical checks that a program certifies in interval arithmetic. For each $n\le100$ the statement about infinitely many slices is reduced to finitely many inequalities, $980{,}920{,}465$ in all. Two programs certify every one of them in interval arithmetic.
+\end{abstract}
+
+\section{The result}
+Let $n\ge3$, $r\ge1$ and $0<k<rn$ be integers. The \emph{equal-cap slice} with these parameters is
+\[
+ P_{r,k}=\Bigl\{x\in[0,r]^n:\ \sum_ix_i=k\Bigr\},
+\]
+a lattice polytope of dimension $d=n-1$. With $E(m)=|mP_{r,k}\cap\ZZ^n|$ let
+\[
+ H_{r,k}(t)=(1-t)^n\sum_{m\ge0}E(m)\,t^m
+\]
+be the numerator of its Ehrhart series, a polynomial of degree at most $n-1$. The dimension $n$ is fixed and is left out of the notation. Put
+\begin{equation}\label{grid}
+ x_{n,j}=\left(\frac{\sin\frac{j\pi}n}{\sin\frac{(j+\frac12)\pi}n}\right)^{\!2n}\qquad(1\le j\le n-2).
+\end{equation}
+These numbers increase with $j$, because $-\log x_{n,j}=2n\int_{j\pi/n}^{(j+1/2)\pi/n}\cot t\,dt$ and the cotangent decreases on $(0,\pi)$.
+
+\begin{thm}\label{main}
+Let $n\ge3$. For every integer $r\ge1$ and every integer $k$ with $n\le k\le rn-n$,
+\[
+ (-1)^jH_{r,k}(-x_{n,j})>0\qquad(1\le j\le n-2).
+\]
+\end{thm}
+
+For $3\le n\le100$ the proof is in Sections~\ref{reduction} and~\ref{comp}, and for $n\ge101$ in Sections~\ref{s:intro} to~\ref{s:prog}. A second proof for $n\ge101$, with the same outline and other estimates, is in the separate text \texttt{second-proof.pdf}.
+
+\begin{cor}\label{cor}
+Let $n$, $r$ and $k$ be as in the theorem.\\
+\textup{(a)} $H_{r,k}$ has $n-1$ simple negative zeros, one in each of the intervals (for $n=3$ only the first and the last)
+\[
+ (-\infty,-x_{n,n-2}),\ \dots,\ (-x_{n,2},-x_{n,1}),\ (-x_{n,1},0).
+\]
+\textup{(b)} The polynomial $g_n(t)=\prod_{j=1}^{n-2}(t+x_{n,j})$ strictly interlaces every $H_{r,k}$.\\
+\textup{(c)} For fixed $n$, every nonzero linear combination of the polynomials $H_{r,k}$ with nonnegative coefficients has the property in \textup{(a)}. In particular it is real-rooted.
+\end{cor}
+\begin{proof}
+We have $H_{r,k}(0)=1$, and the coefficient of $t^{n-1}$ in $H_{r,k}$ is the number of lattice points in the relative interior of $P_{r,k}$. These are the $x\in\{1,\dots,r-1\}^n$ with $\sum x_i=k$, and there is at least one exactly when $n\le k\le(r-1)n$. So the degree is $n-1$ and the leading coefficient is positive. At the points $0,-x_{n,1},\dots,-x_{n,n-2}$ and near $-\infty$ the signs alternate, which gives at least one zero in each of the $n-1$ intervals, and there is no room for more. This is (a), and (b) restates it. All the signs used are the same for every $r$ and $k$, so they hold for the combinations in (c).
+\end{proof}
+
+\input{figure}
+{\small\noindent\textbf{Figure 1.} The case $n=8$. Each row shows the zeros $-x$ of $H_{r,k}$ for one $k$ and all caps $r\ge k/4$ together, at the horizontal position $\Phi(x)$ defined in Section~\ref{why}. The vertical lines are the points of \eqref{grid}.\par}
+
+\paragraph{What was known.} Ferroni and McGinnis \cite{FM} studied the slices of $\prod[0,c_i]$, conjectured that their $h^*$-polynomials are real-rooted, and conjectured an interlacing property when one cap $c_i$ is split in two. The interlacing conjecture fails in general: W.~Jiang \cite{Jiang} proved it up to level five and gave a counterexample at level six, and a second construction is in \cite{PC}. Real-rootedness is open in general. For hypersimplices, the case $r=1$, it is proved in every dimension in \cite{C1}; for all equal caps in at most $18$ coordinates there is a proof checked in Lean \cite{Kter}; and \cite{Alex} reports a proof for all caps in ranks $3$ to $6$. If $r\ge k$ the cap has no effect, $P_{r,k}$ is a dilated standard simplex, and real-rootedness is a theorem of Jochemko \cite{Jo}; P.~B.~Zhang \cite{PZ} and Athanasiadis and Wagner \cite{AW} show that the interlacing of a sequence, or a matrix, of such sections is preserved.
+
+Several results on real-rootedness are recent. At the middle level $k=rn/2$ with $r\ge2$ it follows from Ohsugi and Tsuchiya \cite[Thm.~6.1]{OT} together with Konoike \cite[Thm.~1.4]{Kon}. The first prove magic positivity, which implies real-rootedness, for the polytope $\{y\in[-1,1]^{n-1}:|\sum y_i|\le1\}$. This is $P_{2,n}$, translated and with one coordinate dropped. The second shows that magic positivity survives dilation by every real factor at least $1$, and $P_{r,rn/2}$ is the dilate of $P_{2,n}$ by $r/2$. Zuo and Luo \cite{ZL} prove real-rootedness, with the interlacing under a unit split, for all caps when $n\ge Ck$ with an explicit constant~$C$. For hypersimplices, Adiprasito and Zhang \cite{AZ} prove it in rank three and in every fixed rank for large $n$, and prove that the coefficients are unimodal. For levels within two of either end there is a draft in \cite{Fer}.
+
+Two of these sources come close to a common interlacer, though neither states one; the inference is ours. Nill \cite[Section~3]{Nill} shows that in a fixed dimension the $h^*$-polynomial divided by the volume tends to an Eulerian polynomial as the lattice width grows, so its zeros come close to the Eulerian ones. Points chosen between those zeros therefore separate the zeros of every slice that is wide enough, for all $r$ and $k$ at once. The sign points in \cite{Alex} for ranks $3$ to $6$ and large $n$ depend on $n$ and $k$ and not on the caps. For another family of lattice polytopes, attached to two-row skew shapes, Schubr \cite{Schubr} separates the zeros of all summands of the $h^*$-polynomial by the zeros of one polynomial when the overlap of the rows is large enough. Theorem~\ref{main} gives one explicit polynomial for all caps and all levels $n\le k\le rn-n$, with no condition on the width. It shows that for equal caps the zeros are held in place by the number of coordinates alone, whatever the cap and the level in this range.
+
+The condition $n\le k\le rn-n$ says that $P_{r,k}$ has an interior lattice point. Without it the conclusion can fail. For the octahedron, $n=4$, $r=1$ and $k=2$, one has $H=(1+t)^2$.
+
+\section{Where the points come from}\label{why}
+This section is motivation and is not used later. Let
+\[
+ \Phi(x)=\frac n\pi\arg(-\log x+i\pi),\qquad x>0,
+\]
+which increases from $0$ to $n$. From $-\log x_{n,j}=2n\log\frac{\sin((j+1/2)\pi/n)}{\sin(j\pi/n)}\approx\pi\cot\frac{(j+1/4)\pi}n$ we get $\Phi(x_{n,j})\approx j+\frac14$. On the other side take a dilated simplex, $r\ge k$, with $k=bn$ and $b\ge1$. A saddle-point computation places its zeros at
+\[
+ \Phi=j-\frac12+\frac1{2b}+o(1)
+\]
+away from the two ends of the spectrum. As $b$ grows from $1$ to infinity, the $j$-th zero sweeps from $j$ down to $j-\frac12$. So away from the ends, and up to the error term, a common interlacer has to put its $j$-th point between $j$ and $j+\frac12$, and $x_{n,j}$ sits in the middle of this window. For instance, at $n=40$ and $j=20$ the computed positions are $\Phi(x_{40,20})=20.250$ for the point, and $20.000$, $19.750$, $19.600$ and $19.510$ for the zero at $b=1,2,5,50$. The theorem says that lowering the cap pushes no zero past one of the points $x_{n,j}$. Each zero stays in its own gap, the two gaps at the ends included, and away from the ends a gap is about $1$ long in the coordinate $\Phi$.
+
+\section{Each single $n$: reduction to finitely many inequalities}\label{reduction}
+The map $x_i\mapsto r-x_i$ identifies $P_{r,k}$ with $P_{r,rn-k}$, so we may assume $k\le rn/2$. If $r>k$ we may replace $r$ by $k$. So it suffices to prove the theorem for $k\ge n$ and $z:=k/r\in[1,\frac n2]$. For $3\le n\le100$ we prove the inequality for all \emph{real} $k$ and $z$ in this range, where $H$ is defined by the formulas below.
+
+\paragraph{Lattice points.} Inclusion--exclusion over the coordinates that exceed $rm$ gives, for all integers $m\ge0$ (see Katzman \cite[Thm.~2.1]{Kat}),
+\begin{equation}\label{E}
+ d!\,E(m)=\sum_{0\le q<k/r}(-1)^q\binom nq\prod_{i=1}^{d}\bigl((k-rq)m+i-q\bigr).
+\end{equation}
+The term $q$ is $d!$ times the number of solutions with sum $N=(k-rq)m-q$ if $N\ge0$; if $N<0$ then $-d\le-q\le N\le-1$, and one factor of the product is zero. For $q=k/r\ge1$ the product would be zero as well, so it does not matter whether that term is included.
+
+\paragraph{Values of $H$.} Since $H$ has degree at most $d$, for $x>0$
+\begin{equation}\label{Hx}
+ H(-x)=\sum_{m=0}^{d}c_m(x)\,E(m),\qquad c_m(x)=(-x)^m\sum_{i=0}^{d-m}\binom ni x^i .
+\end{equation}
+
+\paragraph{Two variables.} Write $k=n(1+w)$ with $w\ge0$. Cover $[1,\frac n2]$ by the stretches $[p,z_1]$ with $z_1=\min(p+1,\frac n2)$ and $1\le p\le\lfloor\frac{n-1}2\rfloor$, and on each stretch put
+\[
+ z=\frac{p+z_1u}{1+u},\qquad 0\le u\le\infty .
+\]
+On such a stretch the terms of \eqref{E} are those with $q\le p$, and $k-rq=k(1-\frac qz)=n(1+w)\frac{(p-q)+(z_1-q)u}{p+z_1u}$. Let $e_{q,l}$ be the coefficient of $X^l$ in $\prod_{i=1}^{d}(X+i-q)$, and
+\begin{align*}
+ M_{p,l}(u)&=\sum_{q=0}^{p}(-1)^q\binom nq\,e_{q,l}\,\bigl((p-q)+(z_1-q)u\bigr)^l(p+z_1u)^{d-l},\\
+ V_{j,l}&=(-1)^j\sum_{m=0}^{d}c_m(x_{n,j})\,(nm)^l .
+\end{align*}
+Then \eqref{E} becomes $d!\,(p+z_1u)^dE(m)=\sum_{l=0}^{d}(nm)^l(1+w)^lM_{p,l}(u)$, and \eqref{Hx} gives
+\begin{equation}\label{B}
+ (-1)^jd!\,(p+z_1u)^d\,H(-x_{n,j})=\sum_{s=0}^{d}\sum_{h=0}^{d}B^{(j,p)}_{s,h}\,w^su^h,\qquad
+ B^{(j,p)}_{s,h}=\sum_{l=s}^{d}\binom ls V_{j,l}\,[u^h]M_{p,l} .
+\end{equation}
+
+\begin{lem}\label{crit}
+If all the numbers $B^{(j,p)}_{s,h}$ for a given $n$ are positive, the inequality of Theorem~\ref{main} holds for that $n$, every cap $r$ and every $k$.
+\end{lem}
+\begin{proof}
+For $w\ge0$ and $0\le u<\infty$ the right side of \eqref{B} is a sum of nonnegative terms, and the term $s=h=0$ is positive. For $u=\infty$, that is $z=z_1$, divide by $u^d$: the same is true of the terms with $h=d$.
+\end{proof}
+
+For each $n$ these are $n^2(n-2)\lfloor\frac{n-1}2\rfloor$ inequalities. The $M_{p,l}$ have rational coefficients that are computed exactly. Only the points $x_{n,j}$ put into them can be irrational.
+
+\section{The computation for $3\le n\le100$}\label{comp}
+The program \texttt{certificate.py} evaluates \eqref{B} in ball arithmetic (Arb, through python-flint): every number is an interval that provably contains the true value, and a coefficient is accepted only if its whole interval is positive. The program \texttt{second\_certificate.py} computes the same coefficients in another way. It uses $r/k$ in place of $k/r$, writes $\sum_mm^lt^m$ through Eulerian polynomials in place of \eqref{Hx}, and rounds its last matrix product to $96$ bits. Its coefficients differ from ours by positive factors and by the order in $h$. So the two runs check the arithmetic against each other. They do not check the reduction, which they share: formula \eqref{E}, the same stretches, the same points, and the same library.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+range & inequalities & failures, first program & failures, second program\\
+\midrule
+$3\le n\le40$ & $9{,}739{,}286$ & $0$ & $0$\\
+$41\le n\le79$ & $290{,}623{,}686$ & $0$ & $0$\\
+$80\le n\le100$ & $680{,}557{,}493$ & $0$ & $0$\\
+\midrule
+$3\le n\le100$ & $980{,}920{,}465$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent In the first program every accepted coefficient is known to a relative accuracy of at least $12$ bits; the least value occurs at $n=100$. This proves Theorem~\ref{main} for $3\le n\le100$.
+
+\paragraph{A third program.} The program \texttt{certificate3.py} certifies the same inequalities, up to positive factors, once more. Its long loop is a short program in Rust, \texttt{kernel.rs}. It decides every inequality in whole numbers, uses no numerical library, and encloses $\pi$ and the sines by bounds of its own, which are proved in the file \texttt{REDUCTION.md} beside it. It treats the range $k\le r$ as a case of its own. This adds $n(n-2)$ inequalities for each $n$, which repeat those with $p=1$ and $h=0$, and makes $981{,}248{,}716$ in all, with no failure. So for $n\le100$ the arithmetic does not depend on Arb: in this program it rests on the bounds in \texttt{REDUCTION.md}, on integer arithmetic in Python and in \texttt{kernel.rs}, and on the Rust compiler. The reduction is still the same one: formula \eqref{E}, the same points and the same stretches.
+
+\paragraph{Tests of the programs.} The script \texttt{validate.py} counts lattice points directly for the $2397$ slices with $n\le10$, $n\le k\le30$ and $1\le k/r\le\frac n2$, confirms the sign pattern of the theorem from these counts alone, and compares both sides of \eqref{B} at the point $(w,u)$ of each slice. It treats the formula of the second program in the same way. All $24{,}784$ comparisons agree. As a control the certificate was run with $\frac14$ in place of $\frac12$ in \eqref{grid}, which moves many of the points out of their windows. Then $14{,}693$ of the $20{,}479$ coefficients for $n\le12$ are negative.
+
+\section{Every $n\ge101$: statement and set-up}\label{s:intro}
+Sections~\ref{s:intro} to~\ref{s:prog} prove the case of large $n$ of Theorem~\ref{main}:
+
+\begin{prop}\label{t:main}
+Let $n\ge101$, and let $r\ge1$ and $k$ be integers with $n\le k\le rn-n$. Then
+\[
+ (-1)^jH(-x_{n,j})>0\qquad(1\le j\le n-2).
+\]
+\end{prop}
+
+Here $d=n-1$, and for integers $m\ge0$, as in Section~1,
+\[
+ E(m)=\#\Bigl\{x\in\{0,1,\dots,rm\}^n:\ \sum_ix_i=km\Bigr\},\qquad H(t)=H_{r,k}(t)=(1-t)^n\sum_{m\ge0}E(m)t^m .
+\]
+$E$ is a polynomial in $m$ of degree $d$, and $H$ is a polynomial of degree at most $d$. The numbers $x_{n,j}$ are those of \eqref{grid}. The
+other letters of Sections~\ref{why} to~\ref{comp} are used with new meanings, which are given where they first occur. Sections~\ref{reduction}
+and~\ref{comp} are not used.
+
+\paragraph{Computed inequalities.} The sign \cert\ after an inequality means that it is certified by the program
+\texttt{verify.py} in ball arithmetic (Arb, through python-flint). Such an inequality is either one between two explicit numbers, or one
+between explicit functions on a compact box of dimension at most three; these functions are elementary, or integrals of
+elementary functions. In the second case the text proves the monotonicity by which one evaluation, or one upper sum, covers a
+whole cell of the box. Section~\ref{s:prog} lists what is certified. The names in
+brackets after the lemma numbers are the names under which the programs refer to them. The proof needs no other computation.
+
+\begin{lem}[reduction]\label{l:red}
+It suffices to prove Proposition~\ref{t:main} when $2\le r\le k\le rn/2$.
+\end{lem}
+\begin{proof}
+The map $x_i\mapsto rm-x_i$ shows that $E$ does not change when $k$ is replaced by $rn-k$, and the condition
+$n\le k\le rn-n$ is symmetric. So let $k\le rn/2$. If $r>k$, every $x\in\ZZ_{\ge0}^n$ with $\sum x_i=km$ has $x_i\le km\le
+rm$, so $E$ does not change when $r$ is replaced by $k$. After the replacement $r=k$, and $n\le k\le\min(kn/2,kn-n)$
+still holds. Finally $n\le k\le rn/2$ gives $r\ge2$.
+\end{proof}
+
+\paragraph{Notation.} From now on $n\ge101$, $d=n-1$, and $r,k$ are integers with $2\le r\le k$ and $n\le k\le rn/2$. Put
+\[
+ b=\frac kn\ge1,\qquad a_*=\frac kr,\qquad \rho=\frac{a_*}n=\frac k{rn}\in\Bigl[\frac1n,\frac12\Bigr],\qquad
+ \al=\tfrac12-\rho\in\bigl[0,\tfrac12\bigr),\qquad \frac1r=\frac\rho b .
+\]
+The index $j$ is fixed, and
+\begin{equation}\label{e:A}
+ A=-\log x_{n,j}=2n\log\frac{\sin((j+\frac12)\pi/n)}{\sin(j\pi/n)},\qquad S(A)=\frac{H(-e^{-A})}{(1+e^{-A})^n},\qquad
+ h=\min(j,n-j).
+\end{equation}
+The claim is $(-1)^jS(A)>0$. Section~\ref{s:end} treats the \emph{endpoint region} $9h^2\le n$, and
+Sections~\ref{s:exact} to~\ref{s:final} the \emph{bulk region} $9h^2>n$. Since $n\ge101$, in the bulk region $h\ge4$.
+
+\section{The endpoint region}\label{s:end}
+In this section $9h^2\le n$. We write $\eps=1$ if $j=h$ and $\eps=-1$ if $j=n-h$. In the second case $h\ge2$, because
+$j\le n-2$. Let $E^\circ(m)$ be the number of $x\in\{1,\dots,rm-1\}^n$ with $\sum x_i=km$, and
+\begin{gather*}
+ C(m)=E(m)\ \ (m\ge0)\ \text{ if }\eps=1,\qquad C(m)=E^\circ(m)\ \ (m\ge1)\ \text{ if }\eps=-1,\\
+ a=\eps A=2\eps n\log\frac{\sin((h+\frac\eps2)\pi/n)}{\sin(h\pi/n)}>0,\qquad t_m=C(m)e^{-am}.
+\end{gather*}
+
+\begin{lem}[sums]\label{l:sums}
+$(-1)^jS(A)=(-1)^h\sum_m(-1)^mt_m$, where $m$ runs from $0$ if $\eps=1$ and from $1$ if $\eps=-1$.
+\end{lem}
+\begin{proof}
+Let $\eps=1$. Then $e^{-A}<1$ and the series of $H(t)/(1-t)^n$ converges at $t=-e^{-A}$. Let $\eps=-1$. By
+Ehrhart--Macdonald reciprocity $\sum_{m\ge1}E^\circ(m)t^m=(-1)^nH(t^{-1})/(1-t^{-1})^n$ as rational functions; the
+relative interior of the polytope is given by $0<x_i<r$ because $0<k<rn$. At $t=-e^{-a}=-e^{A}$ the right side is
+$(-1)^nS(A)$, and the left side converges. Since $(-1)^{n}(-1)^{j}=(-1)^h$, the claim follows.
+\end{proof}
+
+\begin{lem}[criterion]\label{l:crit}
+Let $t_m\ge0$ for $m\ge m_0$, let $h\ge m_0$, let $t_m$ be nondecreasing for $m_0\le m\le h-1$, nonincreasing for
+$m\ge h+1$, and let $t_m\to0$. Then $(-1)^h\sum_{m\ge m_0}(-1)^mt_m\ge t_h-t_{h-1}-t_{h+1}$, where $t_{m_0-1}=0$.
+Nothing is assumed about how $t_h$ compares with its neighbours.
+\end{lem}
+\begin{proof}
+The left side is $t_h-(t_{h-1}-t_{h-2}+\cdots)-(t_{h+1}-t_{h+2}+\cdots)$. An alternating sum of a nonincreasing sequence
+of nonnegative terms lies between $0$ and its first term.
+\end{proof}
+
+So we need $t_{h-1}+t_{h+1}<t_h$ and the monotonicity. Put, for real $m\ge0$,
+\[
+ \beta=\beta(m)=bm-\frac{1-\eps}2,\qquad L=L(m)=rm+\eps .
+\]
+Subtracting $1$ from every coordinate if $\eps=-1$, we see that $C(m)$ is the coefficient of $z^{n\beta}$ in
+$(1+z+\dots+z^{L-1})^n$. Since $r\ge2b$,
+\begin{equation}\label{e:L}
+ L-1-2\beta=(r-2b)m\ge0 .
+\end{equation}
+Where $\beta\ge0$ and $L\ge1$ let
+\[
+ \De(m)=\inf_{\theta\ge0}e^{\beta\theta}\,\frac{1-e^{-L\theta}}{1-e^{-\theta}} ,
+\]
+the quotient being $L$ at $\theta=0$. Let $\nu(\theta)=1/(e^\theta-1)$ and $\psi(t)=t\nu(t)$, $\psi(0)=1$. Since
+$\psi(t)=\frac t2\coth\frac t2-\frac t2$ and $(x\coth x)''=2(x\coth x-1)/\sinh^2x\ge0$, the function $\psi$ is convex. It
+tends to $0$ at infinity, so it decreases. As $\psi'(0)=-\frac12$, for $t,t'\ge0$
+\begin{equation}\label{e:psi}
+ 1-\tfrac t2\le\psi(t)\le1,\qquad \abs{\psi(t)-\psi(t')}\le\tfrac12\abs{t-t'},\qquad \psi(t)+t=\frac t{1-e^{-t}}\ge1 .
+\end{equation}
+
+\begin{lem}[envelope]\label{l:env}
+\textup{(a)} $\De(m)\ge2\beta+1$, and $C(m)\le\De(m)^n$ if $m$ is an integer.\\
+\textup{(b)} If $\beta(m)>0$, the infimum is attained at exactly one $\theta=\theta(m)\ge0$. If $\theta>0$ then
+$\nu(\theta)-L\nu(L\theta)=\beta$, and $\theta=0$ occurs exactly when $L=2\beta+1$.\\
+\textup{(c)} For $0<m<m'$ and $\eps=1$,
+\[
+ \frac{m'+\frac12}{m+\frac12}\le\frac{\De(m')}{\De(m)}\le\frac{m'}m .
+\]
+\textup{(d)} For $1\le m<m'$ and $\eps=-1$, with $I(m,m')=\int_m^{m'}\log\frac x{x-1}\,dx$,
+\[
+ \frac{m'}m\le\frac{\De(m')}{\De(m)}\le e^{I(m,m')} .
+\]
+\end{lem}
+\begin{proof}
+(a) For $\theta\ge0$ we have $C(m)e^{-n\beta\theta}\le(\sum_{i<L}e^{-i\theta})^n$, because $C(m)$ is a coefficient of a polynomial
+with nonnegative coefficients. As $L\ge2\beta+1$, the quantity in the infimum is at least
+$e^{\beta\theta}(1-e^{-(2\beta+1)\theta})/(1-e^{-\theta})=\sinh((2\beta+1)\frac\theta2)/\sinh\frac\theta2\ge2\beta+1$.
+
+(b) Now $L\ge2\beta+1>1$. Let $U(\theta)=\beta\theta+\log(1-e^{-L\theta})-\log(1-e^{-\theta})$. Then
+$U'(\theta)=\beta+L\nu(L\theta)-\nu(\theta)$, and $\theta^2U''(\theta)=\chi(\theta)-\chi(L\theta)>0$ with
+$\chi(t)=(t/2)^2/\sinh^2(t/2)$, which is strictly decreasing. Moreover $U'(0+)=\beta-\frac{L-1}2\le0$ and
+$U'(\infty)=\beta>0$.
+
+(c), (d). First let $r=2b$. Then $L=2\beta+1$ for every $m$, so $\De(m)=L(m)=2bm+\eps$. For $\eps=1$,
+$m(\log\De)'=\beta/(\beta+\frac12)$; for $\eps=-1$, $m(\log\De)'=(\beta+1)/(\beta+\frac12)$. So
+\begin{equation}\label{e:G}
+ \frac\beta{\beta+\frac12}\le m(\log\De)'\le1\quad(\eps=1),\qquad
+ 1\le m(\log\De)'\le(\beta+1)\log\frac{\beta+1}\beta\quad(\eps=-1),
+\end{equation}
+where the last bound is $\int_\beta^{\beta+1}dt/t\ge1/(\beta+\frac12)$, by convexity of $1/t$.
+
+Let $r>2b$. We show that \eqref{e:G} holds again, for $m>0$ with $\beta>0$. By \eqref{e:L} and (b) we have $\theta(m)>0$,
+and $\theta(m)$ is a smooth function of $m$ since $U''>0$. As $U'(\theta(m))=0$, only the explicit dependence on $m$
+counts: $(\log\De)'(m)=b\theta+r\theta\nu(L\theta)$. Write $v=\nu(\theta)$ and $v_L=\nu(L\theta)$, so $\beta=v-Lv_L$.
+
+\emph{The case $\eps=1$.} Here $bm=\beta$ and $rm=L-1$, so
+$G:=m(\log\De)'=\theta(v-Lv_L)+\theta(L-1)v_L=\theta(v-v_L)=\psi(\theta)-\psi(L\theta)/L\le1$. For the lower bound let
+$s=\beta/v=1-Lv_L/v\in(0,1)$. Then $1-v_L/v=(L-1+s)/L$ and, by \eqref{e:psi},
+\[
+ \frac{G(\beta+\frac12)}v=\frac{L-1+s}L\Bigl(s\,\psi(\theta)+\frac\theta2\Bigr)\ge\frac{L-1+s}L\Bigl(s+(1-s)\frac\theta2\Bigr).
+\]
+The right side is at least $s$ if and only if $(1-s)\bigl[(L-1+s)\frac\theta2-s\bigr]\ge0$, that is, if
+$s(1-\frac\theta2)\le(L-1)\frac\theta2$. This is true, because $s=(\psi(\theta)-\psi(L\theta))/\psi(\theta)$, so
+$s(1-\frac\theta2)\le s\,\psi(\theta)=\psi(\theta)-\psi(L\theta)\le(L-1)\frac\theta2$. Hence $G(\beta+\frac12)\ge sv=\beta$.
+
+\emph{The case $\eps=-1$.} Here $bm=\beta+1$ and $rm=L+1$, so
+$G:=m(\log\De)'=\theta(v-Lv_L+1)+\theta(L+1)v_L=\theta(v+1+v_L)=\psi(\theta)+\theta+\psi(L\theta)/L\ge1$. For the upper bound
+use $v_L=(v-\beta)/L\le(v-\beta)/(2\beta+1)$ and $\theta=\log(1+\frac1v)$:
+\[
+ G\le g(v):=\log\Bigl(1+\frac1v\Bigr)\Bigl[v+1+\frac{v-\beta}{2\beta+1}\Bigr],\qquad v\ge\beta .
+\]
+By the trapezoid bound $\log(1+\frac1v)\le\frac12(\frac1v+\frac1{v+1})=\frac{v+1/2}{v(v+1)}$,
+\[
+ v(v+1)g'(v)\le-\Bigl[v+1+\frac{v-\beta}{2\beta+1}\Bigr]+\Bigl(v+\frac12\Bigr)\frac{2\beta+2}{2\beta+1}=0 .
+\]
+So $G\le g(\beta)=(\beta+1)\log(1+\frac1\beta)$, which completes \eqref{e:G}.
+
+Now $b\ge1$. For $\eps=1$, \eqref{e:G} gives $\frac1{m+1/2}\le\frac b{bm+1/2}\le(\log\De)'\le\frac1m$. For $\eps=-1$ it gives
+$\frac1m\le(\log\De)'\le b\log\frac{bm}{bm-1}\le\log\frac m{m-1}$, because with $y=1/(bm)$ the third term is
+$\frac1m\cdot\frac{-\log(1-y)}y$, and $-\log(1-y)/y$ increases with $y$. Integration gives (c) and (d) where $\beta(m)>0$. The
+only other case is $\eps=-1$, $b=m=1$, $\beta(m)=0$. Then $\De(1)=1$, and $\De(m)\to1$ as $m\downarrow1$: the lower bound is (a), and taking
+$\theta=\log(1/\beta)$ gives $1\le\De\le\beta^{-\beta}/(1-\beta)$. So (d) holds there by continuity.
+\end{proof}
+
+Let $\beta=\beta(m)\ge1$ with $m$ an integer, and let $X$ have the law $\Pr(X=i)=e^{-i\theta}/\sum_{l<L}e^{-l\theta}$
+$(0\le i<L)$ with $\theta=\theta(m)$. By Lemma~\ref{l:env}(b) its mean is $\beta$. Let $\sigma^2$ be its variance. Comparing
+coefficients,
+\begin{equation}\label{e:P}
+ C(m)=\De(m)^nP_m,\qquad P_m=\Pr(X_1+\dots+X_n=n\beta),
+\end{equation}
+where $X_1,\dots,X_n$ are independent copies of $X$.
+
+\begin{lem}[local]\label{l:loc}
+Let $\beta(m)\ge1$ and $n\ge101$. Then
+\[
+ \text{\textup{(a)}}\ \ \frac{\beta(\beta+1)}3\le\sigma^2\le\beta(\beta+1),\qquad\qquad
+ \text{\textup{(b)}}\ \ \frac{.2418}{\sigma\sqrt n}\le P_m\le\frac{.405}{\sigma\sqrt n}.
+\]
+\end{lem}
+\begin{proof}
+(a) The law of $X$ is nonincreasing, so it is a mixture of uniform laws on sets $\{0,\dots,M-1\}$. Such a uniform law has
+mean $\mu_M=\frac{M-1}2$ and second moment $\frac{(M-1)(2M-1)}6=\frac{\mu_M(4\mu_M+1)}3$, a convex function of $\mu_M$. By
+Jensen's inequality $\mathbf E X^2\ge\beta(4\beta+1)/3$, so $\sigma^2\ge\beta(\beta+1)/3$. If $\theta=0$, then
+$L=2\beta+1$ and $\sigma^2=\frac{L^2-1}{12}=\beta(\beta+1)/3$. If $\theta>0$, then with $v,v_L$ as before $\sigma^2=U''(\theta)=v(v+1)-L^2v_L(v_L+1)$, and
+inserting $\beta=v-Lv_L$ gives $\beta(\beta+1)-\sigma^2=Lv_L(L-1-2\beta)\ge0$.
+
+(b) \emph{Lower bound.} The law of $X_1+\dots+X_n$ is a log-concave sequence $g$ on $\{0,\dots,n(L-1)\}$, as a convolution
+of log-concave sequences. Its mean $n\beta$ is an integer. Interpolate $\log g$ linearly; the result is concave, and Jensen's
+inequality gives $\log g(n\beta)\ge\sum_ig(i)\log g(i)$, which is minus the entropy of the law. Adding an independent uniform
+variable on $[0,1)$ does not change the entropy and gives a law with a density and variance $n\sigma^2+\frac1{12}$, whose
+entropy is at most $\frac12\log(2\pi e(n\sigma^2+\frac1{12}))$. As $\sigma^2\ge\frac23$ and $n\ge101$,
+\[
+ P_m\ge\frac1{\sigma\sqrt n}\cdot\frac1{\sqrt{2\pi e}}\Bigl(1+\frac1{12\cdot101\cdot\frac23}\Bigr)^{-1/2}
+ \ge\frac{.2418}{\sigma\sqrt n}.\cert
+\]
+
+\emph{Upper bound.} Let $\varphi(t)=\mathbf Ee^{\iu t(X-\beta)}$. We first show
+\begin{equation}\label{e:phi}
+ \abs{\varphi(t)}^2\le\frac1{1+4\sigma^2\sin^2(t/2)} .
+\end{equation}
+Put $x=t/2$. For integers $L\ge2$ and all $x$,
+\begin{equation}\label{e:fejer}
+ \Bigl(\frac{\sin Lx}{L\sin x}\Bigr)^2\Bigl(1+\frac{L^2-1}3\sin^2x\Bigr)\le1 .
+\end{equation}
+Indeed $\sin Lx=2^{L-1}\prod_{i=0}^{L-1}\sin(x+\frac{\pi i}L)$, and pairing $i$ with $L-i$ gives
+$(\frac{\sin Lx}{L\sin x})^2=\prod_{i=1}^{L-1}(1-\sin^2x/\sin^2\frac{\pi i}L)$. If $\sin^2x\le\sin^2\frac\pi L$, all factors
+are in $[0,1]$, and $\prod(1-y_i)\le\prod(1+y_i)^{-1}\le(1+\sum y_i)^{-1}$ with
+$\sum_{i=1}^{L-1}\sin^{-2}\frac{\pi i}L=\frac{L^2-1}3$ gives \eqref{e:fejer}. If $\sin^2x>\sin^2\frac\pi L\ge4/L^2$, the left
+side of \eqref{e:fejer} is at most $\frac1{L^2\sin^2x}+\frac{L^2-1}{3L^2}$, and this is at most $1$ because
+$\sin^2x\ge\frac4{L^2}\ge\frac3{2L^2+1}$. For $\theta=0$ we have $\varphi(t)=\frac{\sin Lx}{L\sin x}$ up to a factor of
+modulus one and $\sigma^2=\frac{L^2-1}{12}$, so \eqref{e:phi} is \eqref{e:fejer}. Let $\theta>0$ and
+$V=\sinh^{-2}(\theta/2)$, $V_L=L^2\sinh^{-2}(L\theta/2)$. Then
+\[
+ \abs{\varphi(t)}^2=\frac{1+V_L\,\sin^2(Lx)/L^2}{1+V\sin^2x},\qquad 4\sigma^2=V-V_L .
+\]
+With $s=\sin^2x$ and $\sin^2(Lx)=L^2s\,\gamma$, the claim \eqref{e:phi} reads $(1+V_Ls\gamma)(1+(V-V_L)s)\le1+Vs$, which is
+$\gamma(1+4\sigma^2s)\le1$. By \eqref{e:fejer} it is enough that $\sigma^2\le\frac{L^2-1}{12}$. From
+$\frac1{4\sinh^2(\theta/2)}=\sum_{i\in\ZZ}(\theta+2\pi\iu i)^{-2}$, used for $\theta$ and for $L\theta$,
+\[
+ \sigma^2=-\sum_{L\,\nmid\,i}\frac1{(\theta+\iu\gamma_i)^2}=\sum_{L\,\nmid\,i}\frac{\gamma_i^2-\theta^2}{(\gamma_i^2+\theta^2)^2}
+ \le\sum_{L\,\nmid\,i}\frac1{\gamma_i^2},\qquad\gamma_i=\frac{2\pi i}L ,
+\]
+and the last sum is the value at $\theta=0$, that is $\frac{L^2-1}{12}$. This proves \eqref{e:phi}.
+
+By Fourier inversion and \eqref{e:phi}, with $s=\sin x$ for $x\le\frac\pi6$,
+\[
+ P_m\le\frac2\pi\int_0^{\pi/2}\frac{dx}{(1+4\sigma^2\sin^2x)^{n/2}}\le
+ \frac2\pi\int_0^{1/2}\frac{(1-s^2)^{-1/2}\,ds}{(1+4\sigma^2s^2)^{n/2}}+\frac23(1+\sigma^2)^{-n/2} .
+\]
+By convexity in $s^2$, $(1-s^2)^{-1/2}\le1+.6189s^2$ for $s^2\le\frac14$\cert. Now
+$\int_0^\infty(1+y^2)^{-n/2}dy=\frac{\sqrt\pi}2\Gamma(\frac{n-1}2)/\Gamma(\frac n2)\le\frac{\sqrt\pi}2\sqrt{\frac2{n-2}}$ by
+log-convexity of $\Gamma$, and $\int_0^\infty y^2(1+y^2)^{-n/2}dy$ is $\frac1{n-3}$ times the same integral. So
+\[
+ \sigma\sqrt n\,P_m\le\frac1{\sqrt{2\pi}}\sqrt{\frac n{n-2}}\Bigl(1+\frac{.6189}{4\sigma^2(n-3)}\Bigr)
+ +\frac23\,\sigma\sqrt n\,(1+\sigma^2)^{-n/2} .
+\]
+Every term decreases in $n$ and in $\sigma^2$ for $n\ge101$, $\sigma^2\ge\frac23$. For the last one this holds because the partial derivatives
+of its logarithm are $\frac1{2n}-\frac12\log(1+\sigma^2)<0$ and $\frac1{2\sigma^2}-\frac n{2(1+\sigma^2)}<0$. At $n=101$, $\sigma^2=\frac23$ the
+value is below $.405$\cert.
+\end{proof}
+
+Put $K=2.902$, so $\sqrt3\cdot.405/.2418<K$\cert. By \eqref{e:P} and Lemma~\ref{l:loc}, if $\beta=\beta(m)\ge1$ and
+$\beta'=\beta(m')\ge1$, then
+\begin{equation}\label{e:quot}
+ \frac{t_{m'}}{t_m}\le\left(\frac{\De(m')}{\De(m)}\right)^{\!n}e^{-a(m'-m)}\cdot K\sqrt{\frac{\beta(\beta+1)}{\beta'(\beta'+1)}} .
+\end{equation}
+
+\begin{lem}[ratios]\label{l:rat}
+Let $n\ge101$, $9h^2\le n$, and $h\ge2$ if $\eps=-1$. Then $t_{h+1}+t_{h-1}<.85\,t_h$, the sequence $t_m$ is nondecreasing up
+to $m=h-1$, and it is nonincreasing from $m=h+1$ on.
+\end{lem}
+\begin{proof}
+Let $y=\pi/n$ and $N(h)=\max(101,9h^2)$, so $n\ge N(h)$. Put
+\[
+ \kappa=e^{-a/n}=\Bigl(\frac{\sin hy}{\sin(h+\frac12)y}\Bigr)^2\ (\eps=1),\qquad
+ \kappa=\Bigl(\frac{\sin(h-\frac12)y}{\sin hy}\Bigr)^2\ (\eps=-1).
+\]
+Because $x\cot x$ decreases on $(0,\pi)$, where its derivative is $(\frac12\sin2x-x)/\sin^2x<0$, both quotients of sines increase with $y$, so
+$\kappa$ decreases as $n$ grows. Its
+limit is $\kappa_\infty=(\frac h{h+1/2})^2$, respectively $\kappa_\infty=(\frac{h-1/2}h)^2$. So
+$\kappa^{-1}\le\kappa_\infty^{-1}$.
+
+\emph{The square root in \eqref{e:quot}.} We have $\beta(\beta+1)=bm(bm+\eps)$, so the root is $\sqrt{\frac{m(bm+\eps)}{m'(bm'+\eps)}}$. The
+derivative of $\frac{bm+\eps}{bm'+\eps}$ in $b$ has the sign of $\eps(m-m')$, and this quotient tends to $\frac m{m'}$ as $b\to\infty$. Let $\eps=1$. For
+$m'=m+1$ the root is largest at $b=1$, where it is $\sqrt{m/(m+2)}$; for $m'=m-1\ge1$ it is at most $m/(m-1)$. Let $\eps=-1$. For $m'=m+1$, $m\ge2$, the
+root is at most $m/(m+1)$; for $m'=m-1\ge2$ it is largest at $b=1$, where it is $\sqrt{m/(m-2)}$.
+
+\emph{The two neighbours of $h$.} By \eqref{e:quot}, Lemma~\ref{l:env}(c),(d) and the last paragraph,
+\begin{align*}
+ \eps=1:&& \frac{t_{h+1}}{t_h}&\le\Bigl[\kappa\,\frac{h+1}h\Bigr]^nK\sqrt{\frac h{h+2}},&
+ \frac{t_{h-1}}{t_h}&\le\Bigl[1-\frac1{4h^2}\Bigr]^nK\frac h{h-1}\quad(h\ge2),\\
+ \eps=-1:&& \frac{t_{h+1}}{t_h}&\le\bigl[\kappa\,e^{I(h,h+1)}\bigr]^nK\frac h{h+1},&
+ \frac{t_{h-1}}{t_h}&\le\Bigl[1-\frac1{4(h-\frac12)^2}\Bigr]^nK\sqrt{\frac h{h-2}}\quad(h\ge3).
+\end{align*}
+On the right we used $\kappa^{-1}\frac{h-1/2}{h+1/2}\le\frac{(h+1/2)(h-1/2)}{h^2}$ and
+$\kappa^{-1}\frac{h-1}h\le\frac{h(h-1)}{(h-1/2)^2}$. Two cases are left.
+
+If $\eps=1$ and $h=1$, then $t_0=1$ and $t_1=\De(1)^nP_1e^{-a}$ with $\De(1)\ge2b+1$ and $\sigma^2\le b(b+1)$. Hence
+\begin{equation}\label{e:t0}
+ \frac{t_0}{t_1}\le\Bigl(\frac{\kappa^{-1}}{2b+1}\Bigr)^n\frac{\sqrt{b(b+1)n}}{.2418}\le\Bigl(\frac{\kappa^{-1}}3\Bigr)^n\frac{\sqrt{2n}}{.2418},
+\end{equation}
+because the logarithm of the middle term has the derivative $\frac{2b+1}{2b(b+1)}-\frac{2n}{2b+1}<0$ in $b$. Here $\kappa^{-1}\le\frac94$, and $(\frac34)^n\sqrt{2n}$ decreases in $n$.
+
+If $\eps=-1$ and $h=2$, then $\De(1)/\De(2)\le\frac12$ by Lemma~\ref{l:env}(d). If $b\ge2$, \eqref{e:quot} applies and the
+root is $\sqrt{2(2b-1)/(b-1)}\le\sqrt6$. If $b<2$, use $C(1)\le\De(1)^n$, $P_2\ge.2418/(\sigma\sqrt n)$ and
+$\sigma^2\le2b(2b-1)\le12$, where $\sigma^2$ belongs to $m=2$. So
+\begin{equation}\label{e:t1}
+ \frac{t_1}{t_2}\le\Bigl(\frac{\kappa^{-1}}2\Bigr)^n\max\Bigl(K\sqrt6,\frac{\sqrt{12n}}{.2418}\Bigr),\qquad\kappa^{-1}\le\tfrac{16}9 ,
+\end{equation}
+and $(\frac89)^n\sqrt n$ decreases in $n$ for $n\ge101$.
+
+With $\frac94$ and $\frac{16}9$ in place of $\kappa^{-1}$ in \eqref{e:t0} and \eqref{e:t1}, every bracket raised to the power $n$ in these bounds is nonincreasing in $n$ or does not depend on $n$. So if it is less than
+$1$ at $n=N(h)$, then its $n$-th power for $n\ge N(h)$ is at most its $N(h)$-th power at $n=N(h)$. For $h\le9$ the program
+evaluates the bounds at $n=N(h)$: the brackets are less than $1$, and the two bounds add up to less than $.85$\cert. The
+largest of these sums, for $\eps=1$, $h=4$, $n=144$, is less than $.8372$.
+
+Let $h\ge10$. We have $\log\frac{x}{\sin x}\big|_{x_1}^{x_2}=\int_{x_1}^{x_2}(\frac1x-\cot x)dx\le\frac{x_2^2-x_1^2}2\,g(x_2)$ with
+$g(x)=(\frac1x-\cot x)/x=\sum_{i\ge1}\frac2{i^2\pi^2-x^2}$, which increases on $(0,\pi)$. The arguments are at most $(h+\frac12)\pi/n\le10.5\pi/900$, so
+\[
+ \Bigl(\frac\kappa{\kappa_\infty}\Bigr)^n\le\exp\Bigl(\frac{\pi^2(h+\frac14)}{n}\,g\bigl(\tfrac{10.5\pi}{900}\bigr)\Bigr)
+ \le e^{.0375}.\cert
+\]
+For $\eps=1$, $\kappa_\infty\frac{h+1}h=1-\frac1{4(h+1/2)^2}$, and $n\ge9h^2$ gives
+\[
+ \frac{t_{h+1}+t_{h-1}}{t_h}\le K\Bigl[\exp\Bigl(-\frac94\Bigl(\frac{h}{h+\frac12}\Bigr)^2+.0375\Bigr)+\frac h{h-1}e^{-9/4}\Bigr] .
+\]
+For $\eps=-1$ write $v=1/h$. Then
+$I(h,h+1)=(h+1)\log(1+v)+(h-1)\log(1-v)=\sum_{i\ge1}\frac{v^{2i-1}}{i(2i-1)}$ and $2\log(1-\frac v2)\le-v-\frac{v^2}4-\frac{v^3}{12}$. So
+$\log(\kappa_\infty e^{I(h,h+1)})\le-\frac{v^2}4+\frac{v^3}{12}+\frac{v^5}{15(1-v^2)}$ and
+\[
+ \frac{t_{h+1}+t_{h-1}}{t_h}\le K\Bigl[\exp\Bigl(-\frac94+\frac{3v}4+\frac{.6\,v^3}{1-v^2}+.0375\Bigr)+\sqrt{\frac h{h-2}}\,e^{-9/4}\Bigr] .
+\]
+Both right sides decrease in $h$, because $\frac h{h+1/2}$ increases and $v$, $\frac h{h-1}$, $\frac h{h-2}$ decrease. At $h=10$ they are less
+than $.85$\cert.
+
+\emph{Terms with $m\ge h+1$.} By \eqref{e:quot}, $t_{m+1}/t_m\le K[\kappa\,\De(m+1)/\De(m)]^n$, since the root is at most $1$. For $\eps=1$ the quotient of the
+$\De$ is at most $\frac{m+1}m\le\frac{h+2}{h+1}$. For $\eps=-1$ it is at most $e^{I(m,m+1)}$, and since
+$x\mapsto\log\frac x{x-1}$ is convex and decreasing,
+$I(m,m+1)\le\frac12\log\frac m{m-1}+\frac12\log\frac{m+1}m=\frac12\log\frac{m+1}{m-1}\le\frac12\log\frac{h+2}h$. So
+$t_{m+1}\le t_m$ follows if
+\[
+ K\Bigl[\kappa\,\frac{h+2}{h+1}\Bigr]^n\le1\quad(\eps=1),\qquad K\Bigl[\kappa\sqrt{\frac{h+2}h}\Bigr]^n\le1\quad(\eps=-1).
+\]
+The brackets are nonincreasing in $n$, so for $h\le9$ it is enough to evaluate this at $n=N(h)$\cert. For $h\ge10$ use
+\begin{gather*}
+ \kappa_\infty\frac{h+2}{h+1}=1-\frac{5h+1}{4(h+1)(h+\frac12)^2}\quad(\eps=1),\\
+ \Bigl(\kappa_\infty\sqrt{\tfrac{h+2}h}\Bigr)^2=\Bigl(1-\frac v2\Bigr)^4(1+2v)=1-\tfrac52v^2+\tfrac52v^3-\tfrac{15}{16}v^4+\tfrac18v^5
+ \le1-\tfrac52v^2(1-v)\quad(\eps=-1).
+\end{gather*}
+With $n\ge9h^2$ the left sides are at most $K\exp(-\frac94\frac{h^2(5h+1)}{(h+1)(h+1/2)^2}+.0375)$, respectively
+$K\exp(-\frac{45}4(1-\frac1h)+.0375)$. Both decrease in $h$, because $\frac h{h+1/2}$, $\frac{5h+1}{h+1}$ and $1-\frac1h$ increase, and they are less than $1$ at $h=10$\cert.
+
+\emph{Terms with $m\le h-1$.} Let first $\eps=1$ and $m\ge2$, or $\eps=-1$ and $m\ge3$. The root in \eqref{e:quot} for $m'=m-1$ is
+at most $2$. By Lemma~\ref{l:env}, $\De(m-1)/\De(m)$ is at most $\frac{m-1/2}{m+1/2}\le\frac{h-3/2}{h-1/2}$, respectively
+$\frac{m-1}m\le\frac{h-2}{h-1}$. Since
+\[
+ \frac{(h+\frac12)^2(h-\frac32)}{h^2(h-\frac12)}=1-\frac{10h+3}{8h^2(h-\frac12)},\qquad
+ \frac{h^2(h-2)}{(h-\frac12)^2(h-1)}=1-\frac{5h-1}{4(h-\frac12)^2(h-1)},
+\]
+and $n\ge9h^2$, in both cases $t_{m-1}/t_m\le2Ke^{-45/4}<1$\cert. The remaining quotients are $t_0/t_1$ for $\eps=1$, $h\ge2$, and
+$t_1/t_2$ for $\eps=-1$, $h\ge3$. They are bounded by \eqref{e:t0} with $\kappa^{-1}\le(\frac54)^2$ and by \eqref{e:t1} with
+$\kappa^{-1}\le(\frac65)^2$. These bounds decrease in $n$ and are less than $1$ at $n=101$\cert.
+\end{proof}
+
+\begin{prop}\label{p:end}
+If $9h^2\le n$, then $(-1)^jS(A)>0$.
+\end{prop}
+\begin{proof}
+There is an interior lattice point in every multiple $m\ge1$, because $n\le km\le(rm-1)n$; so $t_h>0$. Since $C(m)$ grows
+polynomially and $a>0$, $t_m\to0$. Lemmas~\ref{l:sums}, \ref{l:crit} and \ref{l:rat} give
+$(-1)^jS(A)\ge(1-.85)\,t_h>0$.
+\end{proof}
+
+\section{An exact formula}\label{s:exact}
+\begin{lem}[shift]\label{l:shift}
+For real $u$ let
+\[
+ p(u)=\frac1{d!}\sum_{0\le q<a_*}(-1)^q\binom nq\prod_{i=1}^d\bigl((k-rq)u+i-a_*\bigr) .
+\]
+Then $E(m)=p(m+\frac1r)$ for every integer $m\ge0$, and $\abs{p(0)}\le1$.
+\end{lem}
+\begin{proof}
+By inclusion and exclusion over the coordinates that exceed $rm$, $E(m)=\sum_q(-1)^q\binom nqe_q$, where $e_q$ is the number of
+$y\in\ZZ_{\ge0}^n$ with sum $N_q=km-q(rm+1)=(k-rq)m-q$. If $N_q\ge0$, then $e_q=\frac1{d!}\prod_{i=1}^d(N_q+i)$. If $N_q<0$, then
+$e_q=0$. For $q\ge a_*$ we have $N_q\le-q<0$. For $q<a_*$ and $N_q<0$ we have $-d\le-q\le N_q\le-1$, so the product
+$\prod_{i=1}^d(N_q+i)$ is zero as well. Hence $E(m)$ is the sum of the products over $q<a_*$, and
+$(k-rq)(m+\frac1r)+i-a_*=N_q+i$.
+
+For the second claim, $p(0)=\frac1{d!}\prod_{i=1}^d(i-a_*)\sum_{q<a_*}(-1)^q\binom nq$. If $a_*$ is an integer, then
+$1\le a_*\le d$ and $p(0)=0$. Otherwise let $l=\lfloor a_*\rfloor$. The sum is $(-1)^l\binom dl$, and
+$\prod_{i\le l}(a_*-i)\prod_{i>l}(i-a_*)\le l!\,(d-l)!$.
+\end{proof}
+
+Let
+\begin{equation}\label{e:J}
+ D(w)=\log\frac{w/2}{\sinh(w/2)},\quad J(w)=\al w+D(w),\quad N(w)=e^{nJ(w)}=\sum_{i\ge0}c_iw^i\quad(\abs w<2\pi),
+\end{equation}
+and let $T(w)=\sum_{i=0}^{n-2}c_iw^i$ be the Taylor polynomial of $N$ through degree $n-2$.
+
+\begin{lem}[series]\label{l:ser}
+$\frac1{d!}\prod_{i=1}^d(X+i-a_*)=\sum_{i=0}^dc_{d-i}\frac{X^i}{i!}$ for every $X$. Consequently $p(u)=\sum_{i=0}^dp_iu^i$ with
+\[
+ p_i=\frac{c_{d-i}k^i}{i!}\,g_i,\qquad g_i=\sum_{0\le q<a_*}(-1)^q\binom nq\Bigl(1-\frac q{a_*}\Bigr)^i .
+\]
+\end{lem}
+\begin{proof}
+Since $\frac{w/2}{\sinh(w/2)}=\frac{we^{w/2}}{e^w-1}$ and $n\al+\frac n2=n-a_*$, we have
+$N(w)=w^ne^{(n-a_*)w}(e^w-1)^{-n}$. The right side of the first formula is the coefficient of $w^d$ in $e^{Xw}N(w)$. With
+$v=e^w-1$ it is
+\[
+ \Res_{w=0}\frac{e^{(X+n-a_*)w}}{(e^w-1)^n}\,dw=\Res_{v=0}\frac{(1+v)^{X+n-a_*-1}}{v^n}\,dv=\binom{X+n-a_*-1}d ,
+\]
+which is the left side. The second statement follows with $X=(k-rq)u=k(1-\frac q{a_*})u$.
+\end{proof}
+
+\begin{lem}[contour]\label{l:cont}
+Let $\delta_l=\frac l{a_*}-1$ and $K(s)=\prod_{l=0}^n(1+\delta_ls)^{-1}$. For $1\le i\le d$ and $0\le\tau<1$,
+\[
+ g_i=\frac{n!}{a_*^n}\cdot\frac1{2\pi\iu}\int_{\re s=\tau}K(s)\,s^{d-i}\,ds .
+\]
+\end{lem}
+\begin{proof}
+The poles of $K$ are the points $-1/\delta_l$. They are negative for $l>a_*$ and equal to $s_q=\frac{a_*}{a_*-q}\ge1$ for $l=q<a_*$,
+and at most one factor is constant. So the integrand is analytic near the line and $O(\abs s^{-2})$ at infinity, since
+$i\ge1$. Close the contour to the right: the integral divided by $2\pi\iu$ is minus the sum of the residues at the $s_q$.
+There $1+\delta_ls_q=\frac{l-q}{a_*-q}$, so
+\begin{align*}
+ \Res_{s=s_q}K(s)s^{d-i}&=\frac{s_q^{d-i}}{\delta_q}\prod_{l\ne q}\frac{a_*-q}{l-q}
+ =-\frac{(-1)^q\,a_*(a_*-q)^{n-1}}{q!\,(n-q)!}\Bigl(\frac{a_*}{a_*-q}\Bigr)^{n-1-i}\\
+ &=-\frac{a_*^n}{n!}(-1)^q\binom nq\Bigl(1-\frac q{a_*}\Bigr)^i .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{prop}[exact]\label{p:exact}
+For $\om\in\pi(2\ZZ+1)$ let $z_\om=A+\iu\om$. For every real $A$ and every $0\le\tau<1$,
+\begin{equation}\label{e:exact}
+ S(A)=\frac{p(0)}{1+e^{-A}}+\sum_{\om\in\pi(2\ZZ+1)}C_0\,e^{z_\om/r}z_\om^{-n}\,\frac1{2\pi\iu}\int_{\re s=\tau}K(s)\,
+ T\Bigl(\frac{sz_\om}k\Bigr)ds,\qquad C_0=\frac{n!\,k^d}{a_*^n},
+\end{equation}
+and the series converges absolutely.
+\end{prop}
+\begin{proof}
+Let $A>0$. By Lemma~\ref{l:shift}, $S(A)=\sum_m(-1)^mE(m)e^{-Am}=\sum_ip_i\sum_{m\ge0}(-1)^m(m+\frac1r)^ie^{-Am}$. For $i=0$ the inner sum
+is $1/(1+e^{-A})$. For $i\ge1$ Poisson summation of the continuous function that is $x^ie^{-(A+\iu\pi)x}$ for $x>0$ and $0$ for
+$x\le0$, over the points $m+\frac1r$, gives
+\begin{equation}\label{e:lip}
+ \sum_{m\ge0}(-1)^m\Bigl(m+\frac1r\Bigr)^ie^{-Am}=i!\sum_{\om\in\pi(2\ZZ+1)}\frac{e^{z_\om/r}}{z_\om^{i+1}} .
+\end{equation}
+Hence
+\begin{equation}\label{e:poles}
+ S(A)=\frac{p(0)}{1+e^{-A}}+\sum_\om e^{z_\om/r}\sum_{i=1}^d\frac{i!\,p_i}{z_\om^{i+1}} .
+\end{equation}
+The series converges absolutely and locally uniformly for $\abs{\im A}<\pi$, so its sum is analytic there. So is $S$. Therefore
+\eqref{e:poles} holds for all real $A$. By Lemmas~\ref{l:ser} and \ref{l:cont}, with $l=d-i$,
+\[
+ \sum_{i=1}^d\frac{i!\,p_i}{z^{i+1}}=\frac{n!}{a_*^n}\cdot\frac1{2\pi\iu}\int_{\re s=\tau}K(s)\sum_{l=0}^{d-1}c_l\,k^{d-l}s^l\,z^{l-n}\,ds
+ =C_0z^{-n}\frac1{2\pi\iu}\int_{\re s=\tau}K(s)T\Bigl(\frac{sz}k\Bigr)ds .\qedhere
+\]
+\end{proof}
+
+\section{The grid and the function \texorpdfstring{\hl{D}}{D} in the bulk region}\label{s:grid}
+From here on $9h^2>n\ge101$, so $h\ge4$. Put
+\begin{gather*}
+ z=z_\pi=A+\iu\pi,\qquad\phi=\arg z\in(0,\pi),\qquad\la=\frac{\abs A}n,\qquad\la_1=\sqrt{\frac{10.2}{101}},\\
+ R_1^2=\frac{10.2\cdot101+\pi^2}{101^2},\qquad R_3^2=\frac{10.2\cdot101+9\pi^2}{101^2} .
+\end{gather*}
+
+\begin{lem}[grid]\label{l:grid}
+$\abs{n\phi-(j+\frac14)\pi}\le\frac\pi{168}$ and $A^2\le10.2\,n$. Consequently
+\[
+ \la\le\sqrt{\frac{10.2}n}\le\la_1,\qquad\frac{\abs z}n\le R_1,\qquad\frac{\abs{z_{3\pi}}}n\le R_3,\qquad
+ n\Bigl(\frac{\abs z}n\Bigr)^4\le101R_1^4,\qquad n\Bigl(\frac{\abs{z_{3\pi}}}n\Bigr)^4\le101R_3^4 .
+\]
+\end{lem}
+\begin{proof}
+Let $y=\pi/n$. By \eqref{e:A}, $\cot\phi=\frac A\pi$ is the mean value of $\cot$ on $[jy,(j+\frac12)y]$. This interval lies in
+$(0,\frac\pi2]$ if $j<\frac n2$ and in $[\frac\pi2,\pi)$ if $j\ge\frac n2$. In the second case the reflection $t\mapsto\pi-t$
+turns it into $[(h-\frac12)y,hy]$ and $\phi$ into $\pi-\phi$. So in both cases there is an interval $[c-\eta,c+\eta]\subset(0,\frac\pi2]$ with
+$\eta=\frac y4$, $c-\eta\ge(h-\frac12)y$, and an angle $\phi'$ for which $\cot\phi'$ is the mean of $\cot$ over the interval and
+$\abs{n\phi-(j+\frac14)\pi}=n\abs{\phi'-c}$. Now
+\[
+ \cot\phi'-\cot c=\frac1{2\eta}\int_0^\eta\bigl[\cot(c+t)+\cot(c-t)-2\cot c\bigr]dt
+ =\frac1{2\eta}\int_0^\eta\frac{\sin2c\,\sin^2t\,dt}{\sin^2c\,\sin(c+t)\sin(c-t)} ,
+\]
+which lies between $0$ and $\frac{\eta^2\cos c}{3\sin c\,\sin(c+\eta)\sin(c-\eta)}$, because
+$\sin(c+t)\sin(c-t)=\sin^2c-\sin^2t$. So $\phi'\le c$, and by the mean value theorem $c-\phi'\le\sin^2c\,(\cot\phi'-\cot c)$. As
+$\sin c\le\sin(c+\eta)$ and $\cos c\le\cos(c-\eta)$,
+\[
+ n(c-\phi')\le\frac{n\eta^2}3\cot(c-\eta)\le\frac{n\eta^2}{3(c-\eta)}\le\frac{\pi}{48(h-\frac12)}\le\frac\pi{168}.
+\]
+
+For the second claim note that $\sin x/x$ decreases on $(0,\pi)$. If $j<\frac n2$, then $j=h$ and
+$0\le A\le2n\log\frac{h+1/2}h\le2n\log\frac h{h-1/2}$. If $j\ge\frac n2$, then $j=n-h$ and
+$0\le-A=2n\log\frac{\sin hy}{\sin(h-\frac12)y}\le2n\log\frac h{h-1/2}$. So $A^2/n\le4n\log^2\frac h{h-1/2}$. If $h=4$,
+then $n\le143$ and this is at most $572\log^2\frac87<10.2$\cert. If $h\ge5$, then $n<9h^2$, and
+$h\log\frac h{h-1/2}=\sum_{i\ge1}\frac{h}{i(2h)^i}$ decreases in $h$, so it is at most $900\log^2\frac{10}9<10.2$\cert.
+
+The remaining inequalities follow because $\frac{10.2n+\pi^2}{n^2}$, $\frac{10.2n+9\pi^2}{n^2}$ and $\frac{(10.2n+c)^2}{n^3}$
+decrease in $n$.
+\end{proof}
+
+For $0\le x<2\pi$ let $\Dh(x)=-\log\frac{\sin(x/2)}{x/2}$.
+
+\begin{lem}[D]\label{l:D}
+\textup{(a)} The Taylor coefficients of $\Dh$ are the absolute values of those of $D$. So $\Dh$, all its derivatives and
+$\Dh(x)/x^2$ are nondecreasing, and $\abs{D^{(i)}(w)}\le\Dh^{(i)}(\abs w)$ for $\abs w<2\pi$.\\
+\textup{(b)} $\re D(w)\le\Dh(\abs{\im w})$ if $\abs{\im w}<2\pi$.\\
+\textup{(c)} For $\abs w\le.34$: $\abs{D(w)+\frac{w^2}{24}}\le.000348\abs w^4$ and $\abs{D'(w)+\frac w{12}}\le.001393\abs w^3$.\\
+\textup{(d)} Let $w_0=\tau z/k$ with $0\le\tau\le1$. Then $\abs{n\re D(w_0)}\le c_0:=.426$.
+\end{lem}
+\begin{proof}
+(a) From the products for $\sinh$ and $\sin$,
+\[
+ D(w)=-\sum_{m\ge1}\log\Bigl(1+\frac{w^2}{4\pi^2m^2}\Bigr)=\sum_{m,i\ge1}\frac{(-1)^i}i\Bigl(\frac{w^2}{4\pi^2m^2}\Bigr)^i,\qquad
+ \Dh(x)=\sum_{m,i\ge1}\frac1i\Bigl(\frac{x^2}{4\pi^2m^2}\Bigr)^i .
+\]
+(b) Let $w=x+\iu y$. Then $\abs{\sinh\frac w2}^2=\sinh^2\frac x2+\sin^2\frac y2$, and since $\sinh^2\frac x2\ge\frac{x^2}4$ and
+$\sin^2\frac y2\le\frac{y^2}4$,
+\[
+ e^{2\re D(w)}=\frac{x^2/4+y^2/4}{\sinh^2\frac x2+\sin^2\frac y2}\le\frac{y^2/4}{\sin^2\frac y2}=e^{2\Dh(\abs y)} .
+\]
+(c) The first two coefficients of $\Dh$ are $\frac1{24}$ and $\frac1{2880}$. By (a) the quotients
+$\abs{D(w)+\frac{w^2}{24}}/\abs w^4$ and $\abs{D'(w)+\frac w{12}}/\abs w^3$ are at most $(\Dh(x)-\frac{x^2}{24})/x^4$ and
+$(\Dh'(x)-\frac x{12})/x^3$ at $x=.34$\cert.
+(d) We have $\abs{w_0}\le\frac{\abs z}n\le R_1<.34$\cert\ and $\abs{\re w_0^2}\le\max(A^2,\pi^2)/n^2$. So
+$n\abs{\re D(w_0)}\le\frac1{24}\max(10.2,\frac{\pi^2}{101})+.000348\cdot101R_1^4\le.426$\cert.
+\end{proof}
+
+\section{Saddle point and normalisation}\label{s:saddle}
+Let $u_l=l/n$ and, for $0\le\tau<1$,
+\[
+ \xi_l=\xi_l(\tau)=\frac{\delta_l}{1+\delta_l\tau}=\frac{u_l-\rho}{\rho(1-\tau)+u_l\tau}\qquad(0\le l\le n) ;
+\]
+the denominators are positive.
+
+\begin{lem}[saddle]\label{l:sad}
+There is a $\tau\in[0,1)$ such that, with $w_0=\tau z/k$,
+\begin{equation}\label{e:sad}
+ \sum_{l=0}^n\xi_l(\tau)=\mu,\qquad\mu:=\re\Bigl[\frac zb\,J'(w_0)\Bigr] .
+\end{equation}
+For every such $\tau$ we have $\abs\mu\le.17\,n$, and $B:=\sum_{l=0}^n\xi_l^2$ satisfies $\sqrt B\le3n$.
+\end{lem}
+\begin{proof}
+At $\tau=0$ the sum is $\sum_l(\frac l{a_*}-1)=(n+1)\frac\al\rho$, and $\mu=\frac{\al A}b$, since $J'(0)=\al$. As
+$\frac{n+1}\rho\ge2(n+1)$, $\abs A\le\la_1n<n$ by Lemma~\ref{l:grid}, and $b\ge1$, the sum is at least $\mu$. As $\tau\to1$, $\xi_0=-\frac1{1-\tau}\to-\infty$, while the
+other $\xi_l$ and $\mu$ stay bounded. By continuity there is a solution.
+
+By Lemmas~\ref{l:grid} and \ref{l:D}(a), $\abs\mu\le\abs z(\al+\Dh'(R_1))\le nR_1(\frac12+\Dh'(R_1))\le.17n$\cert. The $\xi_l$ with $u_l<\rho$
+are negative; there are at most $\frac n2+1$ of them, and at most $n$ are positive. If $\tau\ge\frac12$, the positive ones are at most
+$\frac{u_l-\rho}{u_l\tau}\le2$, so $\sum_{\xi_l<0}\abs{\xi_l}=\sum_{\xi_l>0}\xi_l-\mu\le2.17n$ and
+$B\le4n+(2.17n)^2\le9n^2$\cert. If $\tau<\frac12$, the negative ones satisfy $\abs{\xi_l}\le\frac1{1-\tau}\le2$, so
+$\sum_{\xi_l>0}\xi_l=\mu+\sum_{\xi_l<0}\abs{\xi_l}\le1.17n+2$ and $B\le2n+4+(1.17n+2)^2\le9n^2$\cert.
+\end{proof}
+
+We fix such a $\tau$ for the rest of the proof, and with it $\xi_l$, $w_0$, $\mu$ and $B$. Let
+\[
+ F(y)=e^{\iu y\mu}\prod_{l=0}^n(1+\iu y\xi_l)^{-1},\qquad\ell=\frac{\sqrt B}2\int_{-\infty}^\infty F(y)\,dy .
+\]
+
+\begin{lem}[central]\label{l:cen}
+$\ell$ is real and $\ell\ge\sqrt{\pi/(2e)}>.7601$\cert.
+\end{lem}
+\begin{proof}
+Let $e_0,\dots,e_n$ be independent exponential variables with mean $1$. Then $F(y)=\mathbf Ee^{\iu yY}$ with
+$Y=\mu-\sum_l\xi_le_l$, and by \eqref{e:sad} $Y$ has mean $0$ and variance $B$. At most one $\xi_l$ is zero, so $F$ is integrable
+and $Y$ has a continuous density $f_Y$, which is log-concave as a convolution of log-concave densities. So
+$\ell=\pi\sqrt B\,f_Y(0)$. By Jensen's inequality $\log f_Y(0)\ge\mathbf E\log f_Y(Y)$, and the entropy $-\mathbf E\log f_Y(Y)$ is at
+most that of the normal law, $\frac12\log(2\pi eB)$. So $\ell\ge\pi/\sqrt{2\pi e}$.
+\end{proof}
+
+Now divide \eqref{e:exact} by twice the positive number
+\[
+ \QQ=\frac{C_0\,e^{A/r}K(\tau)\,\abs{N(w_0)}}{\pi\sqrt B\,\abs z^n} .
+\]
+On the line $s=\tau+\iu y$ we have $1+\delta_ls=(1+\delta_l\tau)(1+\iu y\xi_l)$, so $K(s)=K(\tau)\prod_l(1+\iu y\xi_l)^{-1}$. The
+terms of \eqref{e:exact} for $\om$ and $-\om$ are complex conjugates. Hence
+\begin{gather}\label{e:sum}
+ \frac{(-1)^jS(A)}{2\QQ}=\sum_{\om=\pi,3\pi,5\pi,\dots}\re V_\om+\frac{(-1)^jp(0)}{2\QQ(1+e^{-A})},\\
+ V_\om=(-1)^je^{\iu\om/r}\Bigl(\frac{\abs z}{z_\om}\Bigr)^{\!n}\frac{\sqrt B}2\int_{-\infty}^\infty\prod_{l=0}^n\frac1{1+\iu y\xi_l}\cdot
+ \frac{T\bigl((\tau+\iu y)z_\om/k\bigr)}{\abs{N(w_0)}}\,dy .\notag
+\end{gather}
+
+\begin{lem}[constant]\label{l:const}
+The last term of \eqref{e:sum} is at most $10^{-6}$ in absolute value.
+\end{lem}
+\begin{proof}
+By the inequality between the arithmetic and the geometric mean, and since the mean of $\rho(1-\tau)+u_l\tau$ over $l$ is
+$\rho+\al\tau\le\frac12$,
+\[
+ K(\tau)=\prod_{l=0}^n\frac\rho{\rho(1-\tau)+u_l\tau}\ge\Bigl(\frac\rho{\rho+\al\tau}\Bigr)^{n+1}\ge(2\rho)^{n+1} .
+\]
+With $a_*=\rho n$, $k\ge n$ and $\rho\ge\frac1n$, $C_0K(\tau)\ge n!\,\frac{k^{n-1}}{(\rho n)^n}(2\rho)^{n+1}\ge n!\,2^{n+1}n^{-2}$.
+Next, $\frac1r=\frac\rho b$ and Lemma~\ref{l:D}(d) give
+$e^{A/r}\abs{N(w_0)}=\exp(\frac Ab(\rho+\al\tau)+n\re D(w_0))\ge\exp(-\frac{\la_1n}2-c_0)$. Finally $\sqrt B\le3n$, $\abs z\le R_1n$ and
+$n!\ge\sqrt{2\pi n}\,(n/e)^n$. Since $2e^{-\la_1/2}/(eR_1)>1.96$\cert, these bounds together give
+\[
+ \QQ\ge\frac{2\sqrt{2\pi n}\,e^{-c_0}}{3\pi n^3}\Bigl(\frac{2e^{-\la_1/2}}{eR_1}\Bigr)^n\ge
+ \frac{2\sqrt{2\pi n}\,e^{-c_0}}{3\pi n^3}\,1.96^n\ge10^6 .
+\]
+The last inequality holds at $n=101$\cert, and then for all $n\ge101$, because the quotient of consecutive values of the bound is at least
+$1.96\,(\frac{101}{102})^3>1$\cert. By Lemma~\ref{l:shift}, $\abs{p(0)}\le1$.
+\end{proof}
+
+\section{The decay of \texorpdfstring{\hl{F}}{F}}\label{s:decay}
+For $0<\rho\le\frac12$, $0\le u\le1$ and $y\ge0$ let
+\[
+ f_\rho(u)=\frac u{\rho+\sqrt{\rho^2+u^2}},\qquad S_\rho=\int_0^1f_\rho(u)^2du,\qquad
+ \La_\rho(y)=\frac12\int_0^1\log\bigl(1+f_\rho(u)^2y^2\bigr)du ,
+\]
+and $f_0=1$, $S_0=1$. Then $0\le f_\rho\le1$; $f_\rho(u)$ increases in $u$ and decreases in $\rho$. So $S_\rho$, $f_\rho(1)$ and
+$\La_\rho(y)$ are nonincreasing in $\rho$, and $\La_\rho(y)$ is nondecreasing in $y$.
+
+\begin{lem}[slopes]\label{l:slo}
+Let $\zeta_0\le\zeta_1\le\dots\le\zeta_n$ be the numbers $\abs{\xi_l}$ in increasing order. Then
+$\zeta_l\ge f_\rho(l/n)$ for $0\le l\le n$.
+\end{lem}
+\begin{proof}
+Let $0\le x<1$. Since the denominator $\rho+(u-\rho)\tau$ is positive, $\Abs{\frac{u-\rho}{\rho+(u-\rho)\tau}}\le x$ means
+$-\frac{x\rho}{1+x\tau}\le u-\rho\le\frac{x\rho}{1-x\tau}$, an interval of length
+$\frac{2x\rho}{1-x^2\tau^2}\le\frac{2x\rho}{1-x^2}$. So at most $\frac{2x\rho n}{1-x^2}+1$ of the $u_l=l/n$ satisfy it. If $\zeta_l\ge1$ there is
+nothing to show. If $x=\zeta_l<1$, at least $l+1$ of them do, so $\frac ln\le\frac{2x\rho}{1-x^2}$. The right side increases in $x$ and
+equals $\frac ln$ at $x=f_\rho(l/n)$.
+\end{proof}
+
+\begin{lem}[decay]\label{l:dec}
+Let $\rho\le\rho'\le\frac12$, $y\ne0$, and $\mathcal E(y)=\sqrt{1+f_{\rho'}(1)^2y^2}\;e^{-n\La_{\rho'}(\abs y)}$. Then
+\[
+ \abs{F(y)}\le\mathcal E(y),\qquad\sqrt B\,\abs{F(y)}\le\sqrt{y^{-2}+nS_{\rho'}}\;\mathcal E(y),\qquad
+ \sqrt B\,\abs{F(y)}\le\frac{\sqrt{n+1}}{\abs y}\,\mathcal E(y) .
+\]
+\end{lem}
+\begin{proof}
+Let $a_l=\zeta_l^2y^2$ and $a_l'=f_{\rho'}(l/n)^2y^2$. By Lemma~\ref{l:slo} and $f_\rho\ge f_{\rho'}$, $a_l\ge a_l'$. We have $\abs F^2=\prod_{l=0}^n(1+a_l)^{-1}$ and
+$y^2B=\sum_{l=0}^na_l$. First,
+\[
+ \prod_{l<n}(1+a_l)^{-1}\le\prod_{l<n}(1+a'_l)^{-1}\le(1+f_{\rho'}(1)^2y^2)\,e^{-2n\La_{\rho'}(\abs y)}=\mathcal E(y)^2 ,
+\]
+because for a nondecreasing function $g$ with $g(0)=0$ we have $\sum_{l<n}g(l/n)\ge n\int_0^1g-g(1)$. This gives the first bound.
+Since $a_n+s\le(1+a_n)(1+s)$ for $s\ge0$,
+\[
+ y^2B\abs F^2\le\frac{1+\sum_{l<n}a_l}{\prod_{l<n}(1+a_l)}\le\frac{1+\sum_{l<n}a'_l}{\prod_{l<n}(1+a_l')}\le(1+y^2nS_{\rho'})\,\mathcal E(y)^2 .
+\]
+The second step holds because the quotient is nonincreasing in every $a_l$: as a function of $a_l$ it is a constant times
+$\frac{c+a_l}{1+a_l}$ with $c\ge1$. The last step holds because
+$\sum_{l<n}f_{\rho'}(l/n)^2\le nS_{\rho'}$. For the third bound,
+$y^2B\abs F^2=\sum_l\frac{a_l}{1+a_l}\prod_{i\ne l}(1+a_i)^{-1}\le(n+1)\prod_{i<n}(1+a_i)^{-1}$, because $a_n$ is the largest of the
+$a_l$.
+\end{proof}
+
+\begin{lem}[closed]\label{l:clo}
+Let $0<\rho\le\frac12$ and $y>0$.
+\begin{align*}
+ \textup{(a)}&\quad f_\rho(1)=\sqrt{1+\rho^2}-\rho,\qquad S_\rho=1-2\rho^2+2\rho\sqrt{1+\rho^2}-2\rho\arsinh\tfrac1\rho ,\\
+ \textup{(b)}&\quad 2\La_\rho(y)=\log\bigl(1+f_\rho(1)^2y^2\bigr)-\frac{2\rho y^2}{1+y^2}\Bigl(\arsinh\frac1\rho-\frac2y\arctan(yf_\rho(1))\Bigr),\\
+ \textup{(c)}&\quad \La_\rho(y)\ge\tfrac12\log(1+y^2)-\Gamma(\rho),\qquad\Gamma(\rho)=\arsinh\rho+\rho\arsinh\tfrac1\rho .
+\end{align*}
+\textup{(d)} $\La_\rho(\sqrt v)/v$ is nonincreasing in $v>0$. For $n\ge101$ and $y=x\sqrt{101/n}$ we have
+$n\La_\rho(y)\ge101\,\La_\rho(x)$.\\
+\textup{(e)} For $x\ge X>0$, $\La_\rho(x)\ge\La_\rho(X)+\frac{S_\rho X^2}{1+X^2}\log\frac xX$.
+\end{lem}
+\begin{proof}
+(a) $f_\rho(u)^2=(\sqrt{\rho^2+u^2}-\rho)^2/u^2=1+\frac{2\rho^2}{u^2}-\frac{2\rho\sqrt{\rho^2+u^2}}{u^2}$ is the derivative of
+$u-\frac{2\rho^2}u+\frac{2\rho\sqrt{\rho^2+u^2}}u-2\rho\arsinh\frac u\rho$, which tends to $0$ as $u\to0$.
+
+(b) The inverse function of $f_\rho$ is $u=\frac{2\rho x}{1-x^2}$. Integration by parts gives, with $f=f_\rho(1)$,
+\begin{gather*}
+ 2\La_\rho(y)=\log(1+f^2y^2)-\int_0^f\frac{2\rho x}{1-x^2}\cdot\frac{2xy^2}{1+x^2y^2}\,dx ,\\
+ \frac{x^2y^2}{(1-x^2)(1+x^2y^2)}=\frac{y^2}{1+y^2}\Bigl[\frac1{1-x^2}-\frac1{1+x^2y^2}\Bigr],
+\end{gather*}
+so the integral is $\frac{4\rho y^2}{1+y^2}[\operatorname{arctanh}f-\frac1y\arctan(yf)]$. Finally
+$\sinh(2\operatorname{arctanh}f)=\frac{2f}{1-f^2}=\frac1\rho$.
+
+(c) $\frac12\log(1+y^2)-\La_\rho(y)=\frac12\int_0^1\log\frac{1+y^2}{1+f_\rho^2y^2}du\le-\int_0^1\log f_\rho\,du$. By (b) the last quantity is
+$\lim_{y\to\infty}(\log y-\La_\rho(y))=-\log f_\rho(1)+\rho\arsinh\frac1\rho$, and $-\log(\sqrt{1+\rho^2}-\rho)=\arsinh\rho$.
+
+(d) $\log(1+cv)/v$ is nonincreasing for $c\ge0$. With $v=y^2\le x^2$ we get $\La_\rho(y)\ge\frac{y^2}{x^2}\La_\rho(x)=\frac{101}n\La_\rho(x)$.
+
+(e) $x\La_\rho'(x)=\int_0^1\frac{f_\rho^2x^2}{1+f_\rho^2x^2}du$ is nondecreasing in $x$, and at $X$ it is at least
+$\frac{X^2}{1+X^2}\int_0^1f_\rho^2$.
+\end{proof}
+
+We use $y=x\sqrt{101/n}$ throughout. By Lemmas~\ref{l:dec} and \ref{l:clo}(d), for $\rho\le\rho'\le\frac12$,
+\begin{equation}\label{e:w}
+ \sqrt B\,\abs{F(y)}\,dy\le W_{\rho'}(x)\,dx,\quad
+ W_\rho(x)=\sqrt{x^{-2}+101S_\rho}\,\sqrt{1+f_\rho(1)^2x^2}\;e^{-101\La_\rho(x)}\quad(x>0).
+\end{equation}
+
+\section{From \texorpdfstring{\hl{T}}{T} to \texorpdfstring{\hl{N}}{N}}\label{s:trunc}
+For $\om>0$ let $Y_\om\ge0$ be the solution of $(1+Y_\om^2)\bigl(\la^2+\frac{\om^2}{n^2}\bigr)=4$ if $\la^2+\frac{\om^2}{n^2}\le4$, and
+\[
+ V_\om^N=(-1)^je^{\iu\om/r}\Bigl(\frac{\abs z}{z_\om}\Bigr)^{\!n}\frac{\sqrt B}2\int_{\abs y\le Y_\om}\prod_{l=0}^n\frac1{1+\iu y\xi_l}\cdot
+ \frac{N\bigl((\tau+\iu y)z_\om/k\bigr)}{\abs{N(w_0)}}\,dy .
+\]
+If $\la^2+\frac{\om^2}{n^2}>4$, let $V_\om^N=0$. Since $\abs{\tau+\iu y}\le\sqrt{1+y^2}$ and $k\ge n$, the argument $w=(\tau+\iu y)z_\om/k$
+satisfies
+\begin{equation}\label{e:absw}
+ \abs w\le\sqrt{1+y^2}\,\sqrt{\la^2+\tfrac{\om^2}{n^2}} ,
+\end{equation}
+which is at most $2$ exactly when $\abs y\le Y_\om$.
+
+\begin{lem}[truncation]\label{l:tru}
+$\sum_{\om=\pi,3\pi,\dots}\abs{V_\om-V_\om^N}\le10^{-6}$.
+\end{lem}
+\begin{proof}
+Let $\Nh(x)=\bigl(e^{\al x}\frac{x/2}{\sin(x/2)}\bigr)^n$ for $0\le x<2\pi$. By Lemma~\ref{l:D}(a) and $\al\ge0$, its Taylor
+coefficients are nonnegative and bound those of $N$. So for $\abs w\le2$ we have
+$\abs{N(w)-T(w)}\le\sum_{i\ge n-1}\abs{c_i}2^i(\frac{\abs w}2)^i\le\Nh(2)(\frac{\abs w}2)^{n-1}$, and for all $w$ we have
+$\abs{T(w)}\le\Nh(2)\max(1,\frac{\abs w}2)^{n-2}$. Let $v$ be the right side of \eqref{e:absw}. Where $v\le2$ the error in the integrand is
+$N-T$, and where $v>2$ it is $T$; in both cases it is at most $\Nh(2)(\frac v2)^{n-2}$. As $\abs{z_\om}/n=\sqrt{\la^2+\om^2/n^2}$ and
+$\bigl(\frac{\abs z}{\abs{z_\om}}\bigr)^n\bigl(\frac{\abs{z_\om}}{2n}\bigr)^{n-2}=\bigl(\frac{\abs z}{2n}\bigr)^n\frac{4n^2}{\abs{z_\om}^2}$,
+\[
+ \abs{V_\om-V_\om^N}\le\Bigl(\frac{\abs z}{2n}\Bigr)^n\frac{4n^2}{\om^2}\cdot\frac{\Nh(2)}{\abs{N(w_0)}}\,\mathcal I,\qquad
+ \mathcal I=\int_0^\infty\sqrt B\,\abs{F(y)}(1+y^2)^{\frac{n-2}2}dy .
+\]
+On $[0,\frac1n]$ use $\sqrt B\abs F\le3n$. On $[\frac1n,\infty)$ use the third bound of Lemma~\ref{l:dec} with $\rho'=\rho$,
+$f_\rho(1)\le1$ and Lemma~\ref{l:clo}(c), which gives
+$\sqrt B\abs{F(y)}\le\frac{\sqrt{n+1}}y(1+y^2)^{\frac{1-n}2}e^{n\Gamma(\rho)}$. Hence
+\[
+ \mathcal I\le3e^{\frac1{2n}}+\sqrt{n+1}\,e^{n\Gamma(\rho)}\int_{1/n}^\infty\frac{dy}{y\sqrt{1+y^2}}
+ \le e^{n\Gamma(\rho)}\bigl(3.02+\sqrt{n+1}\log(2n+1)\bigr),\cert
+\]
+since the integral is $\arsinh n\le\log(2n+1)$. Next, $\re w_0\ge-\la$ and Lemma~\ref{l:D}(d) give
+$\abs{N(w_0)}^{-1}\le e^{n\al\la+c_0}$, and $\Nh(2)=(e^{2\al}/\sin1)^n$. The sum of $\om^{-2}$ over $\om=\pi,3\pi,\dots$ is $\frac18$.
+Altogether
+\[
+ \sum_\om\abs{V_\om-V_\om^N}\le\frac{n^2}2\,e^{c_0}\bigl(3.02+\sqrt{n+1}\log(2n+1)\bigr)
+ \Bigl(\frac{R_1}2\cdot\frac{e^{(2+\la)\al+\Gamma(\rho)}}{\sin1}\Bigr)^n .
+\]
+Since $\Gamma'(\rho)=\arsinh\frac1\rho$, the function $(2+\la)(\frac12-\rho)+\Gamma(\rho)$ is concave in $\rho$ with its maximum at
+$\rho_0=1/\sinh(2+\la)<\frac12$. The maximum equals $1+\frac\la2+\arsinh\rho_0$; its derivative in $\la$ is $\frac12-\rho_0>0$, so it is
+largest at $\la=\la_1$. Then the bracket is less than $.74$\cert. At $n=101$ the whole bound is less than $10^{-6}$\cert. When $n$ is replaced by $n+1$
+it is multiplied by at most $(\frac{102}{101})^3\cdot1.01\cdot.74<1$\cert, because $\sqrt{\frac{n+2}{n+1}}\le\frac{102}{101}$ and
+$\frac{\log(2n+3)}{\log(2n+1)}$, which decreases in $n$, is at most $1.01$ at $n=101$\cert.
+\end{proof}
+
+For $\abs y\le Y_\om$ write the integrand of $V_\om^N$ as $F(y)X_\om(y)$, that is
+\begin{equation}\label{e:X}
+ X_\om(y)=e^{-\iu y\mu}\,\frac{N(w)}{\abs{N(w_0)}},\qquad w=(\tau+\iu y)\frac{z_\om}k .
+\end{equation}
+We have $\re w=\re w_0-\frac{y\om}k$ and $\abs{\im w}\le\frac\om n+\la\abs y$, and the last number is at most $2$ by the
+Cauchy--Schwarz inequality and the definition of $Y_\om$. So Lemma~\ref{l:D}(b),(d) gives
+\begin{equation}\label{e:Xb}
+ \abs{X_\om(y)}\le\exp\Bigl(c_0+n\Bigl[\al\frac\om n\abs y+\Dh\Bigl(\frac\om n+\la\abs y\Bigr)\Bigr]\Bigr)\qquad(\abs y\le Y_\om).
+\end{equation}
+
+\section{An inequality for the exponents}\label{s:exp}
+\begin{lem}[exponent]\label{l:exp}
+Let $t=\om/n$, $t^2+\la^2\le4$ and $0\le y\le Y_\om$.\\
+\textup{(a)} If $\om\in\{5\pi,7\pi,\dots\}$, then
+\[
+ \al ty+\Dh(t+\la y)-.6\,\La_\rho(y)\le\frac12\log\frac{A^2+\om^2}{A^2+\pi^2}-.55\,t .
+\]
+\textup{(b)} If $\om\in\{\pi,3\pi\}$ and $y\ge4\sqrt{101/n}$, then $\al ty+\Dh(t+\la y)\le.6\,\La_\rho(y)$.
+\end{lem}
+\begin{proof}
+Let $t_5=\frac{5\pi}{101}$ and $\Dh_2(x)=\Dh(\min(x,2))$. The program certifies the following three facts for all $\rho\in(0,\frac12]$,
+$\al=\frac12-\rho$. With $\Omega(t)=\frac12\log\bigl(1+\frac{(101t)^2-\pi^2}{10.2\cdot101+\pi^2}\bigr)$,
+\begin{align}
+ \al ty+\Dh_2(t+\la_1y)+.55\,t-.6\,\La_\rho(y)&\le\Omega(t)&&\text{for }t_5\le t\le2,\ 0\le y\le\sqrt{\tfrac4{t^2}-1},\cert\label{e:E1}\\
+ \al t_5y+\Dh_2(t_5+\la_1y)&\le.6\,\La_\rho(y)&&\text{for }1\le y\le12.9,\cert\label{e:E2}\\
+ 2\al+\Dh(2)&\le.6\,\La_\rho(y)&&\text{for }y\ge12.9.\cert\label{e:E3}
+\end{align}
+Here $\al ty$, $\Dh_2(t+\la_1y)$ and $.55\,t$ are nondecreasing in $t$ and $y$, and $\al$ is decreasing in $\rho$. $\La_\rho(y)$ is
+nondecreasing in $y$ and nonincreasing in $\rho$, and $\Omega$ is increasing. So on a cell of the box the left side minus the right
+side is at most one value, with every factor taken at the suitable corner. In \eqref{e:E3} only $y=12.9$ has to be considered.
+
+(a) We have $A^2\le10.2n$, so the first term on the right is at least
+$\frac12\log\bigl(1+\frac{n^2t^2-\pi^2}{10.2n+\pi^2}\bigr)$. This increases with $n$, because the derivative of the quotient in $n$ has the
+numerator $10.2\,(n^2t^2+\pi^2)+2\pi^2nt^2>0$.
+
+\emph{Let $t\ge t_5$.} As $n\ge101$, it is at least $\Omega(t)$. Also $\la\le\la_1$, $t+\la y\le2$ and $y\le\sqrt{4/t^2-1}$, so the claim follows
+from \eqref{e:E1}.
+
+\emph{Let $t<t_5$.} Then $n=\om/t\ge5\pi/t$, so the first term on the right is at least
+\[
+ \Omega_0(t)=\frac12\log\Bigl(1+\frac{24\pi^2}{10.2\cdot5\pi/t+\pi^2}\Bigr)=\frac12\log\frac{51+25\pi t}{51+\pi t} ,
+\]
+and $\la\le\sqrt{10.2t/(5\pi)}=\la_1\sqrt{t/t_5}$. The derivative of $\Omega_0$ is $\frac{612\pi}{(51+25\pi t)(51+\pi t)}$, so $\Omega_0$ is concave on $[0,t_5]$. Moreover
+$\Omega_0(0)=0$ and $\Omega_0(t_5)=\Omega(t_5)$. So $\Omega_0(t)/t\ge\Omega(t_5)/t_5\ge.55$\cert.
+
+If $y\le1$, put $v(t)=t+\la_1\sqrt{t/t_5}\,y$; this is at most $t_5+\la_1<2$. Then
+\[
+ \frac{\al ty+\Dh(v(t))-.6\La_\rho(y)}t=\al y+\frac{\Dh(v(t))}{v(t)^2}\Bigl(\sqrt t+\frac{\la_1y}{\sqrt{t_5}}\Bigr)^2-\frac{.6\La_\rho(y)}t
+\]
+is nondecreasing in $t$. By \eqref{e:E1} at $t_5$ it is at most $\Omega(t_5)/t_5-.55\le\Omega_0(t)/t-.55$. If $1\le y\le12.9$, the left
+side of the claim is at most $\al t_5y+\Dh_2(t_5+\la_1y)-.6\La_\rho(y)\le0$ by \eqref{e:E2}, and the right side is nonnegative. If
+$y>12.9$, the same holds by \eqref{e:E3}, because $ty\le tY_\om\le2$ and $t+\la y\le2$.
+
+(b) Now $t\le\frac{3\pi}{101}<t_5$ and $\la\le\la_1$. For $4\le y\le12.9$ the claim follows from \eqref{e:E2}, and for $y>12.9$ from
+\eqref{e:E3} and $ty\le2$. Let $y<4$ and $g=\frac{y^2}{16}<1$. The assumption on $y$ says $\frac{101}n\le g$, so
+$t\le\frac{3\pi}{101}g$ and $\la\le\la_1\sqrt g=\la_1\frac y4$. With $x_4=\frac{3\pi}{101}+4\la_1<2$, using that $\Dh(x)/x^2$ is nondecreasing,
+\eqref{e:E2} at $y=4$, and Lemma~\ref{l:clo}(d),
+\[
+ \al ty+\Dh(t+\la y)\le\al\tfrac{3\pi}{101}g\cdot4+\Dh(g\,x_4)\le g\bigl[\al\tfrac{3\pi}{101}\cdot4+\Dh(x_4)\bigr]\le g\cdot.6\,\La_\rho(4)
+ \le.6\,\La_\rho(y).\qedhere
+\]
+\end{proof}
+
+\section{The terms of the sum}\label{s:waves}
+Besides $W_\rho$ in \eqref{e:w} we need, with $S=S_\rho$, $f=f_\rho(1)$ and $\La=\La_\rho$,
+\begin{align*}
+ U_3&=\int_3^\infty W_\rho(x)\,dx,\qquad U=\int_4^\infty\sqrt{x^{-2}+101S}\,\sqrt{1+f^2x^2}\;e^{-40.4\La(x)}dx,\\
+ J_\rho&=\int_0^\infty\sqrt{1+101Sx^2}\,\sqrt{1+f^2x^2}\;e^{-40.4\La(x)}dx .
+\end{align*}
+Let $\bar\ell_1=\pi\al+.168$, $\bar\ell_3=3\pi\al+.506$, and for $0\le x\le4$ let
+\[
+ \bar q_1(x)=\frac{101}2R_1^2x^2\,\Dh''\bigl(R_1\sqrt{1+x^2}\bigr),\qquad\bar q_3(x)=\frac{101}2R_3^2x^2\,\Dh''\bigl(R_3\sqrt{1+x^2}\bigr) .
+\]
+Fix a number $\rho'$ with $\rho\le\rho'\le\frac12$. In the computation at the end it is the right end point of a short interval that
+contains $\rho$. With these functions put, integrating over $[0,4]$,
+\begin{align*}
+ I_c&=\int W_{\rho'}\,(\cosh\bar\ell_1x-1)\,dx,& I_s&=\int W_{\rho'}\sinh\bar\ell_1x\,dx,\\
+ I_q&=\int W_{\rho'}\cosh\bar\ell_1x\,(e^{\bar q_1}-1)\,dx,&
+ I_3&=\int W_{\rho'}\bigl[\sinh\bar\ell_3x+\cosh\bar\ell_3x\,(e^{\bar q_3}-1)\bigr]dx .
+\end{align*}
+
+Let $Y_0=4\sqrt{101/n}$. For $\om\in\{\pi,3\pi\}$ we have
+$(1+Y_0^2)(\la^2+\frac{\om^2}{n^2})\le(1+\frac{16\cdot101}n)\frac{10.2n+9\pi^2}{n^2}\le17R_3^2<4$\cert, so $Y_0<Y_\om$. We split the integral
+for these two $\om$ at $\abs y=Y_0$, that is $\abs x=4$. By Lemma~\ref{l:exp}(b), \eqref{e:Xb} and Lemma~\ref{l:dec} with $\rho$ in place of $\rho'$,
+$\sqrt B\abs{FX_\om}\le e^{c_0}\sqrt{y^{-2}+nS}\sqrt{1+f^2y^2}\,e^{-.4n\La(\abs y)}$ for $Y_0\le\abs y\le Y_\om$, and so by Lemma~\ref{l:clo}(d)
+\begin{equation}\label{e:tail}
+ \frac{\sqrt B}2\int_{Y_0\le\abs y\le Y_\om}\abs{F(y)X_\om(y)}\,dy\le e^{c_0}U,\qquad
+ \frac{\sqrt B}2\int_{\abs y\ge Y_0}\abs{F(y)}\,dy\le U .
+\end{equation}
+
+\begin{lem}[phase]\label{l:pha}
+Let $\om\in\{\pi,3\pi\}$, $w_\om=\tau z_\om/k$, and let $\abs y\le Y_0$. Then
+\[
+ (-1)^je^{\iu\om/r}\Bigl(\frac{\abs z}{z_\om}\Bigr)^{\!n}X_\om(y)=\Theta_\om\,e^{-\ell_\om y+q_\om(y)} ,
+\]
+where $\Theta_\om$ does not depend on $y$ and, with $x=\abs y\sqrt{n/101}\le4$,\\
+\textup{(a)} $\Theta_\pi=e^{\iu\psi}$ with $\abs\psi\le\bar\psi:=.8877$; $\ell_\pi$ is real, $\abs{\ell_\pi}\le\bar\ell_1$, and
+$\abs{q_\pi(y)}\le\bar q_1(x)$;\\
+\textup{(b)} $\abs{\Theta_{3\pi}}\le.0257$, $\abs{\ell_{3\pi}}\le\bar\ell_3$, and $\abs{q_{3\pi}(y)}\le\bar q_3(x)$.
+\end{lem}
+\begin{proof}
+By Taylor's formula at $w_\om$, with $\frac nk=\frac1b$,
+\[
+ nJ(w)=nJ(w_\om)+\iu y\,\frac{z_\om}b\,J'(w_\om)+q_\om(y),\qquad
+ q_\om(y)=-\frac{ny^2z_\om^2}{k^2}\int_0^1(1-t)D''\Bigl(w_\om+\iu ty\frac{z_\om}k\Bigr)dt .
+\]
+So the formula holds with $\ell_\om=-\iu\bigl[\frac{z_\om}bJ'(w_\om)-\mu\bigr]$ and
+$\Theta_\om=(-1)^je^{\iu\om/r}(\abs z/z_\om)^nN(w_\om)/\abs{N(w_0)}$. For the remainder use $y^2\frac{\abs{z_\om}^2}{n}=101x^2\frac{\abs{z_\om}^2}{n^2}$,
+$k\ge n$, \eqref{e:absw}, $\abs y\le x$, Lemma~\ref{l:D}(a) and the bounds $R_1$, $R_3$ for $\abs{z_\om}/n$.
+
+By \eqref{e:sad} $\im\ell_\pi=0$ and $\ell_\pi=\im[\frac zbJ'(w_0)]$. For both $\om$, Lemma~\ref{l:D}(c) applies because $R_3<.34$\cert, and
+\begin{equation}\label{e:zD}
+ \Abs{z_\om D'(w_\om)+\frac{\tau z_\om^2}{12k}}\le.001393\,\frac{\abs{z_\om}^4}{n^3} .
+\end{equation}
+
+(a) As $\im z^2=2\pi A$, $\abs{\ell_\pi}\le\pi\al+\frac{2\pi\la}{12}+.001393\cdot101R_1^4\le\pi\al+.168$\cert. Next
+$\arg z^{-n}=-n\phi$, $\frac1r=\frac\rho b$ and $n\al\im w_0=\frac{\pi\al\tau}b$, so $\abs{\Theta_\pi}=1$ and modulo $2\pi$ its argument is
+\[
+ \psi=\frac{\pi(\rho+\al\tau)}b-(n\phi-j\pi)+n\im D(w_0) .
+\]
+Here $0<\frac{\rho+\al\tau}b\le\frac12$ and $\abs{n\phi-j\pi-\frac\pi4}\le\frac\pi{168}$. So the first two terms add up to at most
+$\frac\pi4+\frac\pi{168}$ in absolute value. By Lemma~\ref{l:D}(c),
+$\abs{n\im D(w_0)}\le\frac{2\pi\la}{24}+.000348\cdot101R_1^4$. The sum of the bounds is at most $.8877$\cert.
+
+(b) As $\im z_{3\pi}^2=6\pi A$, the real part of $\ell_{3\pi}$, which is $\im[\frac{z_{3\pi}}bJ'(w_{3\pi})]$, is at most
+$3\pi\al+\gamma_1$ in absolute value, with $\gamma_1=\frac{\pi\la_1}2+.001393\cdot101R_3^4$. The imaginary part is
+$-\re[\frac{z_{3\pi}}bJ'(w_{3\pi})-\frac zbJ'(w_0)]$. The terms with $\al$ cancel since $\re z_{3\pi}=\re z$, and
+$\re(z^2-z_{3\pi}^2)=8\pi^2$. So by \eqref{e:zD} it is at most
+$\gamma_2=\frac{8\pi^2}{12\cdot101}+.001393\cdot101(R_1^4+R_3^4)$. Hence
+$\abs{\ell_{3\pi}}\le3\pi\al+\gamma_1+\frac{\gamma_2^2}{2\gamma_1}\le3\pi\al+.506$\cert. Finally
+$\re w_{3\pi}=\re w_0$, so by Lemma~\ref{l:D}(c)
+\[
+ \frac{\abs{N(w_{3\pi})}}{\abs{N(w_0)}}=e^{n\re(D(w_{3\pi})-D(w_0))}\le\exp\Bigl(\frac{8\pi^2}{24n}+.000348\cdot101(R_1^4+R_3^4)\Bigr) ,
+\]
+and
+\begin{equation}\label{e:W3}
+ \Bigl(\frac{\abs z}{\abs{z_{3\pi}}}\Bigr)^n=\Bigl(1+\frac{8\pi^2}{A^2+\pi^2}\Bigr)^{-n/2}\le\Bigl(1+\frac{8\pi^2}{10.2n+\pi^2}\Bigr)^{-n/2}
+ \le\Bigl(1+\frac{8\pi^2}{10.2\cdot101+\pi^2}\Bigr)^{-101/2} .
+\end{equation}
+For the last step, $n\log(1+\frac c{10.2n+c'})$ is nondecreasing in $n$ for $c,c'>0$: with $x=10.2n+c'$ its derivative is
+$\log(1+\frac cx)-\frac{10.2nc}{x(x+c)}\ge\frac c{x+c}(1-\frac{10.2n}x)\ge0$. The product of the two bounds at $n=101$ is less than
+$.0257$\cert.
+\end{proof}
+
+\begin{lem}[wave 1]\label{l:w1}
+If $I_c\le.7601$, then $\re V_\pi^N\ge\cos\bar\psi\,(\ell-I_c)-\sin\bar\psi\,I_s-I_q-(1+e^{c_0})U$.
+\end{lem}
+\begin{proof}
+By \eqref{e:tail} the part with $\abs y\ge Y_0$ contributes at least $-e^{c_0}U$. The rest is, by Lemma~\ref{l:pha},
+\[
+ \re\Bigl[e^{\iu\psi}\frac{\sqrt B}2\int_{\abs y\le Y_0}\bigl(F+F(e^{-\ell_\pi y}-1)+Fe^{-\ell_\pi y}(e^{q_\pi(y)}-1)\bigr)dy\Bigr] .
+\]
+The integral of $F$ over $\abs y\le Y_0$ is real, and with the factor $\frac{\sqrt B}2$ it differs from $\ell$ by at most $U$. For the
+second summand combine $y>0$ and $-y$. Since $F(-y)=\overline{F(y)}$, with $F(y)=\abs Fe^{\iu\chi}$,
+\[
+ F(y)(e^{-\ell_\pi y}-1)+F(-y)(e^{\ell_\pi y}-1)=2\abs F\bigl[\cos\chi\,(\cosh\ell_\pi y-1)-\iu\sin\chi\sinh\ell_\pi y\bigr] .
+\]
+The real part of $e^{\iu\psi}$ times this is at least $-2\abs F[\cos\psi\,(\cosh\ell_\pi y-1)+\abs{\sin\psi}\sinh\abs{\ell_\pi y}]$. By
+\eqref{e:w}, $y\le x$ and $\abs{\ell_\pi}\le\bar\ell_1$, the second summand contributes at least $-\cos\psi\,I_c-\abs{\sin\psi}I_s$. The third one is at
+most $\int_0^{Y_0}\sqrt B\abs F\cosh(\ell_\pi y)(e^{\bar q_1}-1)dy\le I_q$ in absolute value. So the rest is at least
+$\cos\psi\,(\ell-I_c)-\abs{\sin\psi}I_s-I_q-U$. As $\ell\ge.7601\ge I_c$ by Lemma~\ref{l:cen} and $\bar\psi<\frac\pi2$\cert, this decreases as $\abs\psi$ grows, so it is smallest for $\abs\psi=\bar\psi$.
+\end{proof}
+
+\begin{lem}[wave 3]\label{l:w3}
+$\abs{V_{3\pi}^N}\le.0257\,(\ell+U+I_3)+.04\,U$.
+\end{lem}
+\begin{proof}
+For all complex $v$,
+\begin{equation}\label{e:sinh}
+ \abs{e^v-1}+\abs{e^{-v}-1}=4\Abs{\sinh\tfrac v2}\cosh\tfrac{\re v}2\le4\sinh\tfrac{\abs v}2\cosh\tfrac{\abs v}2=2\sinh\abs v ,
+\end{equation}
+because $\abs{e^{v}-1}=2\abs{\sinh\frac v2}e^{\re v/2}$. By Lemma~\ref{l:pha}(b) the part with $\abs y\le Y_0$ is at most $.0257$ times
+$\frac{\sqrt B}2\Abs{\int_{\abs y\le Y_0}Fe^{-\ell_{3\pi}y+q_{3\pi}(y)}dy}$. Write the exponential as
+$1+(e^{-\ell_{3\pi}y}-1)+e^{-\ell_{3\pi}y}(e^{q_{3\pi}(y)}-1)$. The first part gives at most $\ell+U$. Combining $y$ and $-y$, and using
+\eqref{e:sinh}, $\abs{e^q-1}\le e^{\abs q}-1$ and \eqref{e:w}, the other two give at most $I_3$. By \eqref{e:tail} and \eqref{e:W3} the
+part with $\abs y\ge Y_0$ is at most $(1+\frac{8\pi^2}{10.2\cdot101+\pi^2})^{-101/2}e^{c_0}U\le.04\,U$\cert.
+\end{proof}
+
+\begin{lem}[wave 5]\label{l:w5}
+$\sum_{\om=5\pi,7\pi,\dots}\abs{V_\om^N}\le.0003\,(\ell+U_3)+.0123\,J_\rho+10^{-9}J_\rho$.
+\end{lem}
+\begin{proof}
+Let $t=\om/n$ with $t^2+\la^2\le4$. By \eqref{e:Xb} and Lemma~\ref{l:exp}(a),
+\begin{equation}\label{e:Xo}
+ \Bigl(\frac{\abs z}{\abs{z_\om}}\Bigr)^n\sup_{\abs{y'}\le\abs y}\abs{X_\om(y')}\le e^{c_0-.55\om+.6n\La(\abs y)}\qquad(\abs y\le Y_\om),
+\end{equation}
+since the bound \eqref{e:Xb} increases with $\abs y$.
+
+\emph{Let $\om\le\frac n2$.} We compare $X_\om(y)$ with $X_\om(0)$. From \eqref{e:X}, $X_\om'=\iu X_\om\bigl[\frac{z_\om}bJ'(w)-\mu\bigr]$. Here
+$\abs w\le2$, and $\abs\mu\le\abs z(\al+\Dh'(R_1))\le\abs{z_\om}(\al+\Dh'(R_1))$. So
+$\abs{X_\om'}\le\abs{z_\om}(1+\Dh'(2)+\Dh'(R_1))\abs{X_\om}\le1.21\abs{z_\om}\abs{X_\om}$\cert, and
+\[
+ \abs{V_\om^N}\le\Bigl(\frac{\abs z}{\abs{z_\om}}\Bigr)^n\Bigl[\abs{X_\om(0)}\,\Bigl|\frac{\sqrt B}2\int_{\abs y\le Y_\om}F\,dy\Bigr|
+ +1.21\abs{z_\om}\int_0^{Y_\om}\sqrt B\abs F\,y\sup_{\abs{y'}\le y}\abs{X_\om(y')}\,dy\Bigr] .
+\]
+We have $t^2+\la^2\le\frac14+\la_1^2<\frac25$\cert, so $Y_\om\ge3$ and the first integral, with its factor, is at most $\ell+U_3$. By
+\eqref{e:Xo} at $y=0$ the first term is at most $e^{c_0-.55\om}(\ell+U_3)$. By \eqref{e:Xo}, Lemma~\ref{l:dec} and Lemma~\ref{l:clo}(d),
+\begin{multline*}
+ \Bigl(\frac{\abs z}{\abs{z_\om}}\Bigr)^n\abs{z_\om}\int_0^{Y_\om}\sqrt B\abs F\,y\sup_{\abs{y'}\le y}\abs{X_\om(y')}\,dy\\
+ \le e^{c_0-.55\om}\abs{z_\om}\int_0^\infty\sqrt{1+nSy^2}\sqrt{1+f^2y^2}\,e^{-.4n\La(y)}dy
+ \le e^{c_0-.55\om}\abs{z_\om}\sqrt{\frac{101}n}\,J_\rho ,
+\end{multline*}
+and $\abs{z_\om}\sqrt{101/n}\le\sqrt{10.2\cdot101+\om^2}$, since $n\ge101$. So for these $\om$
+\[
+ \abs{V_\om^N}\le e^{c_0-.55\om}\Bigl[\ell+U_3+1.21\sqrt{10.2\cdot101+\om^2}\;J_\rho\Bigr] .
+\]
+\emph{Let $\om>\frac n2$.} Then $\om\ge17\pi$, because $15\pi<\frac{101}2$\cert. By $\sqrt B\le3n\le6\om$, \eqref{e:Xo} and the first bound of
+Lemma~\ref{l:dec}, $\abs{V_\om^N}\le6\om\,e^{c_0-.55\om}\int_0^\infty\sqrt{1+f^2y^2}\,e^{-.4n\La(y)}dy$, and the integral is at most
+$J_\rho$ because $n\ge101$.
+
+Consecutive values of $\sqrt{10.2\cdot101+\om^2}$ have quotients at most $\frac{7\pi}{5\pi}$ for $\om\ge5\pi$, and those of $\om$ at most $\frac{19}{17}$ for
+$\om\ge17\pi$. Summing geometric series,
+\begin{gather*}
+ e^{c_0}\sum_{\om\ge5\pi}e^{-.55\om}\le.0003,\cert\qquad 1.21\,e^{c_0}\sum_{\om\ge5\pi}e^{-.55\om}\sqrt{10.2\cdot101+\om^2}\le.0123,\cert\\
+ e^{c_0}\sum_{\om\ge17\pi}6\om\,e^{-.55\om}\le10^{-9}.\cert\qedhere
+\end{gather*}
+\end{proof}
+
+\section{End of the proof}\label{s:final}
+\begin{proof}[Proof of Proposition~\ref{t:main}]
+By Lemma~\ref{l:red} and Proposition~\ref{p:end} we may assume $9h^2>n$. Divide $[0,\frac12]$ into the $40$ intervals
+$[\frac i{80},\frac{i+1}{80}]$, and let $\rho'$ be the right end point of one that contains $\rho$. Then $I_c<.7601$\cert, so
+Lemma~\ref{l:w1} applies. Insert Lemmas~\ref{l:const}, \ref{l:tru}, \ref{l:w1}, \ref{l:w3} and
+\ref{l:w5} into \eqref{e:sum}. Since $1+e^{c_0}+.0257+.04<2.6$\cert,
+\begin{equation}\label{e:final}
+\begin{aligned}
+ \frac{(-1)^jS(A)}{2\QQ}\ \ge\ {}&(\cos\bar\psi-.0257-.0003)\,\ell-\cos\bar\psi\,I_c-\sin\bar\psi\,I_s-I_q-.0257\,I_3\\
+ &-.0123\,J_\rho-.0003\,U_3-2.6\,U-2\cdot10^{-6}-10^{-9}J_\rho .
+\end{aligned}
+\end{equation}
+The coefficient of $\ell$ is positive\cert, so by Lemma~\ref{l:cen} we may replace $\ell$ by $.7601$. What remains depends on $\rho$ and
+$\rho'$ alone, and it is greater than $.12$\cert. So $(-1)^jS(A)>0$, and
+$(-1)^jH(-x_{n,j})=(1+x_{n,j})^n(-1)^jS(A)>0$.
+\end{proof}
+
+In fact the program finds the right side greater than $.1258$ in all $40$ intervals; its bound is smallest for $.1\le\rho\le.1125=\rho'$. For
+comparison, at $312$ parameter values with $n\in\{101,143,150\}$, chosen at the corners of the region, the true value of the left side
+is at least $.768$.
+
+\section{What the program certifies}\label{s:prog}
+\texttt{verify.py} has four parts. It uses Arb through python-flint with $128$ bits. End points of cells are exact binary fractions or balls
+around the stated rational numbers, and every comparison is one of balls: it counts as true only if it holds for all numbers in them.
+The $3967$ checks are $36+60+3790+81$ in the four parts. One can hold several comparisons; in a cell of the last part
+they are $I_c<.7601$, the sign of the coefficient of $\ell$, the exponent of the tail and the margin.
+
+\emph{Constants.} The inequalities marked \cert\ between explicit numbers in Sections~\ref{s:end} and \ref{s:grid} to \ref{s:final}.
+
+\emph{Endpoint.} The inequalities marked \cert\ in the proof of Lemma~\ref{l:rat}: for $h\le9$ at $n=\max(101,9h^2)$, and for $h\ge10$ the bounds at
+$h=10$.
+
+\emph{Exponent.} \eqref{e:E1} by bisection of the box $[.1555,2]\times[0,12.9]\times[0,\frac12]$ in $(t,y,\rho)$. A cell
+$[t_1,t_2]\times[y_1,y_2]\times[\rho_1,\rho_2]$ is dropped if $(1+y_1^2)t_1^2>4$, and it is accepted if
+\[
+ \bigl(\tfrac12-\rho_1\bigr)t_2y_2+\Dh_2(t_2+\la_1y_2)+.55\,t_2-.6\,\La_{\rho_2}(y_1)-\Omega(t_1)<0 .
+\]
+\eqref{e:E2} by bisection in $(y,\rho)$ in the same way, and \eqref{e:E3} at $y=12.89$, just below $12.9$, on $64$ cells in $\rho$.
+
+\emph{Integrals.} The interval $[0,\frac12]$ is divided into $40$ cells $[\rho_1,\rho_2]$, and $\rho'=\rho_2$. For an upper bound over the cell,
+$\al$ is replaced by $\frac12-\rho_1$, and in $J_\rho$, $U_3$ and $U$ the numbers $S$ and $f$ are replaced by their values at $\rho_1$ and $\La$
+by $\La_{\rho_2}$. On a step $[x_1,x_2]$ of $[0,4]$ the integrands of
+$I_c,I_s,I_q,I_3$ are products of
+$e^{-101\La_{\rho_2}(x)}$, which is nonincreasing, and of functions that are nondecreasing: write
+$\sqrt{x^{-2}+101S}=\frac1x\sqrt{1+101Sx^2}$, and note that $\frac{\cosh cx-1}x$, $\frac{\sinh cx}x$ and $\frac{e^{\bar q(x)}-1}x$, with $\bar q=\bar q_1$
+or $\bar q_3$, are power series in $x$ with nonnegative coefficients, by Lemma~\ref{l:D}(a). So the value of the first factor at $x_1$ times that of the
+others at $x_2$ is an upper bound; $1600$ equal steps are used. The same is done for $J_\rho$ on $[0,4]$ and, with steps of length $\frac1{50}$, for
+$J_\rho$ and $U$ on $[4,16]$ and for $U_3$ on $[3,16]$, where $\sqrt{x^{-2}+101S}$ is taken at $x_1$. Beyond $X=16$, Lemma~\ref{l:clo}(e) with
+$\kappa_X=S_{\rho_2}\frac{X^2}{1+X^2}$ gives $e^{-101c\La(x)}\le e^{-101c\La(X)}(\frac xX)^{-101c\kappa_X}$ for $c\in\{.4,1\}$, and
+$\sqrt{1+f^2x^2}\le\frac xX\sqrt{1+f^2X^2}$, $\sqrt{1+101Sx^2}\le\frac xX\sqrt{1+101SX^2}$. The remaining integrals of powers of $\frac xX$ are elementary.
+
+The program \texttt{tests.py} compares the lemmas with values obtained in other ways: direct lattice counts, quadrature, exact polynomial
+arithmetic. It also runs controls that must fail, among them the theorem with $\frac14$ in place of $\frac12$ in the definition of $x_{n,j}$. The tests
+are not part of the proof.
+
+\section{What is left}
+In the coordinate $\Phi$ the distance from the points to the nearest zeros lies between about $\frac14$ and $\frac12$ in the examples of Section~\ref{why}. The slices without interior lattice points, among them all hypersimplices, are outside the theorem, and there this grid can fail, as the octahedron shows; for hypersimplices \cite{C1} uses a grid that moves with $k$. For unequal caps the same question makes sense for each fixed $n$: is there one polynomial that interlaces the $h^*$-polynomials of all slices of $\prod[0,c_i]$ that have an interior lattice point? Theorem~\ref{main} says nothing about unequal caps, and there the real-rootedness conjectured by Ferroni and McGinnis stays open in general.
+
+\smallskip\noindent AI USE: The authors disclose extensive use of unreleased agentic software, TORMENT NEXUS (courtesy ``Hell Labs''), with special thanks to OpenAI, Anthropic, and DeepMind for the use of their latest public models in the production of this research.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{AZ} K. Adiprasito and M. Zhang, \emph{Unimodality of the hypersimplex}, 2026, \arxiv{2612.39016}.
+\bibitem{Alex} P. Alexandersson, \emph{Real-rootedness of $h^*$-polynomials of hypercube slices}, RealRooted issue 2744, progress report of 8 December 2026, \href{https://github.com/PerAlexandersson/RealRooted/issues/2744}{github.com/PerAlexandersson/RealRooted/issues/2744}.
+\bibitem{AW} C. A. Athanasiadis and D. G. Wagner, \emph{Veronese sections and interlacing matrices of polynomials and formal power series}, 2024, \arxiv{2404.12989}.
+\bibitem{C1} A. Carpenter, \emph{The zeros of hypersimplex $h^*$-polynomials}, 2026, \doi{10.5281/zenodo.25316815}.
+\bibitem{Fer} ChatGPT and Luis Ferroni, \emph{Interlacing under coordinate splitting for prism slices at height two}, My Slop, 2026, Manuscript~M32, \href{https://github.com/ferroniluis/my-slop/tree/main/papers/08-lattice-points-in-slices-of-prisms}{github.com/ferroniluis/my-slop}.
+\bibitem{FM} L. Ferroni and D. McGinnis, \emph{Lattice points in slices of prisms}, Canad. J. Math. \textbf{77} (2025), 1013--1040, \arxiv{2202.11808}.
+\bibitem{Jiang} W. Jiang, \emph{Prism-slice $h^*$-polynomials: interlacing through reduced level five and a level-six counterexample}, version 18, 2026, \doi{10.5281/zenodo.22035472}.
+\bibitem{Jo} K. Jochemko, \emph{On the real-rootedness of the Veronese construction for rational formal power series}, Int. Math. Res. Not. IMRN (2018), 4780--4798, \arxiv{1602.09139}.
+\bibitem{Kat} M. Katzman, \emph{The Hilbert series of algebras of the Veronese type}, Comm. Algebra \textbf{33} (2005), 1141--1146, \arxiv{math/0408038}.
+\bibitem{Kon} M. Konoike, \emph{On the magic positivity of Ehrhart polynomials of dilated polytopes}, 2025, \arxiv{2504.21395}.
+\bibitem{Kter} kter1, \emph{real-rooted-cube-slices}, version 2.0.0, Lean verification of cube slices through 18 coordinates, 12 December 2026, \doi{10.5281/zenodo.25136525}.
+\bibitem{Nill} B. Nill, \emph{Lattice polytopes of large width have real-rooted (local) Ehrhart $h^*$-polynomials}, version 2, 2026, \arxiv{2608.03635}.
+\bibitem{OT} H. Ohsugi and A. Tsuchiya, \emph{Magic positivity for polar duals of pseudo-symmetric smooth Fano polytopes}, 2026, \arxiv{2610.06419}.
+\bibitem{PC} ProgramComputer, \emph{Splitting a bound can destroy interlacing for slices of prisms}, 26 November 2026, \doi{10.5281/zenodo.24552196}.
+\bibitem{Schubr} S. Schubr, \emph{Real-rooted Ehrhart numerators for two-row stretched skew Schur counts}, version 7, 25 December 2026, \doi{10.5281/zenodo.25646695}.
+\bibitem{PZ} P. B. Zhang, \emph{Interlacing polynomials and the Veronese construction for rational formal power series}, 2018, \arxiv{1806.08165}.
+\bibitem{ZL} B. Zuo and X. Luo, \emph{An order-optimal linear dimension threshold for interlacing of prism-slice Ehrhart numerators}, 24 December 2026, \doi{10.5281/zenodo.25594092}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,153 @@
+Lemma 3    second range starts beyond 8                   8.00000000 < 8.20568908
+Lemma 3    9+1/(2/3), fourth moment                       21/2 = 21/2
+Lemma 3    exponent .511                                  0.507982120 < 0.511000000
+Lemma 3    cosine term .0021                              0.00153756904 < 0.00210000000
+Lemma 3    1-.0021y^6 > 0 at 2.5                          0.512695312 < 1.00000000
+Lemma 5    slope .34                                      0.334063201 < 0.340000000
+Lemma 5    a_0-a                                          0.156850708 < 0.160000000
+Lemma 5    lambda_-1                                      0.242383630 < 0.243000000
+Lemma 5    1/(6(1-1/4))-1/12                              5/36 = 5/36
+Lemma 5    (1+1/8)/(4(1+1/4)^2)                           9/50 = 9/50
+Lemma 5    5/36                                           0.138888889 < 0.180000000
+Lemma 5    h = 4 uses n >= 101                            90.7029478 < 101.000000
+Lemma 5    h = 5 uses n >= (h/.42)^2                      101.000000 < 141.723356
+Lemma 5    lambda_1, h = 1                                1.56941548e-5 < 0.390000000
+Lemma 5    lambda_-1 lambda_1, h = 1                      3.19891910e-20 < 0.0120000000
+Lemma 5    second forward ratio, h = 1                    9.58961502e-8 < 0.0500000000
+Lemma 5    second backward ratio, h = 1                   1.36853947e-44 < 0.00350000000
+Lemma 5    lambda_1 again, h = 1                          1.56941548e-5 < 0.150000000
+Lemma 5    lambda_-1 again, h = 1                         1.08159416e-11 < 0.0610000000
+Lemma 5    lambda_1, h = 2                                0.0206508252 < 0.390000000
+Lemma 5    lambda_-1 lambda_1, h = 2                      9.58961502e-8 < 0.0120000000
+Lemma 5    second forward ratio, h = 2                    0.000262594915 < 0.0500000000
+Lemma 5    second backward ratio, h = 2                   1.08159416e-11 < 0.00350000000
+Lemma 5    lambda_1 again, h = 2                          0.0206508252 < 0.150000000
+Lemma 5    lambda_-1 again, h = 2                         0.00181349383 < 0.0610000000
+Lemma 5    lambda_1, h = 3                                0.149385586 < 0.390000000
+Lemma 5    lambda_-1 lambda_1, h = 3                      0.000262594915 < 0.0120000000
+Lemma 5    second forward ratio, h = 3                    0.00682164713 < 0.0500000000
+Lemma 5    second backward ratio, h = 3                   1.33736765e-5 < 0.00350000000
+Lemma 5    lambda_1 again, h = 3                          0.149385586 < 0.150000000
+Lemma 5    lambda_-1 again, h = 3                         0.0604731656 < 0.0610000000
+Lemma 5    lambda_1, h = 4                                0.337255802 < 0.390000000
+Lemma 5    lambda_-1 lambda_1, h = 4                      0.00682164713 < 0.0120000000
+Lemma 5    second forward ratio, h = 4                    0.0354779829 < 0.0500000000
+Lemma 5    second backward ratio, h = 4                   0.00181349383 < 0.00350000000
+Lemma 5    lambda_1, h = 5                                0.363757659 < 0.390000000
+Lemma 5    lambda_-1 lambda_1, h = 5                      0.00923209185 < 0.0120000000
+Lemma 5    second forward ratio, h = 5                    0.0349303584 < 0.0500000000
+Lemma 5    second backward ratio, h = 5                   0.00345154183 < 0.00350000000
+Lemma 5    probability factor                             2.09330712 < 2.10000000
+Lemma 5    the arc has both ends in the box               0.0120000000 < 0.0947700000
+Lemma 5    neighbours, end lambda_1 = .39                 0.910379953 < 0.911000000
+Lemma 5    neighbours, end lambda_-1 = .243               0.825376885 < 0.911000000
+Lemma 5    neighbours, h <= 3, root sqrt 6                0.628779636 < 0.630000000
+Lemma 5    h <= 3 below h >= 4                            0.630000000 < 0.911000000
+Lemma 5    neighbours, h <= 3, root 2 sqrt 2              0.677321515 < 0.678000000
+Lemma 5    tails                                          0.0181315577 < 0.0190000000
+Lemma 5    m = 0, h = 1                                   0.280000000 < 0.287682072
+Lemma 5    m = 0, h >= 2                                  0.280000000 < 0.609437912
+Lemma 5    m = 0, prefactor                               542.227861 < 606.000000
+Lemma 5    m = 0                                          3.16682946e-10 < 1.00000000e-6
+Lemma 5    m = 1, h = 2                                   0.111111111 < 0.117783036
+Lemma 5    m = 1, h = 3                                   0.111111111 < 0.369326061
+Lemma 5    m = 1, h >= 4                                  0.111111111 < 0.386294361
+Lemma 5    m = 1, prefactor/n                             2.40000000 < 3.00000000
+Lemma 5    m = 1                                          0.00405222398 < 0.00500000000
+Lemma 5    all competitors                                935001/1000000 = 935001/1000000
+Lemma 5    all competitors below 1                        0.935001000 < 1.00000000
+Section 3  h >= 5 in the bulk                             4.00000000 < 4.22094776
+Lemma 7    (1/2)(1+10/9)                                  19/18 = 19/18
+Lemma 7    R_0/n                                          0.213390287 < 0.213400000
+Lemma 7    R_0/n below U                                  0.213400000 < 0.226000000
+Lemma 7    R_0^2/n                                        6.41403139 < 6.50000000
+Lemma 7    angle                                          0.0282053166 < 0.0300000000
+Lemma 8    |J_0|/|v|^2, radius 2.1                        0.0433904778 < 0.0460000000
+Lemma 8    |J_0''|, radius 2.1                            0.117407563 < 0.120000000
+Lemma 8    |J_0''|, radius .5                             0.0849333351 < 0.0860000000
+Lemma 8    Re J_0'' < 0, radius .5                        0.00160000180 < 0.0833333333
+Lemma 8    rest of the series, radius 3                   0.0364300571 < 0.0370000000
+Lemma 8    Re J-3 alpha^2, radius 3                       0.412000000 < 0.430000000
+Lemma 9    residual at tau = 0                            22.8260000 < 204.000000
+Lemma 9    sum of the negative slopes                     215.856646 < 303.000000
+Lemma 9    B, tau <= 1/2                                  1040502.00 < 1.04060401e+8
+Lemma 9    B, tau > 1/2                                   92217.0000 < 1.04060401e+8
+Lemma 9    density constant                               0.760000000 < 0.760173451
+Lemma 11   constant 1/4                                   0.250000000 < 0.995741367
+Lemma 11   I_0/n^2                                        17.0794684 < 20.0000000
+Lemma 12   imaginary part                                 0.0610599948 < 0.0620000000
+Lemma 12   .03+.062                                       23/250 = 23/250
+Lemma 12   phase                                          0.877398163 < 0.878000000
+Lemma 12   cosine                                         0.638000000 < 0.638691347
+(14)       .086/2                                         43/1000 = 43/1000
+Lemma 13   |z|/n                                          0.242520324 < 0.243000000
+Lemma 13   slope                                          0.0417960000 < 0.0450000000
+Lemma 13   radius                                         1.00191467 < 2.10000000
+Lemma 13   quadratic term                                 0.436905051 < 0.440000000
+Lemma 14   removed part 1/n                               0.00990099010 < 0.0100000000
+Lemma 14   N > 1                                          1.00000000 < 18.1800000
+Lemma 15   WM at 1 pi                                     1.00421075 < 1.00500000
+Lemma 15   WM at 3 pi                                     0.00335459166 < 0.00350000000
+Lemma 16   (23) at 5 pi                                   14.7654855 < 15.5579744
+Lemma 16   (23) at 7 pi                                   20.6716797 < 27.4348057
+Lemma 16   (23) at 9 pi                                   36.1911474 < 39.8788894
+Lemma 16   (23) at 11 pi                                  44.2336246 < 52.0685997
+Lemma 16   (23) at 13 pi                                  52.2761018 < 63.6333674
+Lemma 16   (23) at 15 pi                                  60.3185789 < 74.4471203
+Lemma 16   worst n is 101 up to 15 pi                     94.2477796 < 101.000000
+Lemma 16   worst n is 2 omega from 17 pi                  101.000000 < 106.814150
+Lemma 16   (23) from 17 pi on                             1.28000000 < 1.62806754
+Lemma 17   slope .5+2(.086)(.5)                           293/500 = 293/500
+Lemma 17   R^2/(n omega)                                  0.913802852 < 0.920000000
+Lemma 17   logarithm, |y| <= .5                           0.613600000 < 0.620000000
+Lemma 17   .62(.5)                                        31/100 = 31/100
+Lemma 17   .043(.5)                                       43/2000 = 43/2000
+Lemma 17   exponent, |y| <= .5                            0.331500000 < 0.340000000
+Lemma 17   radius, |y| <= .5                              0.559016994 < 2.10000000
+Lemma 17   radius, |y| <= 4                               2.06155281 < 2.10000000
+Lemma 17   6.5/omega                                      0.413802852 < 0.420000000
+Lemma 17   gamma_2 at 5 pi                                0.569327241 < 0.650000000
+Lemma 17   gamma_2 at 7 pi                                0.513307610 < 0.650000000
+Lemma 17   gamma_2 from 9 pi on                           0.729890473 < 0.740000000
+Lemma 17   gamma_1 at 7 pi                                43.9822972 < 50.5000000
+Lemma 17   decrease in n                                  0.00476190476 < 0.0200829196
+Lemma 17   constant approximation                         0.0215000000 < 0.220000000
+Lemma 17   4+101 at 5 pi                                  105.000000 < 246.740110
+Lemma 17   4+2 omega at 5 pi                              35.4159265 < 246.740110
+Lemma 17   .34-.94                                        -3/5 = -3/5
+Lemma 17   .22-.94                                        -18/25 = -18/25
+Lemma 17   .34-1.28                                       -47/50 = -47/50
+Lemma 17   .86-1.28                                       -21/50 = -21/50
+Lemma 17   .31+7                                          7.31000000 < 8.00000000
+Lemma 17   (27)                                           0.0122029000 < 0.0150000000
+Lemma 17   .94-.0215                                      0.918000000 < 0.918500000
+Lemma 17   constant weights                               5.48115795e-7 < 1.00000000e-6
+Lemma 18   the mesh covers [1, sqrt 17]                   4.12310563 < 4.13000000
+Lemma 18   convexity, 17c^2 > 1                           1.00000000 < 2.30069982
+Lemma 19   eta                                            1.29534950 < 1.30000000
+Lemma 19   multiplicity                                   17.0746493 < 101.000000
+Lemma 19   (i), geometric factor                          3.19677020 < 4.00000000
+Lemma 19   (i), 64 e^eta                                  234.834987 < 256.000000
+Lemma 19   (ii), Delta_4                                  3.10828862 < 5.00000000
+Lemma 19   (iii), U sqrt 17                               0.931821871 < 2.10000000
+Lemma 19   (iii), Delta_y/y for y >= 4                    0.777072154 < 2.00000000
+Lemma 19   (iii), length                                  0.668450761 < 1.00000000
+Lemma 19   (iv), .41(3/2.1)                               41/70 = 41/70
+Lemma 19   (iv), integral                                 0.111706605 < 1.00000000
+Lemma 19   n times the sum of (31)-(35)                   9.14850498e-7 < 0.000100000000
+Lemma 19   decrease in n                                  0.0495049505 < 0.290000000
+Lemma 19   rate of (31)                                   0.890000000 < 0.891598119
+Lemma 19   rate of (35)                                   0.530000000 < 0.534923175
+Lemma 20   exponent .16                                   0.160000000 < 0.169411765
+Lemma 20   .16n > 1                                       1.00000000 < 16.1600000
+Lemma 20   contour extension                              1.76674855e-11 < 1.00000000e-9
+Lemma 20   it decreases in n                              0.00476190476 < 0.254989201
+Lemma 20   constant weights                               1.00850100 < 2.00000000
+Lemma 20   .5U+.046U^2                                    0.115349496 < 0.116000000
+Lemma 20   P(0) term                                      4.27735312e-38 < 1.00000000e-9
+Lemma 20   it decreases in n                              0.0396039604 < 1.06436746
+Theorem 21 final value                                    2496731/25000000 = 2496731/25000000
+Theorem 21 final value above .099                         0.0990000000 < 0.0998692400
+Theorem 21 allowance                                      0.000100003000 < 0.00100000000
+Program IV: 151 comparisons proved
+exit 0; under -O: exit 0, same output
