@@ -10,7 +10,7 @@ The theorem says that this never fails: in every dimension $n\ge3$, one set of w
 
 [**Paper** (25 pages)](one-interlacer.pdf) · [Second proof for large n (27 pages)](second-proof.pdf) · [Lean](lean/README.md) · [Project page](https://goodcarp.github.io/equal-cap-interlacer/)
 
-> **Status.** Unrefereed and computer-assisted. Lean checks the case $n=3$ and, for every $n$, the step from the signs to the zeros. It does not check the signs for $n\ge4$.
+> **Status.** Computer-assisted. Lean checks the case $n=3$ and, for every $n$, the step from the signs to the zeros. It does not check the signs for $n\ge4$.
 
 ## Try one
 
@@ -66,8 +66,6 @@ A common interlacer for all slices that are wide enough can be read off from a p
 | Every $n\ge101$, again | Written proof in `second-proof.pdf`, with other estimates. Programs I to IV make its numerical comparisons in ball arithmetic | Not formalized. It has the same outline as the first proof, with the same reduction and the same exact formula |
 | $3\le n\le100$: infinitely many slices reduce to finitely many inequalities | Written proof (Lemma 3). `validate.py` compares the formulas of both programs with direct counts of lattice points | Not formalized |
 | $3\le n\le100$: the 980,920,465 inequalities | `certificate.py` and `second_certificate.py`, in ball arithmetic with the Arb library. `third/certificate3.py`, which decides every inequality in whole numbers, with its own proved bounds for $\pi$ and the sine and no numerical library; it counts 981,248,716, because it treats $k\le r$ as a case of its own | All three use the same reduction, so they check the arithmetic and not the reduction |
-
-No human specialist has refereed any of this.
 
 **Where to press.** Proposition 15, page 13: the exact formula, which both proofs for $n\ge101$ use. Lemma 25, page 19: the inequality for the exponents. Lemma 3, page 4: the reduction for $n\le100$.
 
