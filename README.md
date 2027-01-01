@@ -2,9 +2,41 @@
 
 Alexander Carpenter, 29 December 2026
 
-[**One Interlacer for Every Equal-Cap Slice**](one-interlacer.pdf) (25 pages) proves the statement for every $n\ge3$.
-[**A Second Proof for $n\ge101$**](second-proof.pdf) (27 pages) proves the case of large $n$ again.
-Project page: <https://goodcarp.github.io/equal-cap-interlacer/>
+![Seven zeros sliding between six fixed walls as the slice changes](docs/zeros.svg)
+
+Each frame is a different slice of an 8-dimensional cube. A polynomial counts its lattice points, and the dots are the zeros of that polynomial. The zeros move. The walls stay where they are, and there is always exactly one zero in each gap.
+
+The theorem says that this never fails: in every dimension $n\ge3$, one set of walls works for every cube size and every level at which the slice has a lattice point inside. [Move the slice yourself](https://goodcarp.github.io/equal-cap-interlacer/#try).
+
+[**Paper** (25 pages)](one-interlacer.pdf) · [Second proof for $n\ge101$ (27 pages)](second-proof.pdf) · [Lean](lean/README.md) · [Project page](https://goodcarp.github.io/equal-cap-interlacer/)
+
+> **Status.** Unrefereed and computer-assisted. Lean checks the case $n=3$ and, for every $n$, the step from the signs to the zeros. It does not check the signs for $n\ge4$.
+
+## Try one
+
+Python 3.8 or later, nothing to install. Give the number of coordinates, the cap and the level.
+
+```console
+$ python3 check_slice.py 8 3 11
+8 coordinates, cap 3, level 11
+H = [1, 7720, 314364, 1728048, 2160082, 646464, 33552, 56]
+
+0 ........o..|.....o..|.....o..|.....o..|.....o..|.....o..|....o........... -infinity
+  | wall    o zero
+
+  wall  1 at -0.00256809   sign of H: -
+  wall  2 at -0.0748545    sign of H: +
+  wall  3 at -0.384293     sign of H: -
+  wall  4 at -1.36401      sign of H: +
+  wall  5 at -5.39888      sign of H: -
+  wall  6 at -47.4173      sign of H: +
+
+PASS: one zero between neighbouring walls, 7 in all.
+```
+
+The script counts lattice points with exact integers and proves each sign with rational bounds. The picture is only a picture.
+
+## The theorem
 
 Let $H_{r,k}$ be the numerator of the Ehrhart series of $\lbrace x\in[0,r]^n:\sum x_i=k\rbrace$, and let
 
@@ -28,6 +60,8 @@ A common interlacer for all slices that are wide enough can be read off from a p
 
 | Part | How | What it does not cover |
 |---|---|---|
+| From the signs to the zeros, every $n$ | [Lean](lean/README.md): `zeros_of_signs` and `zeros_of_signs_combination` | The signs are its hypothesis |
+| $n=3$, every slice | Lean: `oneZeroPerGap_three`, with no hypothesis left | |
 | Every $n\ge101$ | Written proof (Sections 5 to 15). `verify.py` certifies the numerical inequalities marked in the text, 3,967 checks in ball arithmetic. `tests.py` compares the lemmas with values obtained in other ways | Not formalized. The tests are not part of the proof |
 | Every $n\ge101$, again | Written proof in `second-proof.pdf`, with other estimates. Programs I to IV make its numerical comparisons in ball arithmetic | Not formalized. It has the same outline as the first proof, with the same reduction and the same exact formula |
 | $3\le n\le100$: infinitely many slices reduce to finitely many inequalities | Written proof (Lemma 3). `validate.py` compares the formulas of both programs with direct counts of lattice points | Not formalized |
@@ -43,6 +77,9 @@ No human specialist has refereed any of this.
 |---|---|
 | [`one-interlacer.pdf`](one-interlacer.pdf) | the paper, for every $n\ge3$ |
 | [`second-proof.pdf`](second-proof.pdf) | a second proof for $n\ge101$ |
+| [`lean/`](lean/README.md) | the Lean project |
+| `check_slice.py` | looks at one slice, as above |
+| `docs/` | the moving picture and the program that draws it |
 | `source/` | LaTeX sources, and the program that draws the figure |
 | `large-n/verify.py`, `verify.log` | the numerical inequalities of Sections 5 to 14 |
 | `large-n/tests.py`, `tests.log` | tests of the lemmas, with controls that must fail |
