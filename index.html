@@ -66,7 +66,51 @@ footer{margin-top:2.4rem;padding-top:.9rem;border-top:1px solid var(--line);colo
 </nav>
 <h2>Abstract</h2>
 <p>Cut the cube [0,&nbsp;<i>r</i>]<sup><i>n</i></sup> by the hyperplane ∑<i>x<sub>i</sub></i>&nbsp;=&nbsp;<i>k</i>, and let <i>H<sub>r,k</sub></i>(<i>t</i>) be the numerator of the Ehrhart series of the slice. We give <i>n</i>&nbsp;−&nbsp;2 explicit points on the negative axis, depending on <i>n</i> alone, that separate the zeros of all these polynomials at once: for every integer cap <i>r</i> and every integer <i>k</i> with <span class="nb"><i>n</i> ≤ <i>k</i> ≤ <i>rn</i> − <i>n</i></span>, the polynomial <i>H<sub>r,k</sub></i> has exactly one zero in each of the <i>n</i>&nbsp;−&nbsp;1 gaps. So one polynomial interlaces the whole two-parameter family, every <i>H<sub>r,k</sub></i> in it has only real, simple zeros, and so does every nonzero combination with nonnegative coefficients. We prove this for every <i>n</i>&nbsp;≥&nbsp;3. For <i>n</i>&nbsp;≥&nbsp;101 the proof is on paper, except for 3967 numerical checks that a program certifies in interval arithmetic. For each <i>n</i>&nbsp;≤&nbsp;100 the statement about infinitely many slices is reduced to finitely many inequalities, 980,920,465 in all. Two programs certify every one of them in interval arithmetic.</p>
-<p>AI was used extensively in this work. No specialist has refereed it, and it is not formalized.</p>
+<p>AI was used extensively in this work. No specialist has refereed it. Lean checks the case <i>n</i>&nbsp;=&nbsp;3 and, for every <i>n</i>, the step from the signs to the zeros; it does not check the signs for <i>n</i>&nbsp;≥&nbsp;4.</p>
+<section id="try" aria-labelledby="tryh">
+<h2 id="tryh">Move the slice</h2>
+<p>The lines stand at the points −<i>x<sub>n,j</sub></i>. They depend on the dimension only. Change the cap or the level: the zeros move, and there is always exactly one in each gap. The faint dots are the zeros for other caps and levels.</p>
+<div class="ctl">
+<label>dimension <b id="on"></b><input id="in" type="range" min="3" max="12" value="8"></label>
+<label>cap <b id="or"></b><input id="ir" type="range" min="2" max="12" value="3"></label>
+<label>level <b id="ok"></b><input id="ik" type="range"></label>
+</div>
+<svg id="pic" viewBox="0 0 720 190" role="img" aria-label="The zeros of the chosen slice between the fixed points of the grid"></svg>
+<p class="small" id="say" aria-live="polite"></p>
+</section>
+<style>
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.4rem 1.2rem;margin:.6rem 0}
+.ctl label{display:block;color:var(--soft);font-size:.95rem}.ctl b{color:var(--ink);font-weight:600}.ctl input{display:block;width:100%;accent-color:var(--sea)}
+#pic{display:block;width:100%;height:auto}#pic text{fill:var(--soft);font-size:13px;font-family:inherit}
+#pic .w{stroke:var(--ink);stroke-width:2}#pic .a{stroke:var(--line)}#pic .g{fill:var(--soft);opacity:.28}#pic .z{fill:var(--sea);transition:cx .25s ease}
+@media(prefers-reduced-motion:reduce){#pic .z{transition:none}}
+.small{color:var(--soft);font-size:.93rem;overflow-wrap:anywhere}
+</style>
+<script>
+(function(){
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',pic=$('pic');
+const binom=(a,b)=>{let c=1n;for(let i=1n;i<=BigInt(b);i++)c=c*(BigInt(a)-i+1n)/i;return c};
+function H(n,r,k){const E=[];for(let m=0;m<n;m++){let t=0n;for(let q=0;q<=n;q++){const s=k*m-q*(r*m+1);if(s<0)break;const v=binom(n,q)*binom(s+n-1,n-1);t+=q%2?-v:v}E.push(t)}
+ const h=[];for(let a=0;a<n;a++){let t=0n;for(let i=0;i<=a;i++){const v=binom(n,i)*E[a-i];t+=i%2?-v:v}h.push(t)}return h}
+const xOf=(p,n)=>Math.exp(-Math.PI/Math.tan(Math.PI*p/n));
+function val(h,x){let v=0;if(x<=1){for(let i=h.length-1;i>=0;i--)v=v*-x+h[i]}else{for(let i=0;i<h.length;i++)v=v*(-1/x)+h[i];if((h.length-1)%2)v=-v}return v}
+const walls=n=>{const w=[];for(let j=1;j<=n-2;j++){const x=Math.pow(Math.sin(j*Math.PI/n)/Math.sin((j+.5)*Math.PI/n),2*n);w.push(n/Math.PI*Math.atan2(Math.PI,-Math.log(x)))}return w};
+function zeros(n,r,k){const h=H(n,r,k).map(Number),e=[1e-3,...walls(n),n-1e-3],z=[];for(let i=0;i<n-1;i++){let a=e[i],b=e[i+1];const s=val(h,xOf(a,n))>0;if((val(h,xOf(b,n))>0)===s)return null;for(let t=0;t<40;t++){const m=(a+b)/2;(val(h,xOf(m,n))>0)===s?a=m:b=m}z.push((a+b)/2)}return z}
+const X=(p,n)=>25+670*p/n,el=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;pic.appendChild(e);return e};
+let dim=0,beads=[];
+function stage(n){pic.textContent='';beads=[];el('line',{class:'a',x1:25,x2:695,y1:95,y2:95});
+ let c=0;for(let r=2;r<=8;r++)for(let k=n;k<=r*n/2;k+=Math.max(1,Math.floor(n/4))){const z=zeros(n,r,k);if(z)z.forEach(p=>el('circle',{class:'g',cx:X(p,n).toFixed(1),cy:(34+122*(c*.618034%1)).toFixed(1),r:1.7}));c++}
+ walls(n).forEach((p,i)=>{el('line',{class:'w',x1:X(p,n),x2:X(p,n),y1:28,y2:162});if(n<11)el('text',{x:X(p,n),y:180,'text-anchor':'middle'},'−x'+'₀₁₂₃₄₅₆₇₈₉'[i+1])});
+ el('text',{x:25,y:180,'text-anchor':'middle'},'0');el('text',{x:695,y:180,'text-anchor':'middle'},'−∞');
+ for(let i=0;i<n-1;i++)beads.push(el('circle',{class:'z',cx:0,cy:95,r:7}));dim=n}
+function draw(){const n=+$('in').value,r=+$('ir').value,K=$('ik');K.min=n;K.max=r*n-n;if(dim!==n)stage(n);const k=+K.value;
+ $('on').textContent=n;$('or').textContent=r;$('ok').textContent=k;const z=zeros(n,r,k);
+ if(z)z.forEach((p,i)=>beads[i].setAttribute('cx',X(p,n)));
+ $('say').textContent='H = '+H(n,r,k).map((c,i)=>(i&&c===1n?'':c)+(i?'t'+(i>1?[...String(i)].map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''):''):'')).join(' + ')}
+$('ik').min=8;$('ik').max=16;$('ik').value=11;
+for(const i of ['in','ir','ik'])$(i).addEventListener('input',draw);draw();window.__zeros=zeros;
+})();
+</script>
 <h2>How to cite</h2>
 <pre>@misc{carpenter2026interlacer,
   author = {Carpenter, Alexander},
